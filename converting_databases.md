@@ -1,4 +1,5 @@
 #Converting Database Schema: From Access to Django
+*Audience: Developers looking to recreate this process for new databases or due to bugs discovered down the line necessitating starting over again*
 
 What follows is the process used to generate the Django schema (models.py) starting with the supplied Access 2010 database file.
 
