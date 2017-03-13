@@ -4,9 +4,10 @@
 What follows is the process used to generate the Django schema (models.py) starting with the supplied Access 2010 database file.
 
 ##Install and Configure MySQL
-* (Where to get it)
-* (Determining appropriate version/architecture build)
-* (how to run it)
+* (Where to get it) Best way to install is downloading the 32-bit installer.
+  https://dev.mysql.com/downloads/installer/
+* The file downloaded will be "mysql-installer-web-community-5.7.17.0". Double click or right click install. This will open an installer where you would choose custom option and then select all 32 bit (x86) versions of MySQl server, Workbench 6.3 , MySQL connector/ODBC 5.3. Click next and select folder in program Files (x86).
+* (how to run it) Click next again and make sure everything you need is selected. Click execute.
 * (any possible confusing or custom steps for this process)
   * (confusing step 1...)
 
