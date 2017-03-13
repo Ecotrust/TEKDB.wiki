@@ -15,7 +15,7 @@ Once installed, open workbench.
   * (confusing step 1...)
 
 ##Connect to Access Database
-* (How to point MySQL at Access DB File)
+* #How to point MySQL at Access DB File# Go to database migration wizard in workbench. Click open ODBC admin at bottom and add a user dsn with MS access .mdb/.accdb link. (This link with only show up if you have same Access version - 32bit on the machine)
 * (Other things I'm forgetting):
   * (Creating empty MySQL DB)
   * (Steps to import schema/data)
