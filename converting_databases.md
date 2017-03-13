@@ -8,6 +8,7 @@ What follows is the process used to generate the Django schema (models.py) start
   https://dev.mysql.com/downloads/installer/
 * The file downloaded will be "mysql-installer-web-community-5.7.17.0". Double click or right click install. This will open an installer where you would choose custom option and then select all 32 bit (x86) versions of MySQl server, Workbench 6.3 , MySQL connector/ODBC 5.3. Click next and select folder in program Files (x86).
 * (how to run it) Click next again and make sure everything you need is selected. Click execute.
+* This will be followed by a windows which let you setup a server. Let everything set to defualt and give a password when prompted. Keep this password written and safe. (This will be used later to connect to Access / Django).
 * (any possible confusing or custom steps for this process)
   * (confusing step 1...)
 
