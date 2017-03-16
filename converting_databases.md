@@ -25,8 +25,14 @@ Once installed, open workbench.
 * Click next and okay and data migration will start. It may ask for few permissions and privileges intermittently. Click okay and next in all prompts.
 * If everything is entered correctly, the migration will show success (few errors came because of connections issues at this point but was corrected after ODBC connection was established)
 * One can now see the ethno.db schema at bottom left (or wherever your schema window is in workbench). This db has all tables and schema in it. One can now generate .sql script from this to create sql dump of this database. This .sql script will help in generating this database in future quickly from code window. 
-##Install Django and Dependencies
-* There are two ways to install Django
+
+
+##Install Django and Dependencies##
+* Django can be installed after installing python and all packages through command prompt using pip.
+* First install latetst python (3.6 at the time this was written) through this website. 
+
+
+
 * (List of dependencies and versions that need to be installed to the system (non-python packages, but DOES include python))
 * (Spinning up your virtual environment - any particularly complicated steps)
   * `command line entries look like this!`
