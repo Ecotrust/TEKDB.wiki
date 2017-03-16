@@ -19,13 +19,14 @@ Once installed, open workbench.
 ##Connect to Access Database##
 * #How to point MySQL at Access DB File#
  Go to database migration wizard in workbench. Click open ODBC admin at bottom and add a user dsn with MS access .mdb/.accdb link. (This link with only show up if you have same Access version - 32bit on the machine)
-* (Other things I'm forgetting):
-  * (Creating empty MySQL DB)
-  * (Steps to import schema/data)
-  * (naming conventions)
-
+* After establishing ODBC, click on migrate button and bottom left of workbench. Input all connection parameters including .accdb ethno file location, MySQL DSN, username and password.
+* There will be option of Access password as well in properties which can be added.
+* Fill out all necessary paraetrs in Object migration ta(source, migration, create schema, create target. In create schema, one will create a blank schema and name it the same as Access.accdb name (users choice).
+* Click next and okay and data migration will start. It may ask for few permissions and privileges intermittently. Click okay and next in all prompts.
+* If everything is entered correctly, the migration will show success (few errors came because of connections issues at this point but was corrected after ODBC connection was established)
+* One can now see the ethno.db schema at bottom left (or wherever your schema window is in workbench). This db has all tables and schema in it. One can now generate .sql script from this to create sql dump of this database. This .sql script will help in generating this database in future quickly from code window. 
 ##Install Django and Dependencies
-* (Briefly where to go and any particularly confusing steps - when possible simply link to existing docs rather than re-write in detail)
+* There are two ways to install Django
 * (List of dependencies and versions that need to be installed to the system (non-python packages, but DOES include python))
 * (Spinning up your virtual environment - any particularly complicated steps)
   * `command line entries look like this!`
