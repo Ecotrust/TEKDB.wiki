@@ -26,7 +26,7 @@ Once installed, open workbench.
 * If everything is entered correctly, the migration will show success (few errors came because of connections issues at this point but was corrected after ODBC connection was established)
 * One can now see the ethno.db schema at bottom left (or wherever your schema window is in workbench). This db has all tables and schema in it. One can now generate .sql script from this to create sql dump of this database. This .sql script will help in generating this database in future quickly from code window. 
 
-
+* (List of dependencies and versions that need to be installed to the system (non-python packages, but DOES include python))
 ##Install Django and Dependencies##
 * Django can be installed after installing python and all packages through command prompt using pip.
 * First install latetst python (3.6.0 at the time this was written) through this website. 
@@ -35,13 +35,21 @@ https://www.python.org/downloads/
 * pip is a package manage for Python. We can then install python packages from command line using 
 `python -m pip install -U pip`
 `pip install virtualenv`
+*create virtual environment for your project
+`virtualenv env_foldername `
+*to activate your new virtual environment- `env_mysite\scripts\activate`within your new folder.
+*Now one can install Django in this environment
+`pip install django==1.10.6` (latest at this time)
 
 * (List of dependencies and versions that need to be installed to the system (non-python packages, but DOES include python))
-* (Spinning up your virtual environment - any particularly complicated steps)
-  * `command line entries look like this!`
+
+##Setting up database##
+*Open visual studio ns open a blank Django project. Save it in a folder you recognize. 
+
 * (List of python packages to be installed to your virtual environment)
 
-##Generating your Django Schema
+##Generating your Django Schema##
+
 * (? create new Django project)
 * (Django settings for MySQL backend)
 * (Process or command that actually reads the MySQL DB and creates the models.py file for Django)
