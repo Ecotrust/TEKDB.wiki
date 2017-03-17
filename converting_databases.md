@@ -29,7 +29,8 @@ Once installed, open workbench.
 
 ##Install Django and Dependencies##
 * Django can be installed after installing python and all packages through command prompt using pip.
-* First install latetst python (3.6 at the time this was written) through this website. 
+* First install latetst python (3.6.0 at the time this was written) through this website. 
+https://www.python.org/downloads/
 
 
 
