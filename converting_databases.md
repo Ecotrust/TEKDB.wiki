@@ -65,4 +65,7 @@ The python packages will be installed in this folder (DjProject)
         'PORT': '3306',
     }
 }`
+
+*Change time zone to `PST` in settings.py? 
+
 * (Process or command that actually reads the MySQL DB and creates the models.py file for Django)
