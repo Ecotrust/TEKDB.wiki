@@ -44,7 +44,8 @@ https://www.python.org/downloads/
 * (List of dependencies and versions that need to be installed to the system (non-python packages, but DOES include python))
 
 ##Setting up database##
-*Open visual studio ns open a blank Django project. Save it in a folder you recognize. 
+*Open visual studio and open a blank Django project. Save it in a folder you recognize. 
+*There is another to create a Django project which is through command line. Once in your environemnt `virtualenv env_foldername', type in `django-admin startproject DjProject`. This will create  a Django project and files within DjProject in virtual environment. These are  __init__.py , settings.py, urls.py, wsgi.py .
 
 * (List of python packages to be installed to your virtual environment)
 
