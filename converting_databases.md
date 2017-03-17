@@ -54,13 +54,13 @@ The python packages will be installed in this folder (DjProject)
 ##Generating your Django Schema##
 
 * (create new Django project) We already did that in previous step. DjProject is our django project with python packages inside it. 
-* (Django settings for MySQL backend) Open settings.py in notepad++ or any pther editor. Setup the database command as shown below (strike out the sqlite command which is default). Make sure the database schema name created in MySQL is the same here.
+* (Django settings for MySQL backend) Open settings.py in notepad++ or any pther editor. Setup the database command as shown below (strike out the sqlite command which is default). Make sure the database schema name created in MySQL is the same here. --- (#"ethnographic_elements_be"-- you db name in MySQL), (#"your mysql passwordpassword" --you have for mysql root)
 `DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql', 
-        'NAME': 'ethnographic_elements_be', --- (#db name in MySQL)
+        'NAME': 'ethnographic_elements_be', 
         'USER': 'root',
-        'PASSWORD': 'your mysql pass', ---(#password you have for mysql root)
+        'PASSWORD': 'your mysql password', 
         'HOST': 'localhost',
         'PORT': '3306',
     }
