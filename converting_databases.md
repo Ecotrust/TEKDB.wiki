@@ -45,10 +45,11 @@ https://www.python.org/downloads/
 
 ##Setting up database##
 *Open visual studio and open a blank Django project. Save it in a folder you recognize. 
-*There is another way to create a Django project which is through command line. Once in your environment `virtualenv env_foldername', type in `django-admin startproject DjProject`. This will create  a Django project and files within DjProject in virtual environment. These are  __init__.py , settings.py, urls.py, wsgi.py .
+*There is another way to create a Django project which is through command line. Once in your environment `virtualenv env_foldername', type in `django-admin startproject DjProject`. This will create a Django project and files within DjProject in virtual environment. These are  __init__.py , settings.py, urls.py, wsgi.py .
 *Remember, anytime you run a virtual environment, it first needs to activated, keep in mind the folder where it is located. Then run on command prompt `env_folername\scripts\activate\` (where foldername is the folder name you created)
+* (List of python packages to be installed to your virtual environment)*
+The python packages will be installed in this folder (DjProject) 
 
-* (List of python packages to be installed to your virtual environment)
 
 ##Generating your Django Schema##
 
