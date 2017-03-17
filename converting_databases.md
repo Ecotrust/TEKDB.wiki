@@ -31,8 +31,10 @@ Once installed, open workbench.
 * Django can be installed after installing python and all packages through command prompt using pip.
 * First install latetst python (3.6.0 at the time this was written) through this website. 
 https://www.python.org/downloads/
-
-
+(make sure to click Add "python to path" when installing)
+* pip is a package manage for Python. We can then install python packages from command line using 
+`python -m pip install -U pip`
+`pip install virtualenv`
 
 * (List of dependencies and versions that need to be installed to the system (non-python packages, but DOES include python))
 * (Spinning up your virtual environment - any particularly complicated steps)
