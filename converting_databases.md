@@ -68,7 +68,7 @@ The python packages will be installed in this folder (DjProject)
 
 *Change time zone to `PST` in settings.py (default is UMT)
 
-* When all parameters are set in 'settings.py' file. Go back to command prompt. Navigate to folder DjProject and then type this command which will connect to mysql and read all tables
+* When all parameters are set in 'settings.py' file. Go back to command prompt. Navigate to folder DjProject and then type this command which will connect to mysql and read all tables. (Make sure to deactivate the virtual environment if active)
 ` python manage.py inspectdb`
 
 *To generate models.py file, save this command line into a models.py
