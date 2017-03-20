@@ -17,6 +17,11 @@ Once installed, open workbench.
   * (confusing step 1...)
 
 ##Connect to Access Database##
+
+Very good webpage for visual steps
+http://mysqlworkbench.org/2014/08/how-to-guide-to-database-migration-from-ms-access-using-mysql-workbench/
+
+
 * #How to point MySQL at Access DB File#
  Go to database migration wizard in workbench. Click open ODBC admin at bottom and add a user dsn with MS access .mdb/.accdb link. (This link with only show up if you have same Access version - 32bit on the machine)
 * After establishing ODBC, click on migrate button and bottom left of workbench. Input all connection parameters including .accdb ethno file location, MySQL DSN, username and password.
