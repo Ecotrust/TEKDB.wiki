@@ -4,9 +4,9 @@
 #importing .SQL file from command line into MySQL
 *in command line navigate to where MySQL is installed and then go to bin folder
 C:\Program Files\MySQL\MySQL Server 5.7\bin
-*First we need to create an empty database to import the sql in. type in `mysql -u 'root' -p' then press enter
+*First we need to create an empty database to import the sql in. type in `mysql -u 'root' -p` then press enter
 Then type in your mysql password, this will bring you into mysql command. Now create database with the following command. 
-'CREATE DATABASE mtked_db;'
+`CREATE DATABASE mtked_db;`
 This will create mtked db.
 
 *Now go back to your c: in command prompt and
