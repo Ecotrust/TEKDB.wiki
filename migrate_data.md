@@ -1,6 +1,14 @@
 #Migrating Data from Access to Django-run DB
 *Audience: Developers looking to script and automate data migration between these technologies*
 
+#importing .SQL file from command line into MySQL
+*in command line navigate to where MySQL is installed and then go to bin folder
+C:\Program Files\MySQL\MySQL Server 5.7\bin
+
+* Then type in the query mysql -u 'username' -p database_name <filepath.sql
+(username is the mysql username which is 'root', it will prompt for your mysql root password, filepath is the actual path where file is located)
+
+
 ##Software requirements
 * MySQL or PostgreSQL or other free DB tool that can be run via command line for scripting needs (specify)
 * Django (No need to lay out steps to install, those should be in the Schema docs or left to people to dig up online)
