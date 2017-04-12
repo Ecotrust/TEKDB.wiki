@@ -6,7 +6,7 @@
 C:\Program Files\MySQL\MySQL Server 5.7\bin
 
 * Then type in the query `mysql -u 'username' -p database_name <filepath.sql`
-(username is the mysql username which is 'root', it will prompt for your mysql root password, filepath is the actual path where file is located)
+(username is the mysql username which is 'root', it will prompt for your mysql root password, database_name is your database name, filepath is the actual path where file is located)
 
 
 ##Software requirements
