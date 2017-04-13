@@ -15,6 +15,7 @@ Copy your sql file into C:\Program Files\MySQL\MySQL Server 5.7\bin
 * Then type in the query `mysql -u 'username' -p database_name <filename.sql`. Press enter
 (username is the mysql username which is 'root', database_name is your newly created db name, filename is the actual name where file is located). Now it will prompt for your mysql root password- type in your password
 
+You can now view the database in MySQL in workbench
 
 ##Software requirements
 * MySQL or PostgreSQL or other free DB tool that can be run via command line for scripting needs (specify)
