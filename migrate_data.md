@@ -2,6 +2,7 @@
 *Audience: Developers looking to script and automate data migration between these technologies*
 
 #importing .SQL file from command line into MySQL
+
 *in command line navigate to where MySQL is installed and then go to bin folder
 C:\Program Files\MySQL\MySQL Server 5.7\bin
 *First we need to create an empty database to import the sql in. type in `mysql -u 'root' -p` then press enter
