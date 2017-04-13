@@ -10,7 +10,7 @@ Then type in your mysql password, this will bring you into mysql command. Now cr
 `CREATE DATABASE mtked_db;`
 This will create mtked db.
 
-*Now go back to your c: in command prompt and
+*Now go back to your c: in command prompt and navigate to bin folder C:\Program Files\MySQL\MySQL Server 5.7\bin
 
 * Then type in the query `mysql -u 'username' -p database_name <filepath.sql`
 (username is the mysql username which is 'root', it will prompt for your mysql root password, database_name is your mtked_db, filepath is the actual path where file is located)
