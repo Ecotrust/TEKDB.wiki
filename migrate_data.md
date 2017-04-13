@@ -12,8 +12,8 @@ This will create mtked db.
 Copy your sql file into C:\Program Files\MySQL\MySQL Server 5.7\bin
 *Now go back to your c: in command prompt and navigate to bin folder C:\Program Files\MySQL\MySQL Server 5.7\bin
 
-* Then type in the query `mysql -u 'username' -p database_name <filename.sql`
-(username is the mysql username which is 'root', it will prompt for your mysql root password, database_name is your newly created db name, filename is the actual name where file is located)
+* Then type in the query `mysql -u 'username' -p database_name <filename.sql`. Press enter
+(username is the mysql username which is 'root', database_name is your newly created db name, filename is the actual name where file is located). Now it will prompt for your mysql root password- type in your password
 
 
 ##Software requirements
