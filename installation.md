@@ -52,6 +52,15 @@
         1. On Vagrant VM: `/usr/local/apps/TEKDB/TEKDB/local_settings.py`
     1. Things to change:
         1. SECRET_KEY: change to a long string of gibberish - you never need to type this in, so the longer and more complex the better
+        1. DATABASE_GEOGRAPHY: basic geo settings so the maps know where to focus by default in the admin
+            1. For example:
+            ```
+            DATABASE_GEOGRAPHY = {
+                'default_lon': -124.2,
+                'default_lat': 41.9,
+                'default_zoom': 11
+            }
+            ```
 1. Activate your python virtual environment
     ```
     source /usr/local/apps/TEKDB/env/bin/activate
