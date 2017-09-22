@@ -11,6 +11,7 @@
 1. Create Virtualenv
 1. Install Python dependencies
 1. Install Postgres + PostGIS
+1. Install Proj.4
 1. Update Local Settings
 1. Run migration
 1. Run static file collection
