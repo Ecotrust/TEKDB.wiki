@@ -48,7 +48,7 @@
     sudo apt-get upgrade
     ````
 1. Update Local Settings
-    1. File: 
+    1. File (same file, just accessed from either the host or the vm): 
         1. On Host server: `/usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py`
         1. On Vagrant VM: `/usr/local/apps/TEKDB/TEKDB/local_settings.py`
     1. Things to change:
@@ -59,9 +59,14 @@
             DATABASE_GEOGRAPHY = {
                 'default_lon': -124.2,
                 'default_lat': 41.9,
-                'default_zoom': 11
+                'default_zoom': 10,
+                'map_template': 'gis/admin/ol2osm.html',
             }
             ```
+           1. NOTES: 
+              1. LAT/LON: the lon and lat presented here are Coordinates (EPSG:4326) for the Northern CA coast. At the time of this writing, the tool only supports coordinates in Web Mercator (EPSG:3857), so the longitude would actually be `-13825880.7546` and the latitude is `5146011.678566459`.
+              1. ZOOM: The higher the number, the more closely zoomed in the map will be by default.
+              1. TEMPLATE: The location of the html template for displaying the map in the admin tool for geometry fields.
 1. Activate your python virtual environment
     ```
     source /usr/local/apps/TEKDB/env/bin/activate
