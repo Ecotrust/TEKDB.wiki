@@ -2,15 +2,46 @@
 *Audience: Client IT, Developers*
 
 ## Production
-### Installation on Ubuntu
+### Installation on Ubuntu 16.04 LTS
 1. Create the directory /usr/local/apps/
-1. Install Git
+   ```
+   sudo mkdir /usr/local/apps
+   cd /usr/local/apps
+   sudo chmod 775 /usr/local/apps
+   sudo chgrp adm /usr/local/apps
+   ```
+   - NOTE: The above assumes that your user has sudo privileges and is part of the `adm` group
+1. Install Dependencies
+   ```
+   sudo apt-get install git python3 python3-virtualenv virtualenv
+   ```
 1. Clone repository into /usr/local/apps/
-1. Install Python
-1. Install Virtualenv
-1. Create Virtualenv
+   ```
+   git clone https://github.com/Ecotrust/TEKDB.git
+   ```
+1. Create and activate a Python3 Virtual Environment
+   ```
+   cd /usr/local/apps/TEKDB/
+   virtualenv env --python=python3
+   source /usr/local/apps/TEKDB/env/bin/activate
+   ```
 1. Install Python dependencies
-1. Install Postgres + PostGIS
+   ```
+   pip install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
+   ```
+1. [Install Postgres + PostGIS](http://www.gis-blog.com/how-to-install-postgis-2-3-on-ubuntu-16-04-lts/)
+   - You will need to replace `USERNAME` in the steps below with a unique database user name
+   - The database name 'tekdb' below is assumed. Changing this will also require changes in the program settings. 
+   ```
+   sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main"
+   sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
+   wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+   sudo apt update
+   sudo apt install postgresql-9.6 postgresql-contrib-9.6 postgis postgresql-9.6-postgis-2.3
+   sudo -u postgres createuser -P USERNAME
+   sudo -u postgres createdb -O USERNAME tekdb
+   sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" tekdb
+   ```
 1. Install Proj.4
 1. Update Local Settings
 1. Run migration
