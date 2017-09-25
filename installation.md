@@ -13,7 +13,7 @@
    - NOTE: The above assumes that your user has sudo privileges and is part of the `adm` group
 1. Install Dependencies
    ```
-   sudo apt-get install git python3 python3-virtualenv virtualenv
+   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make
    ```
 1. Clone repository into /usr/local/apps/
    ```
@@ -43,10 +43,61 @@
    sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" tekdb
    ```
 1. Install Proj.4
+   ```
+   cd /tmp
+   wget http://download.osgeo.org/proj/proj-4.9.1.tar.gz
+   wget http://download.osgeo.org/proj/proj-datumgrid-1.5.tar.gz
+   tar xzf /tmp/proj-4.9.1.tar.gz
+   cd /tmp/proj-4.9.1/nad
+   tar xzf /tmp/proj-datumgrid-1.5.tar.gz
+   cd /tmp/proj-4.9.1
+   ./configure
+   make
+   sudo make install
+   ```
 1. Update Local Settings
+   ```
+   cp /usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py.template /usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py
+   vim /usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py
+   ```
+   - You may use whatever text editor you prefer: emacs, nano, vim, etc...
+   - Set the following:
+      - default_lon: the longitude of the center of your study area in EPSG:3857 coordinates (get a GIS tech to help you with this)
+      - default_lat: the latitude of the center of your study area in EPSG:3857 coordinates
+      - default_zoom: 'Guess and check' - find the zoom level that shows your whole study area in the app's map view window. Here is an example of what these numbers look like:
+         - 0: the whole world
+         - 3: The U.S.A. or a small continent
+         - 6: A medium-large U.S. state
+         - 10: A county
+         - 12: A forest
+      - SECRET_KEY: make something long and complex - you will not need to remember or enter it, just be sure not to share it.
+      - DATABASES: 
+         ```
+         {
+            'default': {
+               'ENGINE': 'django.contrib.gis.db.backends.postgis',
+               'NAME': 'tekdb',
+               'USER': 'USERNAME',
+               'PASSWORD': 'PASSWORD',
+               'HOST': 'localhost',
+               'PORT': 5432
+            }
+         }
+         ```
 1. Run migration
+   ```
+   python /usr/local/apps/TEKDB/TEKDB/manage.py migrate
+   ```
 1. Run static file collection
-1. Create Superuser
+   ```
+   python /usr/local/apps/TEKDB/TEKDB/manage.py collectstatic
+   ```
+1. Create Superuser (or import legacy data)
+   - If building a new database without data to load into it
+   ```
+   python /usr/local/apps/TEKDB/TEKDB/manage.py createsuperuser
+   ```
+   - If migrating old MTKEDB data in, [follow steps in this document](#)
 1. Test your installation with Django’s Dev Server
 1. Install and configure NGINX
 1. Run NGINX
