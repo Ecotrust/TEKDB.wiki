@@ -123,12 +123,12 @@
    sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local
    ```
 1. Reboot
-   '''
+   ```
    sudo reboot 0
-   '''
+   ```
 1. Test Server and Networking/Ports
 
-###Debugging
+### Debugging
 - startup scripts logs: /var/log/rc.local/log
 - nginx error log: /var/log/nginx/tekdb.error.log
 - nginx access log: /var/log/nginx/tekdb.access.log
