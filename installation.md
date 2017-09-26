@@ -13,7 +13,7 @@
    - NOTE: The above assumes that your user has sudo privileges and is part of the `adm` group
 1. Install Dependencies
    ```
-   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make
+   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3
    ```
 1. Clone repository into /usr/local/apps/
    ```
@@ -123,7 +123,15 @@
    sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local
    ```
 1. Reboot
+   '''
+   sudo reboot 0
+   '''
 1. Test Server and Networking/Ports
+
+###Debugging
+- startup scripts logs: /var/log/rc.local/log
+- nginx error log: /var/log/nginx/tekdb.error.log
+- nginx access log: /var/log/nginx/tekdb.access.log
 
 ## Development:
 1. Create a development directory 
