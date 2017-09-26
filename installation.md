@@ -62,6 +62,13 @@
    ```
    - You may use whatever text editor you prefer: emacs, nano, vim, etc...
    - Set the following:
+      - ALLOWED_HOSTS: add your domain name to the list, i.e.:
+      ```
+      [ 
+        'localhost',
+        'your.site.com'
+      ]
+      ```
       - default_lon: the longitude of the center of your study area in EPSG:3857 coordinates (get a GIS tech to help you with this)
       - default_lat: the latitude of the center of your study area in EPSG:3857 coordinates
       - default_zoom: 'Guess and check' - find the zoom level that shows your whole study area in the app's map view window. Here is an example of what these numbers look like:
@@ -99,10 +106,24 @@
    ```
    - If migrating old MTKEDB data in, [follow steps in this document](#)
 1. Test your installation with Django’s Dev Server
+   - If you need to debug and test here:
+      1. Make sure network traffic is allowed on port 8000
+      1. run `python /usr/local/apps/TEKDB/TEKDB/manage.py runserver 0.0.0.0:8000`
+      1. Know the IP address (or URL if you have DNS set up) of your server
+      1. punch your site's address at port 8000 into a browser, i.e.: `your.domain.com:8000`
 1. Install and configure NGINX
-1. Run NGINX
+   ```
+   sudo apt-get install nginx
+   sudo cp /usr/local/apps/TEKDB/deployment/tekdb_nginx.conf /etc/nginx/sites-available/tekdb
+   sudo rm /etc/nginx/sites-enabled/default
+   sudo ln -s /etc/nginx/sites-available/tekdb /etc/nginx/sites-enabled/tekdb
+   ```
+1. Configure UWSGI and boot proceses:
+   ```
+   sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local
+   ```
+1. Reboot
 1. Test Server and Networking/Ports
-1. Migrate any previous TEK data from the MTKED tool (see process below)
 
 ## Development:
 1. Create a development directory 
