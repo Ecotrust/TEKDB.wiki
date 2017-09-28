@@ -122,6 +122,13 @@
    ```
    sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local
    ```
+1. Set Media Folder Permissions:
+   ```
+   sudo groupadd mediausers
+   sudo adduser www-data mediausers
+   sudo chgrp -R mediausers /usr/local/apps/TEKDB/TEKDB/media
+   sudo chmod -R 770 /usr/local/apps/TEKDB/TEKDB/media
+   ```
 1. Reboot
    ```
    sudo reboot 0
