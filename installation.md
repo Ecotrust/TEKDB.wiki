@@ -42,6 +42,23 @@
    sudo -u postgres createdb -O USERNAME tekdb
    sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" tekdb
    ```
+1. Enable External Access to Postgres
+   Enable authentication from remote access
+   ```
+   sudo vim /etc/postgresql/9.6/main/pg_hba.conf
+   ```
+   Add the following line to the Authentication section at the bottom:
+   ```
+   host    tekdb           USERNAME           0.0.0.0/0               md5
+   ```
+   Enable remove access to Postgresql server:
+   ```
+   sudo vim /etc/postgresql/9.6/main/postgresql.conf
+   ```
+   Uncomment the 'listen_addresses' line and change it to read as such:
+   ```
+   listen_addresses = '*'
+   ```
 1. Install Proj.4
    ```
    cd /tmp
