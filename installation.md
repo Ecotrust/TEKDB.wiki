@@ -59,6 +59,10 @@
    ```
    listen_addresses = '*'
    ```
+   Restart PostgreSQL Server:
+   ```
+   sudo service postgresql restart
+   ```
 1. Install Proj.4
    ```
    cd /tmp
