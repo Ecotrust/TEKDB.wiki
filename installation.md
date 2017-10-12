@@ -51,7 +51,7 @@
    ```
    host    tekdb           USERNAME           0.0.0.0/0               md5
    ```
-   Enable remove access to Postgresql server:
+   Enable remote access to PostgreSQL server:
    ```
    sudo vim /etc/postgresql/9.6/main/postgresql.conf
    ```
