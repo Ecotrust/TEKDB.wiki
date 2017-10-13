@@ -42,6 +42,7 @@
    sudo -u postgres createdb -O USERNAME tekdb
    sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" tekdb
    ```
+   NOTE: User must be granted superuser privileges on the database for the GIS connections to work. Since the user is the owner in the above example, they may have enough privileges. If you use `-s` on the createuser line the user with be a superuser for the entire postgres instance. You can also elevate your user to superuser with SQL: `ALTER USER USERNAME WITH SUPERUSER;`
 1. Enable External Access to Postgres
    Enable authentication from remote access
    ```
