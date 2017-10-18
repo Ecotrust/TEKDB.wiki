@@ -1,8 +1,18 @@
 # Migrating Data from Access to Postgres
 * Download Bullzip Access to Postgres converter:
    * [http://www.bullzip.com/products/a2p/info.php](http://www.bullzip.com/products/a2p/info.php) 
-   * Steps to find correct file?
-   * Steps to install?
+   * Click on ![Download](http://www.bullzip.com/images/download48.png) 'Download' in the top-right corner of the page
+   * Find 'Access To PostgreSQL' and click the '[Download](http://www.bullzip.com/download/a2p/msa2pgs_5_5_0_280.zip)' link on that row.
+      * The above link will download the latest version at the time of this writing (Oct 2017).
+   * Unzip the downloaded zip file (something like msa2pgs_5_5_0_280.zip) to get the enclosed .exe
+   * Run the install .exe
+      * If asked 'Do you want to run this file?' say 'Run'
+      * Read and accept the agreement
+      * Select an install location (or accept the default) and press 'Next >'
+         * Default: C:\Program Files (x86)\Bullzip\MS Access to PostgreSQL
+      * Choose if you'd like to create a Start Menu folder (if you don't, you'll need to remember where you installed it)
+      * Choose if you'd like a Desktop or Quick Launch icon created
+      * Finally, click 'Install'
 
 ## Step 1
 (img)
