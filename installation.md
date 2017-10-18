@@ -126,7 +126,7 @@
    ```
    python /usr/local/apps/TEKDB/TEKDB/manage.py createsuperuser
    ```
-   - If migrating old MTKEDB data in, [follow steps in this document](#)
+   - If migrating old MTKEDB data in, [follow steps in this document](https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
 1. Test your installation with Django’s Dev Server
    - If you need to debug and test here:
       1. Make sure network traffic is allowed on port 8000
