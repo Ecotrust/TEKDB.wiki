@@ -63,5 +63,21 @@
 * Check output for errors
 * If no errors, click 'Exit'
 
-## Final Step:
-* Put the file somewhere where the TEK Database server can get to it, or upload it to the server using [WinSCP](https://winscp.net/eng/download.php)
+## Move the File to the TEKDB Server:
+* Put the .sql file somewhere where the TEK Database server can get to it, or upload it to the server using [WinSCP](https://winscp.net/eng/download.php)
+* Ideally this can be uploaded directly through the tool admin, but this hasn't been sorted out yet.
+
+## Import the data into the TEK DB:
+* SSH into the TEK DB server (Windows users should use PuTTY)
+   * Ask your Sysadmin if you don't know the credentials
+* Change directory to the project folder:
+   * `cd /usr/local/apps/TEKDB/`
+* Activate the python virtual environment:
+   * `source ./env/bin/activate`
+* Change directory into the application folder:
+   * `cd TEKDB/`
+* Run the import script:
+   * `python manage.py import_sql /PATH/TO/DATA.sql`
+      * Where `/PATH/TO/DATA.sql` is where you put the .sql file from the Bullzip export on the Linux server.
+
+
