@@ -15,11 +15,11 @@
       * Finally, click 'Install'
 
 ## Step 1
-(img)
+![](https://github.com/Ecotrust/TEKDB/blob/master/docs/Access_Migration/Bullzip_1.png?raw=true)
 * Click 'Next >'
 
 ## Step 2
-(img)
+![](http://www.bullzip.com/products/a2p/ss_sourcedatabase.png)
 * Click '...' next to 'Filename'
    * browse to AccessDB file: 'ethnographic_elements.accdb'
       * This is the file used to launch the current MTKEDB
@@ -30,7 +30,7 @@
 * Click 'Next >'
 
 ## Step 3
-(img)
+![](https://github.com/Ecotrust/TEKDB/blob/master/docs/Access_Migration/Bullzip_3.png?raw=true)
 * Click 'Create dump file'
 * Dump File Options
    * Filename: The file you'd like to output to. If it already exists it will be overwritten.
@@ -39,12 +39,12 @@
 * Click 'Next >'
 
 ## Step 4
-(img)
+![](https://github.com/Ecotrust/TEKDB/blob/master/docs/Access_Migration/Bullzip_4.png?raw=true)
 * Click 'Select All'
 * Click 'Next >'
 
 ## Step 5
-(img)
+![](https://github.com/Ecotrust/TEKDB/blob/master/docs/Access_Migration/Bullzip_5.png?raw=true)
 * You may check all
 * Recommended:
    * [ ] Drop and recreate destination database
@@ -59,5 +59,9 @@
 * Click 'Run Now'
 
 ## Step 6
+![](https://github.com/Ecotrust/TEKDB/blob/master/docs/Access_Migration/Bullzip_6.png?raw=true)
 * Check output for errors
 * If no errors, click 'Exit'
+
+## Final Step:
+* Put the file somewhere where the TEK Database server can get to it, or upload it to the server using [WinSCP](https://winscp.net/eng/download.php)
