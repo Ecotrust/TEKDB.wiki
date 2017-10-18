@@ -13,7 +13,8 @@
    - NOTE: The above assumes that your user has sudo privileges and is part of the `adm` group
 1. Install Dependencies
    ```
-   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3
+   sudo apt-get update
+   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 -y
    ```
 1. Clone repository into /usr/local/apps/
    ```
