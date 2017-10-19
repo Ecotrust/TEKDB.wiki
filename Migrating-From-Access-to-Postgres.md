@@ -21,8 +21,8 @@
 ## Step 2
 ![](http://www.bullzip.com/products/a2p/ss_sourcedatabase.png)
 * Click '...' next to 'Filename'
-   * browse to AccessDB file: 'ethnographic_elements.accdb'
-      * This is the file used to launch the current MTKEDB
+   * browse to AccessDB file: 'ethnographic_elements_be.accdb'
+      * This is not the file used to launch the current MTKEDB, but the file you must associate it with on it's first launch (the backend database something like, MTKEDB\backend\db\ethnographic_elements_be.accdb )
 * Security:
    * System DB: will be disabled
    * Username: will be disabled
