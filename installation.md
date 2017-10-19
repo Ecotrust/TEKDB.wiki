@@ -55,7 +55,8 @@
    ```
    sudo vim /etc/postgresql/9.6/main/pg_hba.conf
    ```
-   Edit the first line to use 'trust' authentication for user postgres on localhost:
+   Find the section of uncommented lines near the bottom.
+   Edit the first of those lines to use 'trust' (instead of 'peer') authentication for user postgres on localhost:
    ```
    local   all             postgres                                trust
    ```
