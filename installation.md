@@ -49,6 +49,10 @@
    ```
    sudo vim /etc/postgresql/9.6/main/pg_hba.conf
    ```
+   Edit the first line to use 'trust' authentication for user postgres on localhost:
+   ```
+   local   all             postgres                                trust
+   ```
    Add the following line to the Authentication section at the bottom:
    ```
    host    tekdb           USERNAME           0.0.0.0/0               md5
