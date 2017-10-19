@@ -48,12 +48,7 @@
    sudo -u postgres createuser -s -P USERNAME
    sudo -u postgres createdb -O USERNAME tekdb
    sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" tekdb
-   sudo -u postgres psql tekdb
-   ```
-   This puts you in a SQL prompt inside of the new tekdb DataBase. This step ensures that the default PostgreSQL user 'postgres' has all of the privileges that will be used during further configuration of the database in the following steps:
-   ```
-   ALTER USER postgres WITH SUPERUSER;
-   \q
+   sudo -u postgres psql -c "ALTER USER postgres WITH SUPERUSER;" tekdb
    ```
 1. Enable External Access to Postgres
    Enable authentication from remote access
