@@ -36,12 +36,15 @@
    ```
    sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main"
    sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
+   ```
+   Press Enter to accept
+   ```
    wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
    sudo apt update
    sudo apt install postgresql-9.6 postgresql-contrib-9.6 postgis postgresql-9.6-postgis-2.3 -y
-   '''
+   ```
    Replace USERNAME with an appropriate username for your database user below.
-   '''
+   ```
    sudo -u postgres createuser -P USERNAME
    sudo -u postgres createdb -O USERNAME tekdb
    sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" tekdb
