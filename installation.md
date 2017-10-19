@@ -48,7 +48,6 @@
    sudo -u postgres createuser -s -P USERNAME
    sudo -u postgres createdb -O USERNAME tekdb
    sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" tekdb
-   sudo -u postgres psql -c "ALTER USER postgres WITH SUPERUSER;" tekdb
    ```
 1. Enable External Access to Postgres
    Enable authentication from remote access
@@ -138,7 +137,7 @@
    ```
    python /usr/local/apps/TEKDB/TEKDB/manage.py createsuperuser
    ```
-   - If migrating old MTKEDB data in, [follow steps in this document](https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
+   - If migrating old MTKEDB data in, [follow steps in this document].(https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
 1. Test your installation with Django’s Dev Server
    - If you need to debug and test here:
       1. Make sure network traffic is allowed on port 8000
