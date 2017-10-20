@@ -80,4 +80,44 @@
    * `python manage.py import_sql /PATH/TO/DATA.sql`
       * Where `/PATH/TO/DATA.sql` is where you put the .sql file from the Bullzip export on the Linux server.
 
+# Migrating Spatial Data
+To sync spatial data with actual “place” and “locality” records, you must first import the base Access Data (see previous section). To use the spatial data it must be imported into the same PostGIS-enabled PostgreSQL database as the base data. 
+
+This process is best manages using ArcGIS to export the data to an ESRI Shapefile. This can be managed via Open-Source Tools, but the processes are complex and arduous, and will not be covered in this document.
+
+## Using ESRI ArcGIS ArcMap to convert .mbd to Shapefile
+These steps are written for users with little ArcGIS experience. If you know a faster way to accomplish the main tasks feel free to ignore the 'how'.
+* Open ArcGIS
+* Set the data frame's coordinate system to WGS 1984 (EPSG:4326)
+   * Right-Click on the map and select 'Data Frame Properties'
+   * Click the Coordinate System tab
+   * Geographic Coordinate Systems  → World → WGS 1984
+      * **NOTE:** MTKEDB's default appears to be 26910: NAD 1983 UTM zone 10N
+   * Click 'Apply'
+* File → Add Data → Add Data
+   * In dialog box, find your extracted copy of MTKED
+      * MTKEDB\backend\gis\ethnographic_places.mdb
+      * Underneath there are two sets of features:
+         * Places
+         * Localities
+      * Select the feature type you wish to export and click add
+* On each layer you wish to export:
+   * Right Click
+      * Data → Export Data
+         * Export: All Features
+         * Use the same coordinate system as: The Data Frame
+         * Output feature class: Select where you'd like to create the new shapefile
+         * Click 'OK'
+* **NOTE:** If you followed these directions exactly your resulting shapefile should be in the WGS 1984 projection. There are other ways to set this projection that might be easier for you. If the projection is not set to this, it will have implications in the shp2pgsql steps below.
+* Copy the shapefiles over to the TEK DB server
+   * Using WinSCP will make this fairly easy
+   * If you can’t install WinSCP, then:
+      * Move the files to a shared network drive
+      * Install samba (with smbclient) on the Ubuntu Server
+      * Use smbclient from the command line to connect and copy the files over
+
+## Import Shapefiles into PostGIS DB
+* ??? (TBD: Working on the script to simplify this now)
+
+
 
