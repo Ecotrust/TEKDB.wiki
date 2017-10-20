@@ -14,7 +14,7 @@
 1. Install Dependencies
    ```
    sudo apt-get update
-   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 -y
+   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python-gdal python3-gdal -y
    ```
 1. Clone repository into /usr/local/apps/
    ```
