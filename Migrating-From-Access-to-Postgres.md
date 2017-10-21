@@ -117,7 +117,18 @@ These steps are written for users with little ArcGIS experience. If you know a f
       * Use smbclient from the command line to connect and copy the files over
 
 ## Import Shapefiles into PostGIS DB
-* ??? (TBD: Working on the script to simplify this now)
+* SSH into the TEK DB server (Windows users should use PuTTY)
+   * Ask your Sysadmin if you don't know the credentials
+* Change directory to the project folder:
+   * `cd /usr/local/apps/TEKDB/`
+* Activate the python virtual environment:
+   * `source ./env/bin/activate`
+* Change directory into the application folder:
+   * `cd TEKDB/`
+* Run the import script:
+   * `python manage.py import_shp /PATH/TO/SHAPEFILE.shp`
+      * Where `/PATH/TO/SHAPEFILE.shp` is where you put the .shp file (along with the other required files for a shapefile) from the ArcGIS export on the Linux server.
+
 
 
 
