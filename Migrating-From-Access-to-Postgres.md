@@ -128,6 +128,8 @@ These steps are written for users with little ArcGIS experience. If you know a f
 * Run the import script:
    * `python manage.py import_shp /PATH/TO/SHAPEFILE.shp`
       * Where `/PATH/TO/SHAPEFILE.shp` is where you put the .shp file (along with the other required files for a shapefile) from the ArcGIS export on the Linux server.
+      * **NOTE:** the '.shp' at the end is required. The script will know to pull in the other shapefile files as necessary.
+   * Do this for each of the shapefiles you create (up to 6: Places-Polygons/Lines/Points, Localities-Polygons/Lines/Points)
 
 
 
