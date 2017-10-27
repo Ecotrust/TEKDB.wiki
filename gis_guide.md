@@ -51,10 +51,51 @@ Spatial data is stored in PostgreSQL/PostGIS differently than most spatial sourc
       * Click ‘Apply’
 
 ## Layer Information
+The 'places' table contains the following attributes. Notes on fields that require a join are included as well:
+
+* **enteredbyname** - the name of the user who first created the data in the database, if available
+* **enteredbytribe** - the name of the tribe that the user who first created the data in the database belongs to
+* **enteredbytitle** - the title of the user who first created the data in the database
+* **enteredbydate** - the date that this record was first created
+* **modifiedbyname** - the name of the last user to modify this record
+* **modifiedbytitle** - the title of the last user to modify this record
+* **modifiedbytribe** - the tribe of the last user to modify this record
+* **modifiedbydate** - the date this record was last edited
+* **placeid** - the primary key of the table
+* **indigenousplacename** - the place's traditional indigenous name
+* **indigenouosplacenamemeaning** - a translation of the place's indigenous name to English
+* **englishplacename** - the English name used for the place
+* **islocked** - a leftover remnant from the MTKEDB database (depricated)
+* **geometry** - the spatial data field, possibly represented as the geometry type
+* **source** - the name of the source of this data
+* **digitizedby** - the name of the user who digitized this record
+* **digitizeddate** - the date this record was digitized
+* **planningunitid** - the ID of the planning unit this place is associated with
+   * Join with '(db name).public.lookupplanningunit' to get the name
+* **primaryhabitat** - the ID of the habitat type
+   * Join with '(db name).public.lookuphabitat' to get the name
+* **tribeid** - the ID of the tribe
+   * Join with '(db name).public.lookuptribe' to get the name
+
+For More information on what data is available in the remaining layers and how they are joined, please see the [Table Definitions](#) documentation (coming soon).
 
 ## Other Ways To Connect
 This spatial data is made available to a wide assortment of tools for viewing, access, and analysis. Here are a few options:
 * **[QGIS](http://www.qgis.org/en/site/)** - An Open Source alternative to ArcMap. Good for when you are on a computer that doesn't have an ArcGIS license.
 * **[PGAdminIII](https://www.pgadmin.org/)** - A database browser designed specifically for connecting to, navigating, and querying PostgreSQL databases. Does not have a way to view spatial data. 
 * **Web Browser** - The TEK application displays spatial data on maps within most web browsers. Administrators even have the ability to create, edit, and delete this data.
+
+## Differences between TEKDB and MTKEDB
+The MTKEDB was an AccessDB where a separate spatially-enabled Access database was made available so both the MTKEDB Application users and the GIS crew on ArcGIS could enter info and sync data about the places in the database. Also, it is intended to be installed on Windows servers within a network and run via Microsoft Access.
+
+The new TEKDB is a web application built on a PostgreSQL database. Spatially-enabled with PostGIS, all of the data can coincide in the same database at once without having to synchronize on an ID field. It is installed on a Linux server and run through a web-browser.
+
+Connecting to the old tool was somewhat automated - install and run the add-in, connect to the spatial-database to the places and localities layers, point the application toolbar at the non-spatial database to define the joining ID between the two databases. It came pre-zoomed in to the Tolowa region with a number of helpful layers: NatGeo_World_Map, Populated Places, Water Features, Streams, Water Bodies, Township and Range, Counties, and Quads.
+
+The convenience of the add-in is commendable, and it is recommended that if you are used to it, keep the template it created for MTKEDB projects, but going forward, you will want to replace the old Places and Localities layers with the new ones (by connecting to the PostgreSQL database, as described below).
+
+Since the new DB is consolidated, the old styling on places will not carry over and will have to be redone. Also, a few fields (such as FeatType) now have new names (such as primaryhabitat) that match the non-spatial Access Database rather than the spatial one integer values, representing an ID in the lookuphabitat table.
+
+Despite this inconvenience, there are a number of advantages to the new database. The largest of which is that data browsers can see spatial data within the tool (in fact, editors can even edit this spatial data), and in the meantime, GIS professionals can access all of the data directly through ArcGIS. Another major difference, in terms of maintaining database integrity, is the consolidation of the Places and Localities tables - data no longer has to be duplicated between the spatial and non-spatial tables and kept in sync. All parties are looking at the same live data.
+
 
