@@ -100,6 +100,17 @@ Can be restarted with `sudo service uwsgi restart`
 For more information, check out the [uWSGI Project website](https://uwsgi-docs.readthedocs.io/en/latest/).
 
 ## Troubleshooting
+### Lost Django Admin Password
+Only Admin users can create or edit users, and this includes passwords.
+If no administrator is able to login, this can be alarming, but it is easily fixed from the back end.
+* Log in to the server
+* Navigate to the project folder (likely /usr/local/apps/TEKDB)
+* Activate the virtual environment `source env/bin/activate`
+* Navigate to the manage.py file (either here or in ./TEKDB)
+* Create a new Super User with `python manage.py createsuperuser`
+   * You will be prompted to provide a username and a password
+* Log in with the new Super User and reset the Admin passwords to something they will remember
+
 ### Site is Down
 * Is the error:
    * **404 - not found:**
