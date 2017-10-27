@@ -1,6 +1,10 @@
 #TEK DB
+## Setup
 * [Installation](installation)
-* [Convert Access to Django Schema](converting_databases)
-* [Migrating Database Data](migrate_data)
-* [Use Cases](use_cases)
-* [Notes Workspace](notes)
+* [Migrating MTEKDB Data into TEKDB](https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
+
+## User Guides
+* [User Guide](user_guide)
+* [Tool Administrator Guide](admin_guide)
+* [GIS Guide](gis_guide)
+* [Systems Administrator and Maintenance Guide](sysadmin_guide)
