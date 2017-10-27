@@ -35,7 +35,7 @@ Spatial data is stored in PostgreSQL/PostGIS differently than most spatial sourc
 * Add '(db name).public.places' to your 'Table Of Contents' three times.
 * Note which feature type (Point, Line, Polygon) is represented in all three.
 * Change the other two so that all three are represented:
-   * Right Click
+   * Right Click on the layer name
    * Select 'Properties'
    * Under the 'Source' tab:
       * Click the ‘Change Query’ button
