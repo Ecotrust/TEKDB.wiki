@@ -44,7 +44,7 @@ The following fields are all directly editable except password, which provides a
 * Title - The user's title
 * Access level:
    * -----
-      * Defaults to the same permissions as 'Reader' (Read Only)
+      * Defaults to the same permissions as 'Reader' (Read Only). See below.
    * Administrator
       * Can browse the database.
       * Can Add, Edit, or Delete anything. 
@@ -64,5 +64,50 @@ The following fields are all directly editable except password, which provides a
    * This data is tracked automatically, but can be set by hand here.
 
 ## Updating The Data
+### Explore - Page Contents
+This section is unique:
+* The page records are already created for you
+   * Do not add 'PAGE CONTENT' records to this list
+   * Be sure to always have the following records:
+      * Welcome
+      * Help
+      * About
+* Rather than the usual text and select fields, this record has a 'Rich Text Editor' for its main field
+* Data can be entered into two ways.
+
+Taking a look at the fields you have:
+* Page - This determines what page on the site will display the content you enter into the fields below. Currently the tool only offers 3 pages that can be controlled from here: 'Welcome', 'Help', and 'About. All three are required, so be sure to have 3 records, each with a separate value for this field. 
+* Content - The rich text editor allows any user who can use a word processor to control the content and the look/feel of the web page as displayed to the user. This includes images, color, font, justification, and even links.
+* Is html - If selected, 'Content' will be ignored and the page will render whatever html you put in the 'Html content' field. 
+*Html content - We don't expect most users to know html, but if the time comes when you want more control over the look of the landing page beyond what the rich text editor offers - and you can express that in html, then select the 'Is html' field above, then insert your html here.
+
+### Records
+There are 5 types of physical things that this database will have entries for:
+#### Activities
+These are physical activities people participate in. They are required to be associated with a Place Resource.
+Fields:
+* Place resource (required) - a 'Place Resource' record.
+   * This can be added or edited 'on-the-fly' using the pencil (edit) and green plus (add) icons
+* Participants - select from a list of lookup participants
+   * The options come from items under 'Supplemental lookups - Participants' covered below.
+   * This can be added or edited 'on-the-fly' using the pencil (edit) and green plus (add) icons
+      * only by Administrator users.
+* Technique - select from a list of lookup techniques
+* Excerpt - a blurb or description of the activity from source material
+* Activity type - select from a list of lookup activities
+* Full activity description - A complete description of the activity
+
+Relationships:
+* Bibliographic Sources
+* Media
+
+#### Bibliographic Sources
+Formerly 'Citations'.
+
+Source materials where records can be references in detail.
+
+Fields:
+* Reference Type - This must be selected before you are presented with fields to fill in for the source.
+
 
 ## Maps and Spatial Data
