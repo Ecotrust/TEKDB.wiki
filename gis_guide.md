@@ -50,5 +50,11 @@ Spatial data is stored in PostgreSQL/PostGIS differently than most spatial sourc
       * Click ‘Finish’
       * Click ‘Apply’
 
+## Layer Information
 
+## Other Ways To Connect
+This spatial data is made available to a wide assortment of tools for viewing, access, and analysis. Here are a few options:
+* **[QGIS](http://www.qgis.org/en/site/)** - An Open Source alternative to ArcMap. Good for when you are on a computer that doesn't have an ArcGIS license.
+* **[PGAdminIII](https://www.pgadmin.org/)** - A database browser designed specifically for connecting to, navigating, and querying PostgreSQL databases. Does not have a way to view spatial data. 
+* **Web Browser** - The TEK application displays spatial data on maps within most web browsers. Administrators even have the ability to create, edit, and delete this data.
 
