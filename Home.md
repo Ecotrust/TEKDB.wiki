@@ -8,3 +8,6 @@
 * [Tool Administrator Guide](admin_guide)
 * [GIS Guide](gis_guide)
 * [Systems Administrator and Maintenance Guide](sysadmin_guide)
+
+## Database Information
+* [Relationships and Layer Definitions](relationship_definitions)
