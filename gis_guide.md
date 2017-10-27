@@ -77,7 +77,7 @@ The 'places' table contains the following attributes. Notes on fields that requi
 * **tribeid** - the ID of the tribe
    * Join with '(db name).public.lookuptribe' to get the name
 
-For More information on what data is available in the remaining layers and how they are joined, please see the [Table Definitions](#) documentation (coming soon).
+For More information on what data is available in the remaining layers and how they are joined, please see the [Layer Definitions](relationship_definitions) documentation.
 
 ## Other Ways To Connect
 This spatial data is made available to a wide assortment of tools for viewing, access, and analysis. Here are a few options:
