@@ -2,23 +2,41 @@
 
 ## Dependency Stack
 * Operating System (pick 1): 
-   * Ubuntu 16.04 LTS (recommended/supported)
+   * **Ubuntu 16.04 LTS** (recommended/supported)
    * Other Linux Server distributions
    * Windows Server
 * Web Server (pick 1):
-   * NGINX (recommended/supported)
+   * **NGINX** (recommended/supported)
    * Apache
    * IIS (for Windows)
 * Database:
-   * PostgreSQL with PostGIS extension
+   * **PostgreSQL with PostGIS extension**
 * Language:
-   * Python 3.5+
+   * **Python 3.5+**
 * Framework:
-   * Django 1.11
+   * **Django 1.11**
 
 ## Code Source
 All code and documentation is available for free (under the [MIT license](https://raw.githubusercontent.com/Ecotrust/TEKDB/master/LICENSE)) on Github:
 [https://github.com/Ecotrust/TEKDB](https://github.com/Ecotrust/TEKDB)
+
+## Exporting the data
+If you are reinstalling the tool and need to preserve or migrate your data (not the same as migrating from the old Microsoft Access-based MTKEDB) you can create a 'fixture' (a backup file) that can be imported into new instances of the TEK DB.
+To do so:
+* Decide on a safe place to write the file to
+* Decide on a meaningful name for the file, like tek_db_fixture_YYYYMMDD.json
+   * where YYYYMMDD is today's date
+   * json is the data format. If you don't name it with the .json extension this process will still work.
+* Navigate to your project and activate your virtual environment:
+```
+cd /usr/local/apps/TEKDB
+source env/bin/activate
+cd ./TEKDB  #if manage.py is not in this TEKDB dir
+```
+* Then run this WHOLE command to dump the data (the order is very specific to protect data dependencies) replacing the file at the end after the `>` with the file you chose above
+```
+python manage.py dumpdata --indent=2 auth.Group Lookup.LookupPlanningUnit Lookup.LookupTribe Lookup.LookupHabitat TEKDB.Places Lookup.LookupResourceGroup TEKDB.Resources Lookup.LookupPartUsed Lookup.LookupCustomaryUse Lookup.LookupSeason Lookup.LookupTiming Relationships.PlacesResourceEvents Lookup.LookupParticipants Lookup.LookupTechniques Lookup.LookupActivity TEKDB.ResourcesActivityEvents Lookup.People Lookup.LookupReferenceType Lookup.LookupAuthorType TEKDB.Citations Relationships.PlacesCitationEvents Lookup.CurrentVersion Lookup.LookupLocalityType TEKDB.Locality Relationships.LocalityGISSelections Relationships.LocalityPlaceResourceEvent Lookup.LookupMediaType Lookup.LookupUserInfo TEKDB.Media Relationships.MediaCitationEvents Relationships.PlaceAltIndigenousName Relationships.PlaceGISSelections Relationships.PlacesMediaEvents Relationships.PlacesResourceCitationEvents Relationships.PlacesResourceMediaEvents Relationships.ResourceActivityCitationEvents Relationships.ResourceActivityMediaEvents Relationships.ResourceAltIndigenousName Relationships.ResourceResourceEvents Relationships.ResourcesCitationEvents Relationships.ResourcesMediaEvents Accounts.UserAccess Accounts.Users explore.PageContent > /path/to/your/file.json
+```
 
 ## Updating The Code
 The code is all on GitHub and available to the public. Git, a tool for sharing the code and tracking changes made to it is already installed on your server. With these two pieces in place, getting code updates fairly easy, but can contain risks: 
@@ -52,16 +70,74 @@ sudo apt-get upgrade
 Restart the server if prompted and server traffic is anticipated to be light.
 
 ## Services
+A deeper dive into some of the most important and dynamic pieces of the tool stack. Please note that commands below assume you are on Ubuntu Linux, and you may need to find another command to perform the same task on other operating systems. Links to each tool's website is provided in case more information is needed.
+
 ### PostgreSQL & PostGIS
 The database server, if causing problems, can be restarted with `sudo service postgres restart`.
 
 On Linux, you can find most of PostgreSQL's files here: /etc/postresql
+By default, logs will be kept here: /var/log/postgresql/
 
-For more information, checkout out the [PostgreSQL website](https://www.postgresql.org/).
+For more information, check out the [PostgreSQL website](https://www.postgresql.org/) and the [PostGIS website](http://postgis.net/).
 
 ### NGINX
+The HTTP server. Can be restarted with `sudo service nginx restart`
 
+NGINX's files can be found in /etc/nginx
+Configuration is managed in /etc/nginx/sites-available/tekdb
+   * A symlink to this file exists in /etc/nginx/sites-enabled/ if the site is live
+Both access and error logs are held in /var/logs/nginx/ by default
+
+For more information, check out the [NGINX website](https://www.nginx.com).
 
 ### uWSGI
+A service enabling Django projects (and other webapp frameworks) to be served by HTTP servers.
 
+Can be restarted with `sudo service uwsgi restart`
 
+**Note:** Via the current deployment docs uwsgi is not configured to respond to this. If this does not work, rebooting the server will.
+
+For more information, check out the [uWSGI Project website](https://uwsgi-docs.readthedocs.io/en/latest/).
+
+## Troubleshooting
+### Site is Down
+* Is the error:
+   * **404 - not found:**
+      * Check that NGINX is running with `sudo service nginx status` 
+         * replace `status` with `start` if not
+      * Check the NGINX logs for clues
+      * Check the PostgreSQL logs
+      * Check the (virtual) hardware:
+         * Is the hard drive full (can happen from old logs building up or lots of media served from the tool)
+            * See if you can't clear enough space by deleting old log files
+            * Increase the hard drive capacity
+      * Check the network:
+         * are you on the same network as the tool?
+         * does the given URL point to the server's IP address in your DNS records?
+         * is NGINX configured to listen to requests to the given url?
+         * is NGINX listening on port 80 (or whichever port the request is being made to)
+      * If all else fails, turn it off and on again.
+   * **A page loads, but tool doesn't show:**
+      * Check network configuration (as above)
+      * Check NGINX is running
+      * Check NGINX logs to confirm it is receiving the requests
+      * Check NGINX config to see that it is correct
+      * Check uWSGI is running and configured correctly
+      * Restart services one at a time and test in this order:
+         * uWSGI
+         * NGINX
+         * The server itself
+   * **A Django Error** (yellow header with gray debug information):
+      * **NOTE:** this page should not show - be sure to set DEBUG = False in your settings.py and local_settings.py files
+      * Review the page content for hints.
+      * Review the NGINX docs for hints.
+      * Restart uWSGI
+      * Reboot the server
+      * Create an issue on the GitHub project describing the error and what how it was triggered.
+   * **A Plain Error Page** (Bold black header, plan black text on white background):
+      * Follow same steps as **404 - Not found** error
+   * **Page content appears but is mangled**:
+      * Does page still look mangled on a wider browser window?
+      * No images or improper page layout:
+         * from the virtual environment and project folder, run `python manage.py collectstatic`
+      * Refresh browser cache
