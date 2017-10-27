@@ -6,7 +6,7 @@ Based on steps from [this guide for ArcMap 10.4](http://desktop.arcgis.com/en/ar
 
 ### Adding the connection to your catalog
 To connect to the database, a connection record will need to be added to the catalog, either via ArcMap or ArcCatalog. These steps walk you through this using ArcMap:
-* Collect the following information from your Systems Administrator or IT department (determined during [Server Installation](installation):
+* Collect the following information from your Systems Administrator or IT department (determined during [Server Installation](installation)):
    * The TEK DB IP address
       * The format (IPv4) should be 4 numbers between 0 and 255 separated by a period, such as 192.168.0.1
    * The TEK PostgreSQL DB user name
