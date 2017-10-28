@@ -161,6 +161,50 @@ The data in these fields drives the selection options for many of the drop down 
 * Tribes
 * User Info
 
+## Maps and Spatial Data (Places)
+![](https://github.com/Ecotrust/TEKDB/blob/master/docs/Documentation_images/Drawing_Places.png?raw=true)
+Drawing spatial data directly in the tool is one of the greatest strengths of the TEK tool.
 
+### Navigating the Map
+Navigating the map should feel familiar for anyone who's used Google Maps, Bing Maps, Apple Maps, or any of the common web maps out there. 
+* Move the map ('Pan') - Click and drag with a mouse
+   * If in drawing mode, this will still work, but you can also click the hand button 'Drag Map' to be sure.
+* Zoom in or out - Use the on-screen buttons, or use your mouse's scroll wheel if it has one.
+* Coordinates - as you move your mouse over the screen, the coordinates will be shown the the bottom right
+* Scale - To get an idea of how big something on the map is, use the 'scale bar' in the bottom right.
+* Attribution - The base maps have owners who deserve credit. These credits are printed here as links to the layers' metadata
 
-## Maps and Spatial Data
+### Drawing Places
+You can draw three different types of shapes: Points, Lines (paths), and Polygons (areas)
+
+#### Drawing Points
+1. Click on the Pencil icon
+1. Click on the map
+   1. Your point will not appear.
+1. Click somewhere else on the map to change your point
+
+#### Drawing Lines
+1. Click on the 'Draw Line' button
+1. Click on the map once to place first point in the line
+1. Click again to add another segment to your path
+1. Double-click to set your last point on your path
+1. If you need to start over, click again on a new place to start a new path
+
+#### Drawing Polygons
+1. Click on the 'Draw Area' button
+1. Click on the map to set your first corner (or vertex)
+1. Keep clicking to add more corners (vertices)
+1. After your second click, a shaded area will appear to show you what your shape will look like with each click
+1. Double-click to finish your shape
+1. If you need to start over, click again on a new place to start your new shape
+
+### Editing Existing Drawings
+If your shape is just slightly wrong, you don't have to delete it and start over. Instead you can move any point or vertex you wish, as well as add new ones to lines and polygons.
+1. With a drawing you want to edit already on the map, click the 'Edit Drawing' button
+1. Click on your drawing
+1. Clear circles will appear at all of your corners, faded circles will appear at the mid-points between each set of corners (except for on point drawings)
+1. Click and drag clear circles to move and adjust your corners
+1. Click and drag faded circles to create new corners in your drawing.
+
+### Deleting Drawings
+If you are not ready to have a drawing associated with your place, click the 'Delete all Features' link beneath the map to clear everything.
