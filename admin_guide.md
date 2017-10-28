@@ -64,6 +64,33 @@ The following fields are all directly editable except password, which provides a
    * This data is tracked automatically, but can be set by hand here.
 
 ## Updating The Data
+After a brief description of the general layouts of the forms, a few of the unique forms will be highlighted below. If you are looking for more information on how the records are all related, check out the [Relationships and Layer Definitions](relationship_definitions).
+
+### Creating and Editing records in general
+Whether creating or editing a record, the forms will look the same. Forms will be filled in like any other web form. There are a few things to note on each of these forms:
+* History (Button)
+   * A button in the top right - it will reveal all changes, when, and by who made to the record you have open
+* Drop Downs - Most (not all) of the drop downs pull their values from the records in the 'Supplemental Lookups' section. These are only editable by Administrator users.
+   * Some drop downs represent relationships with other records.
+* Pencil and Plus icons - if these icons appear next to a drop down, it means you can change details about the options you have to select from. Click the pencil to edit the selected option. Click the plus to add an entirely new option.
+* History (Blue Bar)
+   * Fields immediately below this bar are read-only. The tool keeps track of who creates or edits what and when.
+* **Relationships** ("Related...")
+   * At the bottom of each form you can create the relationships between these records directly (rather than having to create one record, then another one to reference it). All available relationships should have a gray bar reading 'Related [relationship record name] (SHOW). Click on 'SHOW' to view the form.
+   * Click '+ Add _____' to reveal the form fields.
+   * Click '+ Add another _____' to continue creating multiple relationships in a single session
+   * Fill out or edit these forms as you would any other
+   * Click 'HIDE' (where 'SHOW' was) if you want to hide the forms for this relationship.
+* Bottom Buttons
+   * Delete - push this if you want to delete the record
+      * You will first be prompted to confirm that you wish to delete it
+      * You will be shown all records related to the one you have chosen to delete.
+      * If you delete this record, all revealed related records will be deleted too.
+   * Save and add another
+   * Save and continue editing
+   * Save
+      * returns you to the selection screen for the record type you are currently modifying
+
 ### Explore - Page Contents
 This section is unique:
 * The page records are already created for you
@@ -83,31 +110,57 @@ Taking a look at the fields you have:
 
 ### Records
 There are 5 types of physical things that this database will have entries for:
-#### Activities
-These are physical activities people participate in. They are required to be associated with a Place Resource.
-Fields:
-* Place resource (required) - a 'Place Resource' record.
-   * This can be added or edited 'on-the-fly' using the pencil (edit) and green plus (add) icons
-* Participants - select from a list of lookup participants
-   * The options come from items under 'Supplemental lookups - Participants' covered below.
-   * This can be added or edited 'on-the-fly' using the pencil (edit) and green plus (add) icons
-      * only by Administrator users.
-* Technique - select from a list of lookup techniques
-* Excerpt - a blurb or description of the activity from source material
-* Activity type - select from a list of lookup activities
-* Full activity description - A complete description of the activity
-
-Relationships:
-* Bibliographic Sources
+* Activities
+* Bibliographic Sources (formerly 'Citations')
+   * **Reference Type** must be selected before you are presented with fields to fill in for the source.
 * Media
+   * **Limited Access?** - If 'Yes', 'Reader' users will not be able to view or download the media file, only the record information.
+   * Historic Location - This field will only show if migrating from the old MTKEDB tool
+      * Shows the location that the file had been stored so it can be found and uploaded to the new tool
+      * Once a file has been uploaded, this field will disappear
+* Places
+   * **Place Geometry** - A map field. Read the [section below](#Maps_and_Spatial_Data) for tips on how to best use it.
+### Relationships
+Entries to describe the relationship between records, or add alternative names
+* Activity - Media
+* Activity - Sources
+* Media - Sources
+* Place-Resources - Media
+* Place-Resources - Sources
+* Places - Alternate Names
+* Places - Media
+* Places - Resources
+* Places - Sources
+   * More complex than the others due to the close relationship with activities, seasonality, and the multiple uses of some resources.
+* Resource Alternative Names
+* Resources - Media
+* Resources - Resources
+   * Saving one of these will create two entries (one for each resource related)
+   * Deleting one of the pair will delete both (as any related entry would be deleted)
+* Resources - Sources
 
-#### Bibliographic Sources
-Formerly 'Citations'.
+### Supplemental Lookups
+The data in these fields drives the selection options for many of the drop down lists encountered while editing Relationship or Record entries. For this reason, most of these are just a single text field.
+* Activities (types)
+* Author Types
+* Current Versions
+   * Leftover from Microsoft Access Table data. Not used
+* Customary Uses
+* Habitats
+* Media Types
+   * Name field and category (if type of data should be handled the same as another)
+* Participants
+* Parts Used
+* People
+* Planning Units
+* Reference Types
+* Resource Groups
+* Seasons
+* Techniques
+* Timings
+* Tribes
+* User Info
 
-Source materials where records can be references in detail.
-
-Fields:
-* Reference Type - This must be selected before you are presented with fields to fill in for the source.
 
 
 ## Maps and Spatial Data
