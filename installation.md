@@ -14,7 +14,7 @@
 1. Install Dependencies
    ```
    sudo apt-get update
-   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python-gdal python3-gdal -y
+   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python-gdal python3-gdal python3-dev build-essential -y
    ```
 1. Clone repository into /usr/local/apps/
    ```
@@ -155,6 +155,14 @@
    ```
    sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local
    ```
+   ~~sudo cp /usr/local/apps/TEKDB/deployment/tekdb.ini /etc/uwsgi/apps-available/~~
+   ~~cp /usr/local/apps/TEKDB/deployment/uwsgi.service /etc/systemd/system/~~
+   ~~sudo systemctl daemon-reload~~
+   ~~sudo systemctl start uwsgi~~
+   ~~sudo systemctl enable uwsgi~~
+   ~~systemctl status uwsgi~~
+   
+   
 1. Set Media Folder Permissions:
    ```
    sudo groupadd mediausers
