@@ -159,8 +159,8 @@
    sudo ln -s /usr/local/apps/TEKDB/deployment/tekdb.ini /etc/uwsgi/apps-enabled/
    sudo service uwsgi start
    sudo service uwsgi restart
+   sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local
    ```
-   ~~sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local~~
    
 1. Set Media Folder Permissions:
    ```
