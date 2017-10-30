@@ -56,8 +56,6 @@ The code is all on GitHub and available to the public. Git, a tool for sharing t
    1. If new tables are added or old tables are changed this should update your database schema and transform any necessary data appropriately, but this comes with some risk to your data, hence the backup recommendation.
 1. Collect 'static files' to be served by the application: `python manage.py collectstatic`
 1. Restart uWSGI: `sudo service uwsgi restart`
-   1. The above solution does not work as intended - the server itself will need a restart in this case
-
 
 ## OS Security Updates
 Newer versions of Ubuntu Linux can now be set up to download and install security patches by default, and a cron job can be created to restart them during convenient hours if needed.
@@ -94,8 +92,6 @@ For more information, check out the [NGINX website](https://www.nginx.com).
 A service enabling Django projects (and other webapp frameworks) to be served by HTTP servers.
 
 Can be restarted with `sudo service uwsgi restart`
-
-**Note:** Via the current deployment docs uwsgi is not configured to respond to this. If this does not work, rebooting the server will.
 
 For more information, check out the [uWSGI Project website](https://uwsgi-docs.readthedocs.io/en/latest/).
 
