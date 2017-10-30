@@ -150,18 +150,17 @@
    sudo cp /usr/local/apps/TEKDB/deployment/tekdb_nginx.conf /etc/nginx/sites-available/tekdb
    sudo rm /etc/nginx/sites-enabled/default
    sudo ln -s /etc/nginx/sites-available/tekdb /etc/nginx/sites-enabled/tekdb
+   sudo cp /usr/local/apps/TEKDB/deployment/uwsgi_params /etc/nginx/
    ```
 1. Configure UWSGI and boot proceses:
    ```
-   sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local
+   sudo cp /usr/local/apps/TEKDB/deployment/emperor.ini /etc/uwsgi/
+   sudo ln -s /usr/local/apps/TEKDB/deployment/uwsgi.service /etc/systemd/system/
+   sudo ln -s /usr/local/apps/TEKDB/deployment/tekdb.ini /etc/uwsgi/apps-enabled/
+   sudo service uwsgi start
+   sudo service uwsgi restart
    ```
-   ~~sudo cp /usr/local/apps/TEKDB/deployment/tekdb.ini /etc/uwsgi/apps-available/~~
-   ~~cp /usr/local/apps/TEKDB/deployment/uwsgi.service /etc/systemd/system/~~
-   ~~sudo systemctl daemon-reload~~
-   ~~sudo systemctl start uwsgi~~
-   ~~sudo systemctl enable uwsgi~~
-   ~~systemctl status uwsgi~~
-   
+   ~~sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local~~
    
 1. Set Media Folder Permissions:
    ```
