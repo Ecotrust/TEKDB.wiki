@@ -65,7 +65,7 @@ The 'places' table contains the following attributes. Notes on fields that requi
 * **indigenousplacename** - the place's traditional indigenous name
 * **indigenouosplacenamemeaning** - a translation of the place's indigenous name to English
 * **englishplacename** - the English name used for the place
-* **islocked** - a leftover remnant from the MTKEDB database (depricated)
+* **islocked** - a leftover remnant from the MTKEDB database (deprecated)
 * **geometry** - the spatial data field, possibly represented as the geometry type
 * **source** - the name of the source of this data
 * **digitizedby** - the name of the user who digitized this record
