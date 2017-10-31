@@ -1,4 +1,4 @@
-# TEK DB Technical Infomation and Maintenance Manual
+# TEK DB Technical Information and Maintenance Manual
 
 ## Dependency Stack
 * Operating System (pick 1): 
