@@ -43,7 +43,7 @@ The following fields are all directly editable except password, which provides a
 * Affiliation - the Tribe the user is affiliated with
 * Title - The user's title
 * Access level:
-   * -----
+   * \-----
       * Defaults to the same permissions as 'Reader' (Read Only). See below.
    * Administrator
       * Can browse the database.
