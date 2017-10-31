@@ -4,7 +4,7 @@
 The **Traditional Ethnographic Knowledge Database** or "**TEKDB**" is a searchable repository of historic knowledge. Primarily focusing on tracing the relationships between natural resources and people, from where and how they are or have been collected to how they are used. This tools allows different groups of people to collect and store that data in an organized fashion so that it may be easily searched and shared.
 
 ## Registration
-To view the data, you mus first have an account to log in. If you do not have a username and password, you will need to reach out to the administrator of your instance of this tool to get set up. Who administrates the tool changes from instance to instance, so you may need to ask around. Hopefully information about this is presented on the site's 'help' or 'about' page.
+To view the data, you must first have an account to log in. If you do not have a username and password, you will need to reach out to the administrator of your instance of this tool to get set up. Who administers the tool changes from instance to instance, so you may need to ask around. Hopefully information about this is presented on the site's 'help' or 'about' page.
 
 ## Browsing Data
 ### Explore/Search Page
@@ -25,7 +25,7 @@ Once you've submitted an initial search, you will be brought to the results page
 
 **Filters** (Left Column) - In this column you can apply additional filters to refine your search. This includes choosing a list of categories to search, without having to include all categories, as mentioned above.
 
-**Pages** (Top Left just above results box) - Your search results could possibly return thousands of entries. To prevent them from all trying to show up in your browser at once, they are broken into 'pages' - sets of a certain number of entries. This number is set by the 'Results Per Page' field discussed below. Click on a page number or on the '«' or '»' to navigate one page back or forward respectively. This will not effect how much data is downloaded when downloading data (see below).
+**Pages** (Top Left just above results box) - Your search results could possibly return thousands of entries. To prevent them from all trying to show up in your browser at once, they are broken into 'pages' - sets of a certain number of entries. This number is set by the 'Results Per Page' field discussed below. Click on a page number or on the '«' or '»' to navigate one page back or forward respectively. This will not affect how much data is downloaded when downloading data (see below).
 
 **View Switch** (Center Top) - By default, you are presented with a list view. This view presents the data in a table with sortable columns. It is the most ordered and concise view. However, there are reasons users may wish to have a larger tiled view, such as for touch screens. Clicking on the left icon ('Tile View') will put you in the tile view with the same filters and on the same page as you were in the list view. Clicking on the right icon will bring you back to 'List View'.
 
