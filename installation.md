@@ -189,7 +189,27 @@ sudo dpkg-reconfigure --priority=low unattended-upgrades
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 ```
+To have the server automatically reboot when necessary to install security upddates:
+1. install the package `update-notifier-common`
+```
+sudo apt-get install update-notifier-common
+```
+1. edit the file `/etc/apt/apt.conf.d/50unattended-upgrades` near the bottom you will find the line
+```
+//Unattended-Upgrade::Automatic-Reboot "false";
+```
+uncomment it and set value to true:
+```
+Unattended-Upgrade::Automatic-Reboot "true";
+```
+To tell the server what time is most safe to reboot (when needed), uncomment the line
+```
+//Unattended-Upgrade::Automatic-Reboot-Time "02:00";
+```
+And set the time to your desired restart time.
+
 Read the source document for more details.
+
 ### Debugging
 - startup scripts logs: /var/log/rc.local/log
 - nginx error log: /var/log/nginx/tekdb.error.log
