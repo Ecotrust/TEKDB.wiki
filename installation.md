@@ -146,7 +146,7 @@
       1. punch your site's address at port 8000 into a browser, i.e.: `your.domain.com:8000`
 1. Install and configure NGINX
    ```
-   sudo apt-get install nginx
+   sudo apt-get install nginx -y
    sudo cp /usr/local/apps/TEKDB/deployment/tekdb_nginx.conf /etc/nginx/sites-available/tekdb
    sudo rm /etc/nginx/sites-enabled/default
    sudo ln -s /etc/nginx/sites-available/tekdb /etc/nginx/sites-enabled/tekdb
