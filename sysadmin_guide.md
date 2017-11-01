@@ -60,12 +60,14 @@ The code is all on GitHub and available to the public. Git, a tool for sharing t
 ## OS Security Updates
 Newer versions of Ubuntu Linux can now be set up to download and install security patches by default, and a cron job can be created to restart them during convenient hours if needed.
 
-If you would like to do this by hand on Ubuntu Linux, do the following:
+See the [unattended upgrade](installation#automatic-unattended-security-updates) steps in installation to see how this is (or was) done.
+
+Upgrading anything other than the security updates is not recommended, it can lead to destabilizing the tool. If you would like to upgrade by hand on Ubuntu Linux, do the following:
 ```
 sudo apt-get update
 sudo apt-get upgrade
 ```
-Restart the server if prompted and server traffic is anticipated to be light.
+Restart the server if prompted and server traffic is anticipated to be light. If you installed automatic updates and enabled restart in the installation steps, the server will restart when you configured it to (default is 2 AM).
 
 ## Services
 A deeper dive into some of the most important and dynamic pieces of the tool stack. Please note that commands below assume you are on Ubuntu Linux, and you may need to find another command to perform the same task on other operating systems. Links to each tool's website is provided in case more information is needed.
