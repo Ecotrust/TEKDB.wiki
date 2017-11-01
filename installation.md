@@ -175,6 +175,21 @@
    ```
 1. Test Server and Networking/Ports
 
+### Automatic (Unattended) Security Updates
+From the document [Using the "unattended-upgrades" package](https://help.ubuntu.com/community/AutomaticSecurityUpdates#Using_the_.22unattended-upgrades.22_package)
+
+Install the unattended-upgrades package if it isn't already installed (sudo apt-get install unattended-upgrades). 
+
+To enable it, do:
+```
+sudo dpkg-reconfigure --priority=low unattended-upgrades
+```
+(it's an interactive dialog) which will create `/etc/apt/apt.conf.d/20auto-upgrades` with the following contents:
+```
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+```
+Read the source document for more details.
 ### Debugging
 - startup scripts logs: /var/log/rc.local/log
 - nginx error log: /var/log/nginx/tekdb.error.log
