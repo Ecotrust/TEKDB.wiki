@@ -1,5 +1,6 @@
 # TEK DB
 ## Setup
+* [Requirements](Requirements)
 * [Installation](installation)
 * [Migrating MTEKDB Data into TEKDB](https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
 
