@@ -12,6 +12,13 @@ The following is a list of prerequisites that should be met before attempting to
       * PostGIS
       * Python3
 
+## Web Browser
+* Internet Explorer 9 or better
+* Microsoft Edge
+* Google Chrome
+* Mozilla FireFox
+* Safari
+
 ## IT
 ### If running on your own internal network:
 * A Firewall opening the following ports to desired networks:
