@@ -19,6 +19,9 @@ The following is a list of prerequisites that should be met before attempting to
 * Mozilla FireFox
 * Safari
 
+## Administrator
+This tool requires at least 1 user (preferably more) to be in charge of getting users registered and set up with passwords and curating the data in the database.
+
 ## IT
 ### If running on your own internal network:
 * A Firewall opening the following ports to desired networks:
