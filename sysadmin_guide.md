@@ -49,7 +49,9 @@ The code is all on GitHub and available to the public. Git, a tool for sharing t
 
 1. Log in to your server (via SSH for Linux)
 1. Change directories to TEK's code: `cd /usr/local/apps/TEKDB`
-1. Retrieve all code updates from GitHub: `git pull`
+1. Retrieve all code updates from GitHub:
+   * `git fetch`
+   * `git merge origin/master`
 1. Activate your virtual environment: `source env/bin/activate`
 1. If 'manage.py' is not in the current folder, cd into the TEKDB folder that does have it (most likely ./TEKDB)
 1. Run database migrations: `python manage.py migrate`
