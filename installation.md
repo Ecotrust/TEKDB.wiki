@@ -216,21 +216,23 @@ Read the source document for more details.
 - nginx access log: /var/log/nginx/tekdb.access.log
 
 ## Development:
-1. Create a development directory 
+1. Create a DEVELOPMENT DIRECTORY 
     1. this doc will assume Unix formatted addresses:
         1. if running Windows, you will use `\` instead of `/`
-    1. this doc assumes the location `/usr/local/apps/`
-        1. Windows would looks something like `C:\apps\`
+    1. Put this somewhere where your user has full privileges, like one of the following examples:
+        1. Linux: /home/YOUR_USER_NAME/projects
+        1. Max: /Users/YOUR_USER_NAME/projects
+        1. Windows would looks something like `C:\Users\YOUR_USER_NAME\projects`
 1. [Install Git](https://gist.github.com/derhuerst/1b15ff4652a867391f03)
-1. Clone repository into /usr/local/apps/
+1. Clone repository into your DEVELOPMENT DIRECTORY
     ```
-    cd /usr/local/apps/
+    cd /YOUR/DEVELOPMENT/DIRECTORY/
     git clone https://github.com/Ecotrust/TEKDB.git
     ```
 1. [Install Vagrant](https://www.vagrantup.com/docs/installation/)
 1. Deploy base box with Vagrant
     ```
-    cd /usr/local/apps/TEKDB/
+    cd /YOUR/DEVELOPMENT/DIRECTORY/TEKDB/
     vagrant up
     ```
     1. Wait while your new VM installs all of the required dependencies
@@ -242,7 +244,7 @@ Read the source document for more details.
     ````
 1. Update Local Settings
     1. File (same file, just accessed from either the host or the vm): 
-        1. On Host server: `/usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py`
+        1. On Host server: `/YOUR/DEVELOPMENT/DIRECTORY/TEKDB/TEKDB/TEKDB/local_settings.py`
         1. On Vagrant VM: `/usr/local/apps/TEKDB/TEKDB/local_settings.py`
     1. Things to change:
         1. SECRET_KEY: change to a long string of gibberish - you never need to type this in, so the longer and more complex the better
