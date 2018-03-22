@@ -237,12 +237,12 @@ Read the source document for more details.
     ```
     1. Wait while your new VM installs all of the required dependencies
     1. if you see an error like:
-    ```
-        default: cannot touch '/home/ubuntu/.bash_aliases'
-        default: : Permission denied
-        default: /vagrant/scripts/vagrant_provision_ubuntu.sh: line 43: /home/ubuntu/.bash_aliases: Permission denied
-    The SSH command responded with a non-zero exit status. Vagrant assumes that this means the command failed. The output for this command should be in the log above. Please read the output to determine what went wrong. 
-    ```
+        ```
+            default: cannot touch '/home/ubuntu/.bash_aliases'
+            default: : Permission denied
+            default: /vagrant/scripts/vagrant_provision_ubuntu.sh: line 43: /home/ubuntu/.bash_aliases: Permission denied
+        The SSH command responded with a non-zero exit status. Vagrant assumes that this means the command failed. The output for this command should be in the log above. Please read the output to determine what went wrong.
+        ```
         1. this likely means your vagrant VM is using 'vagrant' for the default user, but all of the code assumes 'ubuntu' as the default user. Fix this by:
             1. `vagrant ssh`
             1. `sudo cp /home/vagrant/.ssh/authorized_keys /home/ubuntu/.ssh/`
@@ -250,6 +250,7 @@ Read the source document for more details.
             1. Then edit Vagrantfile to include: `config.ssh.username = "ubuntu"`
             1. `vagrant halt`
             1. `vagrant up --provision`
+
 1. Log in to your new VM and run updates
     ```
     vagrant ssh
