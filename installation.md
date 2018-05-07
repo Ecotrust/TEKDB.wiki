@@ -58,6 +58,7 @@
    ```
    Once you've saved and closed the file, run an update:
    ```
+   sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 089EBE08314DF160
    sudo apt-get update
    ```
    If Key error: place the key listed in the `NO_PUBKEY` error in the `apt-key` command. Remove entries for `bionic-pgdg` in `/etc/apt/sources.list`, then run again.
