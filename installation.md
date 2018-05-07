@@ -39,6 +39,10 @@
    sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
    ```
    Press Enter to accept
+   ```
+   wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+   sudo apt update
+   ```
 
    #### For Ubuntu Bionic 18.04 LTS
    *Note*: as of May 7th, 2018, no releases of ubuntugis-unstable are available for Bionic Beaver (18.04). To get around this we're adding the Xenial source by hand.
@@ -60,8 +64,6 @@
 
    #### For all Ubuntus
    ```
-   wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
-   sudo apt update
    sudo apt install postgresql-9.6 postgresql-contrib-9.6 postgis postgresql-9.6-postgis-2.3 -y
    ```
    Replace USERNAME with an appropriate username for your database user below.
