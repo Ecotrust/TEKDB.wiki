@@ -185,6 +185,13 @@
    sudo service uwsgi restart
    sudo cp /usr/local/apps/TEKDB/deployment/rc.local /etc/rc.local
    ```
+
+1. 18.04 and other Systemd-only OSes:
+   ```
+   sudo cp /usr/local/apps/TEKDB/deployment/rc.local.service /etc/systemd/system/rc.local.service
+   sudo chmod 744 /etc/rc.local
+   sudo systemctl enable rc.local
+   ```
    
 1. Set Media Folder Permissions:
    ```
