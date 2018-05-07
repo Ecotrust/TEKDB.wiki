@@ -41,13 +41,21 @@
    Press Enter to accept
 
    #### For Ubuntu Bionic 18.04 LTS
+   *Note*: as of May 7th, 2018, no releases of ubuntugis-unstable are available for Bionic Beaver (18.04). To get around this we're adding the Xenial source by hand.
    ```
    sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 7FCC7D46ACCC4CF8
    sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ bionic-pgdg main"
-   sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
+   sudo vim /etc/apt/sources.list
    ```
-   Press Enter to accept
-
+   add the following to the bottom of the file:
+   ```
+   deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu xenial main
+   deb-src http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu xenial main
+   ```
+   Once you've saved and closed the file, run an update:
+   ```
+   sudo apt-get update
+   ```
    If Key error: place the key listed in the `NO_PUBKEY` error in the `apt-key` command. Remove entries for `bionic-pgdg` in `/etc/apt/sources.list`, then run again.
 
    #### For all Ubuntus
