@@ -2,7 +2,7 @@
 *Audience: Client IT, Developers*
 
 ## Production
-### Installation on Ubuntu 16.04 LTS
+### Installation on Ubuntu 16.04 LTS or 18.04 LTS
 1. Create the directory /usr/local/apps/
    ```
    sudo mkdir /usr/local/apps
@@ -33,11 +33,24 @@
 1. [Install Postgres + PostGIS](http://www.gis-blog.com/how-to-install-postgis-2-3-on-ubuntu-16-04-lts/)
    - You will need to replace `USERNAME` in the steps below with a unique database user name
    - The database name 'tekdb' below is assumed. Changing this will also require changes in the program settings. 
+   #### For Ubuntu Xenial 16.04 LTS
    ```
    sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main"
    sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
    ```
    Press Enter to accept
+
+   #### For Ubuntu Bionic 18.04 LTS
+   ```
+   sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 7FCC7D46ACCC4CF8
+   sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ bionic-pgdg main"
+   sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
+   ```
+   Press Enter to accept
+
+   If Key error: place the key listed in the `NO_PUBKEY` error in the `apt-key` command. Remove entries for `bionic-pgdg` in `/etc/apt/sources.list`, then run again.
+
+   #### For all Ubuntus
    ```
    wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
    sudo apt update
