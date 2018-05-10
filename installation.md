@@ -160,8 +160,17 @@
 1. Create Superuser (or import legacy data)
    - If building a new database without data to load into it
    ```
-   python /usr/local/apps/TEKDB/TEKDB/manage.py createsuperuser
+   python /usr/local/apps/TEKDB/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/TEKDB/fixtures/default_users_fixture.json
    ```
+      - This will create the default groups:
+         - Administrator
+         - Editor
+         - ReadOnly
+      - This will also create three default users (with corresponding permissions)
+         - admin
+         - editor
+         - readonly
+      - Reach out to your administrator for default passwords and edit these as soon as possible
    - If migrating old MTKEDB data in, [follow steps in this document].(https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
 1. Test your installation with Django’s Dev Server
    - If you need to debug and test here:
