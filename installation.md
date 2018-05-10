@@ -126,6 +126,7 @@
         'your.site.com'
       ]
       ```
+         - NOTE: a value of '*' will allow any requests to and all urls
       - default_lon: the longitude of the center of your study area in EPSG:3857 coordinates (get a GIS tech to help you with this)
       - default_lat: the latitude of the center of your study area in EPSG:3857 coordinates
       - default_zoom: 'Guess and check' - find the zoom level that shows your whole study area in the app's map view window. Here is an example of what these numbers look like:
