@@ -2,6 +2,21 @@
 
 Audience: A TEK DB user with privileges to log in to the Administration portion of the tool to make edits and add data.
 
+## New Installation Administrator Duties Checklist
+* [ ] Get the URL from IT _____________________________________________
+* [ ] Update the default user passwords:
+   * admin
+   * editor
+   * readonly
+* [ ] Record the Admin password in a secure location
+* [ ] Check that Initial Zoom of maps in the 'Places' admin forms is appropriate
+* [ ] Add content for the following pages:
+   * [ ] Welcome
+   * [ ] About
+   * [ ] Help
+* [ ] Add any other initial users as needed
+* [ ] Schedule a training session for all administrators, editors, and other core stakeholders in the tool
+
 ## Navigating The Data in the Admin View
 The data is organized into different sections under blue bars. Administrators will have full access, Data Editors are limited to editing the 'Records' and 'Relationships' sections. The bars are as follows:
 * **ACCOUNTS**
