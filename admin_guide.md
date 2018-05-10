@@ -15,7 +15,11 @@ Audience: A TEK DB user with privileges to log in to the Administration portion 
    * [ ] About
    * [ ] Help
 * [ ] Add any other initial users as needed
-* [ ] Schedule a training session for all administrators, editors, and other core stakeholders in the tool
+* [ ] Schedule a training session for all: 
+   * administrators
+   * editors
+   * GIS professionals
+   * other core stakeholders in the tool
 
 ## Navigating The Data in the Admin View
 The data is organized into different sections under blue bars. Administrators will have full access, Data Editors are limited to editing the 'Records' and 'Relationships' sections. The bars are as follows:
