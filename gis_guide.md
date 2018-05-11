@@ -25,6 +25,7 @@ To connect to the database, a connection record will need to be added to the cat
       * Password: the PostgreSQL user password collected above
       * [x] Save user name and password
    * Database: A database of the name collected above should be available in the drop-down list once ArcGIS has had a moment to connect after entering the user's password.
+      * **NOTE:** On ArcMap 10.5 the system will claim that it could not connect to the database, however if you type the database name in correctly, and everything else is installed correctly it will let you in anyway.
 * Click 'OK'
 
 ### Adding The Layers To Your Map
