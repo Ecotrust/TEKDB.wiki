@@ -285,6 +285,11 @@ Read the source document for more details.
         The SSH command responded with a non-zero exit status. Vagrant assumes that this means the command failed. The output for this command should be in the log above. Please read the output to determine what went wrong.
         ```
         1. this likely means your vagrant VM is using 'vagrant' for the default user, but all of the code assumes 'ubuntu' as the default user. Fix this by:
+            1. `vagrant halt`
+            1. `vagrant destroy`
+            1. Comment out the line in Vagrantfile that reads: `config.ssh.username = "ubuntu"`
+               * vagrant assumes a user of 'vagrant' - the box assigns all passwords and public keys to this user, so we need to log in with this user, create the 'ubuntu' user that we need to finish up, and re-provision from there.
+            1. `vagrant up`
             1. `vagrant ssh`
             1. `sudo cp /home/vagrant/.ssh/authorized_keys /home/ubuntu/.ssh/`
             1. `exit`
