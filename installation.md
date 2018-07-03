@@ -308,6 +308,7 @@ Read the source document for more details.
         1. On Host server: `/YOUR/DEVELOPMENT/DIRECTORY/TEKDB/TEKDB/TEKDB/local_settings.py`
         1. On Vagrant VM: `/usr/local/apps/TEKDB/TEKDB/local_settings.py`
     1. Things to change:
+        1. DEBUG: add a line that reads `DEBUG=True` - this is only to be used for development environments, not live servers.
         1. SECRET_KEY: change to a long string of gibberish - you never need to type this in, so the longer and more complex the better
         1. DATABASE_GEOGRAPHY: basic geo settings so the maps know where to focus by default in the admin
             1. For example:
