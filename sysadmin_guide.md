@@ -2,7 +2,7 @@
 
 ## Dependency Stack
 * Operating System (pick 1): 
-   * **Ubuntu 16.04 LTS** (recommended/supported)
+   * **Ubuntu 18.04 LTS** (recommended/supported, 16.04 is also supported)
    * Other Linux Server distributions
    * Windows Server
 * Web Server (pick 1):
