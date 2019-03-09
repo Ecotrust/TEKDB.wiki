@@ -60,6 +60,7 @@
    ```
 1. Enable External Access to Postgres
    Enable authentication from remote access
+   
    < FOR Ubuntu 16.04 >
    ```
    sudo vim /etc/postgresql/9.6/main/pg_hba.conf
@@ -78,6 +79,7 @@
    host    tekdb           USERNAME           0.0.0.0/0               md5
    ```
    Enable remote access to PostgreSQL server:
+   
    < FOR Ubuntu 16.04 >
    ```
    sudo vim /etc/postgresql/9.6/main/postgresql.conf
