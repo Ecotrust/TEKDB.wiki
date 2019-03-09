@@ -42,31 +42,16 @@
    ```
    wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
    sudo apt update
+   sudo apt install postgresql-9.6 postgresql-contrib-9.6 postgis postgresql-9.6-postgis-2.3 -y
    ```
 
    #### For Ubuntu Bionic 18.04 LTS
-   *Note*: as of May 7th, 2018, no releases of ubuntugis-unstable are available for Bionic Beaver (18.04). To get around this we're adding the Xenial source by hand.
    ```
-   sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 7FCC7D46ACCC4CF8
-   sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ bionic-pgdg main"
-   sudo vim /etc/apt/sources.list
+   sudo apt install postgresql-10 postgresql-contrib-10 postgis postgresql-10-postgis-2.4 -y
    ```
-   add the following to the bottom of the file:
-   ```
-   deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu xenial main
-   deb-src http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu xenial main
-   ```
-   Once you've saved and closed the file, run an update:
-   ```
-   sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 089EBE08314DF160
-   sudo apt-get update
-   ```
-   If Key error: place the key listed in the `NO_PUBKEY` error in the `apt-key` command. Remove entries for `bionic-pgdg` in `/etc/apt/sources.list`, then run again.
-
+   
    #### For all Ubuntus
-   ```
-   sudo apt install postgresql-9.6 postgresql-contrib-9.6 postgis postgresql-9.6-postgis-2.3 -y
-   ```
+   
    Replace USERNAME with an appropriate username for your database user below.
    ```
    sudo -u postgres createuser -s -P USERNAME
@@ -75,8 +60,13 @@
    ```
 1. Enable External Access to Postgres
    Enable authentication from remote access
+   < FOR Ubuntu 16.04 >
    ```
    sudo vim /etc/postgresql/9.6/main/pg_hba.conf
+   ```
+   < FOR Ubuntu 18.04 >
+   ```
+   sudo vim /etc/postgresql/10/main/pg_hba.conf
    ```
    Find the section of uncommented lines near the bottom.
    Edit the first of those lines to use 'trust' (instead of 'peer') authentication for user postgres on localhost:
@@ -88,8 +78,13 @@
    host    tekdb           USERNAME           0.0.0.0/0               md5
    ```
    Enable remote access to PostgreSQL server:
+   < FOR Ubuntu 16.04 >
    ```
    sudo vim /etc/postgresql/9.6/main/postgresql.conf
+   ```
+   < FOR Ubuntu 18.04 >
+   ```
+   sudo vim /etc/postgresql/10/main/postgresql.conf
    ```
    Uncomment the 'listen_addresses' line and change it to read as such:
    ```
