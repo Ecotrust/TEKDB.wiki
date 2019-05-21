@@ -26,10 +26,6 @@
    virtualenv env --python=python3
    source /usr/local/apps/TEKDB/env/bin/activate
    ```
-1. Install Python dependencies
-   ```
-   pip install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
-   ```
 1. [Install Postgres + PostGIS](http://www.gis-blog.com/how-to-install-postgis-2-3-on-ubuntu-16-04-lts/)
    - You will need to replace `USERNAME` in the steps below with a unique database user name
    - The database name 'tekdb' below is assumed. Changing this will also require changes in the program settings. 
@@ -47,7 +43,7 @@
 
    #### For Ubuntu Bionic 18.04 LTS
    ```
-   sudo apt install postgresql-10 postgresql-contrib-10 postgis postgresql-10-postgis-2.4 -y
+   sudo apt install postgresql-10 postgresql-contrib-10 postgresql-server-dev-10 postgis postgresql-10-postgis-2.4 -y
    ```
    
    #### For all Ubuntus
@@ -57,6 +53,10 @@
    sudo -u postgres createuser -s -P USERNAME
    sudo -u postgres createdb -O USERNAME tekdb
    sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" tekdb
+   ```
+1. Install Python dependencies
+   ```
+   pip install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
    ```
 1. Enable External Access to Postgres
    Enable authentication from remote access
