@@ -169,6 +169,11 @@
          - readonly
       - Reach out to your administrator for default passwords and edit these as soon as possible
    - If migrating old MTKEDB data in, [follow steps in this document].(https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
+1. Load Initial Lookup Data
+   - The database administration forms include numerous dropdown choices. While all of these choices may be populated by hand, it's better to start with them primed with some of the more common choices. To do this, simply run:
+   ```
+   python /usr/local/apps/TEKDB/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/TEKDB/fixtures/default_lookups_fixture.json
+   ```
 1. Test your installation with Django’s Dev Server
    - If you need to debug and test here:
       1. Make sure network traffic is allowed on port 8000
