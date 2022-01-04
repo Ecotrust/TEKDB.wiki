@@ -2,7 +2,7 @@
 *Audience: Client IT, Developers*
 
 ## Production
-### Installation on Ubuntu 16.04 LTS or 18.04 LTS
+### Installation on Ubuntu 20.04 LTS (22.04 LTS and 18.04 LTS should be very similar)
 1. Create the directory /usr/local/apps/
    ```
    sudo mkdir /usr/local/apps
@@ -14,7 +14,7 @@
 1. Install Dependencies
    ```
    sudo apt-get update
-   sudo apt-get install git python3 python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python-gdal python3-gdal python3-dev build-essential -y
+   sudo apt-get install git python3 python3-pip python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python3-gdal python3-dev build-essential -y
    ```
 1. Clone repository into /usr/local/apps/
    ```
@@ -23,32 +23,16 @@
 1. Create and activate a Python3 Virtual Environment
    ```
    cd /usr/local/apps/TEKDB/
+   python3 -m pip install --user virtualenv
    virtualenv env --python=python3
    source /usr/local/apps/TEKDB/env/bin/activate
    ```
-1. [Install Postgres + PostGIS](http://www.gis-blog.com/how-to-install-postgis-2-3-on-ubuntu-16-04-lts/)
-   - You will need to replace `USERNAME` in the steps below with a unique database user name
-   - The database name 'tekdb' below is assumed. Changing this will also require changes in the program settings. 
-   #### For Ubuntu Xenial 16.04 LTS
+1. Install Postgres + PostGIS
    ```
-   sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main"
-   sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
+   sudo apt install postgresql-12 postgresql-contrib postgresql-server-dev-12 postgis postgresql-12-postgis-3 -y
    ```
-   Press Enter to accept
-   ```
-   wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
-   sudo apt update
-   sudo apt install postgresql-9.6 postgresql-contrib-9.6 postgis postgresql-9.6-postgis-2.3 -y
-   ```
-
-   #### For Ubuntu Bionic 18.04 LTS
-   ```
-   sudo apt install postgresql-10 postgresql-contrib-10 postgresql-server-dev-10 postgis postgresql-10-postgis-2.4 -y
-   ```
-   
-   #### For all Ubuntus
-   
-   Replace USERNAME with an appropriate username for your database user below.
+1. Create Database and DB User
+   Replace USERNAME with an appropriate username for your database user below. You will be prompted to provide a new password as well.
    ```
    sudo -u postgres createuser -s -P USERNAME
    sudo -u postgres createdb -O USERNAME tekdb
@@ -69,6 +53,10 @@
    ```
    sudo vim /etc/postgresql/10/main/pg_hba.conf
    ```
+   < FOR Ubuntu 20.04 >
+   ```
+   sudo vim /etc/postgresql/12/main/pg_hba.conf
+   ```
    Find the section of uncommented lines near the bottom.
    Edit the first of those lines to use 'trust' (instead of 'peer') authentication for user postgres on localhost:
    ```
@@ -87,6 +75,10 @@
    < FOR Ubuntu 18.04 >
    ```
    sudo vim /etc/postgresql/10/main/postgresql.conf
+   ```
+   < FOR Ubuntu 20.04 >
+   ```
+   sudo vim /etc/postgresql/12/main/postgresql.conf
    ```
    Uncomment the 'listen_addresses' line and change it to read as such:
    ```
