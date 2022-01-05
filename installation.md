@@ -58,20 +58,12 @@
    sudo vim /etc/postgresql/12/main/pg_hba.conf
    ```
    Find the section of uncommented lines near the bottom.
-   Edit the first of those lines to use 'trust' (instead of 'peer') authentication for user postgres on localhost:
-   ```
-   local   all             postgres                                trust
-   ```
    Add the following line to the Authentication section at the bottom:
    ```
    host    tekdb           USERNAME                                md5
    ```
    Enable remote access to PostgreSQL server:
-   
-   < FOR Ubuntu 16.04 >
-   ```
-   sudo vim /etc/postgresql/9.6/main/postgresql.conf
-   ```
+
    < FOR Ubuntu 18.04 >
    ```
    sudo vim /etc/postgresql/10/main/postgresql.conf
@@ -89,17 +81,9 @@
    sudo service postgresql restart
    ```
 1. Install Proj.4
+   You can install from source, [as GeoDjango recommends](https://docs.djangoproject.com/en/3.2/ref/contrib/gis/install/geolibs/#proj4), or just us a package manager (untested):
    ```
-   cd /tmp
-   wget http://download.osgeo.org/proj/proj-4.9.1.tar.gz
-   wget http://download.osgeo.org/proj/proj-datumgrid-1.5.tar.gz
-   tar xzf /tmp/proj-4.9.1.tar.gz
-   cd /tmp/proj-4.9.1/nad
-   tar xzf /tmp/proj-datumgrid-1.5.tar.gz
-   cd /tmp/proj-4.9.1
-   ./configure
-   make
-   sudo make install
+   sudo apt install libproj-dev proj-bin -y
    ```
 1. Update Local Settings
    ```
