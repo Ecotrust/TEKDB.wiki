@@ -122,6 +122,16 @@
             }
          }
          ```
+1. [OPTIONAL] DJ Shortcut
+   Many of the commands below assume an activated virtual environment and explicitly call the manage.py script. You can save yourself some typing in the future by replaceing these commands with the alias 'dj' for 'manage.py':
+   ```
+   sudo vim /etc/bash.bashrc
+   ```
+   Then add the following to the bottom of the file:
+   ```
+   alias dj="/usr/local/apps/env/bin/python /usr/local/apps/TEKDB/TEKDB/manage.py"
+   alias djrun="dj runserver 0.0.0.0:8000"
+   ```
 1. Run migration
    ```
    python /usr/local/apps/TEKDB/TEKDB/manage.py migrate
