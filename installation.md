@@ -32,6 +32,7 @@
    sudo apt install postgresql-12 postgresql-contrib postgresql-server-dev-12 postgis postgresql-12-postgis-3 -y
    ```
 1. Create Database and DB User
+
    Replace USERNAME with an appropriate username for your database user below. You will be prompted to provide a new password as well.
    ```
    sudo -u postgres createuser -s -P USERNAME
@@ -58,6 +59,12 @@
    sudo vim /etc/postgresql/12/main/pg_hba.conf
    ```
    Find the section of uncommented lines near the bottom.
+
+   Update direct access for your local postgres user (change 'peer' to 'trust'):
+   ```
+   local   all             postgres                                trust
+   ```
+
    Add the following line to the Authentication section at the bottom:
    ```
    host    tekdb           USERNAME                                md5
@@ -160,6 +167,19 @@
    ```
    python /usr/local/apps/TEKDB/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/TEKDB/fixtures/default_lookups_fixture.json
    ```
+1. Update your Database iterators
+A problem on older installs is that after importing data into the database, the iterators may not be updated (or maybe are overwritten by the data import). Rather than check that every single iterator sequence in the database matches the IDs that exist in their sister tables, we've written a handy script:
+   1. If the database schema has changed since you last generated the sequence updater script, create a new one:
+      ```
+      cd /usr/local/apps/TEKDB/deployment
+      sudo -u postgres psql -Atq tekdb -f /usr/local/apps/TEKDB/deployment/generate_db_iterator_reset.sql  -o /usr/local/apps/TEKDB/deployment/reset_db_iterators_YYYYMMDD.sql
+      ```
+      Be sure to replace YYYYMMDD with today's date and remove any old versions of the script.
+
+   1. If the 'reset_db_iterators...' script is up to date, run it:
+      ```
+      sudo -u postgres psql tekdb -f /usr/local/apps/TEKDB/deployment/reset_db_iterators_YYYYMMDD.sql
+      ```
 1. Test your installation with Django’s Dev Server
    - If you need to debug and test here:
       1. Make sure network traffic is allowed on port 8000
