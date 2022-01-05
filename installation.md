@@ -136,7 +136,7 @@
    ```
    Then add the following to the bottom of the file:
    ```
-   alias dj="/usr/local/apps/env/bin/python /usr/local/apps/TEKDB/TEKDB/manage.py"
+   alias dj="/usr/local/apps/TEKDB/env/bin/python /usr/local/apps/TEKDB/TEKDB/manage.py"
    alias djrun="dj runserver 0.0.0.0:8000"
    ```
 1. Run migration
