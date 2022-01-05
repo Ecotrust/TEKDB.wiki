@@ -67,7 +67,7 @@
 
    Add the following line to the Authentication section at the bottom:
    ```
-   host    tekdb           USERNAME                                md5
+   host    tekdb           USERNAME            0.0.0.0/0          md5
    ```
    Enable remote access to PostgreSQL server:
 
