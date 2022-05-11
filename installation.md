@@ -28,8 +28,14 @@
    source /usr/local/apps/TEKDB/env/bin/activate
    ```
 1. Install Postgres + PostGIS
+
+   < FOR Ubuntu 20.04 ('Focal') >
    ```
    sudo apt install postgresql-12 postgresql-contrib postgresql-server-dev-12 postgis postgresql-12-postgis-3 -y
+   ```
+   < FOR Ubuntu 22.04 ('Jammy') >
+   ```
+   sudo apt install postgresql-14 postgresql-contrib postgresql-server-dev-14 postgis postgresql-14-postgis-3 -y
    ```
 1. Create Database and DB User
 
@@ -46,10 +52,6 @@
 1. Enable External Access to Postgres
    Enable authentication from remote access
    
-   < FOR Ubuntu 16.04 >
-   ```
-   sudo vim /etc/postgresql/9.6/main/pg_hba.conf
-   ```
    < FOR Ubuntu 18.04 >
    ```
    sudo vim /etc/postgresql/10/main/pg_hba.conf
@@ -57,6 +59,10 @@
    < FOR Ubuntu 20.04 >
    ```
    sudo vim /etc/postgresql/12/main/pg_hba.conf
+   ```
+   < FOR Ubuntu 22.04 >
+   ```
+   sudo vim /etc/postgresql/14/main/pg_hba.conf
    ```
    Find the section of uncommented lines near the bottom.
 
@@ -78,6 +84,10 @@
    < FOR Ubuntu 20.04 >
    ```
    sudo vim /etc/postgresql/12/main/postgresql.conf
+   ```
+   < FOR Ubuntu 22.04 >
+   ```
+   sudo vim /etc/postgresql/14/main/postgresql.conf
    ```
    Uncomment the 'listen_addresses' line and change it to read as such:
    ```
@@ -107,14 +117,6 @@
       ]
       ```
          - NOTE: a value of '*' will allow any requests to and all urls
-      - default_lon: the longitude of the center of your study area in EPSG:3857 coordinates (get a GIS tech to help you with this)
-      - default_lat: the latitude of the center of your study area in EPSG:3857 coordinates
-      - default_zoom: 'Guess and check' - find the zoom level that shows your whole study area in the app's map view window. Here is an example of what these numbers look like:
-         - 0: the whole world
-         - 3: The U.S.A. or a small continent
-         - 6: A medium-large U.S. state
-         - 10: A county
-         - 12: A forest
       - SECRET_KEY: make something long and complex - you will not need to remember or enter it, just be sure not to share it.
       - DATABASES: 
          ```
@@ -183,9 +185,11 @@ A problem on older installs is that after importing data into the database, the 
 1. Test your installation with Django’s Dev Server
    - If you need to debug and test here:
       1. Make sure network traffic is allowed on port 8000
+      1. add `DEBUG=True` to /usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py
       1. run `python /usr/local/apps/TEKDB/TEKDB/manage.py runserver 0.0.0.0:8000`
       1. Know the IP address (or URL if you have DNS set up) of your server
       1. punch your site's address at port 8000 into a browser, i.e.: `your.domain.com:8000`
+   - Be sure to either remove your 'DEBUG=' entry into local_settings or set it to `False` when done.
 1. Install and configure NGINX
    ```
    sudo apt-get install nginx -y
