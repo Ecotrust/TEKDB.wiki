@@ -48,6 +48,7 @@
 1. Install Python dependencies
    ```
    pip install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
+   pip install -r /usr/local/apps/TEKDB/TEKDB/requirements_linux.txt
    ```
 1. Enable External Access to Postgres
    Enable authentication from remote access
