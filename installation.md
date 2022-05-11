@@ -265,7 +265,7 @@ And set the time to your desired restart time.
 Read the source document for more details.
 
 ### Debugging
-- startup scripts logs: /var/log/rc.local/log
+- startup scripts logs: /var/log/rc.local.log
 - nginx error log: /var/log/nginx/tekdb.error.log
 - nginx access log: /var/log/nginx/tekdb.access.log
 
