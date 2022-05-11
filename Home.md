@@ -5,7 +5,7 @@
    * Production
       * [Ubuntu Linux](installation) (recommended)
       * Windows (coming soon)
-   * [Development](../Development-Installation)
+   * [Development](Development-Installation)
 * [Migrating MTEKDB Data into TEKDB](https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
 
 ## User Guides
