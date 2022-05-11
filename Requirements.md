@@ -41,7 +41,5 @@ To be userful, the database needs to be populated with records. This is a lot of
 ### Backups
 * Backups are **NOT** provided out of the box. You will need to have your own strategy for ensuring the resilience of your data. 
 ### Patching
-* Security patches are applied automatically if all installation instructions are followed on recommended systems
 * Downloading future tool updates:
    * Can be done for free by a systems administrator (following [this document](https://github.com/Ecotrust/TEKDB/wiki/sysadmin_guide#updating-the-code))
-   * This is not required for the tool to run
