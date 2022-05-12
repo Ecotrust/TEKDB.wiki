@@ -151,10 +151,11 @@
    python /usr/local/apps/TEKDB/TEKDB/manage.py collectstatic
    ```
 1. Create Superuser (or import legacy data)
-   - If building a new database without data to load into it
+   - If building a **new database** without data to load into it
    ```
    python /usr/local/apps/TEKDB/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/TEKDB/fixtures/default_users_fixture.json
    ```
+   - 
       - This will create the default groups:
          - Administrator
          - Editor
@@ -164,7 +165,10 @@
          - editor
          - readonly
       - Reach out to your administrator for default passwords and edit these as soon as possible
-   - If migrating old MTKEDB data in, [follow steps in this document].(https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
+   - If migrating from a prior version of the ITKDB/TEKDB tool, follow the steps in this document:
+      - [Migrating from TEKDB (2017) to ITKDB (2022)](Migration-TEK-to-ITK-2022)
+   - If migrating data from MTKEDB in, follow steps in this document:
+      - [Migrating from MTKEDB to TEKDB (2017)](https://github.com/Ecotrust/TEKDB/wiki/Migrating-From-Access-to-Postgres)
 1. Load Initial Lookup Data
    - The database administration forms include numerous dropdown choices. While all of these choices may be populated by hand, it's better to start with them primed with some of the more common choices. To do this, simply run:
    ```
