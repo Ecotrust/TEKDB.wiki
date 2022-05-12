@@ -21,11 +21,11 @@ Audience: A TEK DB user with privileges to log in to the Administration portion 
       * [ ] Set Homepage image attribution
    * [ ] Set Map Focus
    * [ ] Set Maximum Search Result Count
-* [ ] Add content for the following pages([How?](#explore---page-contents)):
+* [ ] Add content for the following pages ([How?](#explore---page-contents)):
    * [ ] Welcome
    * [ ] About
    * [ ] Help
-* [ ] Add any other initial users as needed([How?](#create-a-new-user))
+* [ ] Add any other initial users as needed ([How?](#create-a-new-user))
 * [ ] Schedule a training session for all: 
    * administrators
    * editors
