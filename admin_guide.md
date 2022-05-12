@@ -4,17 +4,28 @@ Audience: A TEK DB user with privileges to log in to the Administration portion 
 
 ## New Installation Administrator Duties Checklist
 * [ ] Get the URL from IT _____________________________________________
-* [ ] Update the default user passwords:
-   * admin
-   * editor
-   * readonly
-* [ ] Record the Admin password in a secure location
-* [ ] Check that Initial Zoom of maps in the 'Places' admin forms is appropriate
-* [ ] Add content for the following pages:
+* [ ] Update the default user passwords ([How?](#edit-user-details)):
+   * [ ] admin
+   * [ ] editor
+   * [ ] readonly
+* [ ] Record the Admin, Editor, and Read-Only passwords in a secure location
+* [ ] Update your site configurations ([How?](#configuring-site-settings))
+   * [ ] Set Header Settings
+      * [ ] Set site initialism
+      * [ ] Set site logo
+   * [ ] Set Homepage settings
+      * [ ] Set Homepage text color
+      * [ ] Set Homepage text background color
+      * [ ] Set Homepage image
+      * [ ] Set Homepage image background color
+      * [ ] Set Homepage image attribution
+   * [ ] Set Map Focus
+   * [ ] Set Maximum Search Result Count
+* [ ] Add content for the following pages([How?](#explore---page-contents)):
    * [ ] Welcome
    * [ ] About
    * [ ] Help
-* [ ] Add any other initial users as needed
+* [ ] Add any other initial users as needed([How?](#create-a-new-user))
 * [ ] Schedule a training session for all: 
    * administrators
    * editors
@@ -82,6 +93,8 @@ The following fields are all directly editable except password, which provides a
    * The date and time that the user's record was created.
    * This data is tracked automatically, but can be set by hand here.
 
+## Configuring Site Settings
+* Coming Soon!
 ## Updating The Data
 After a brief description of the general layouts of the forms, a few of the unique forms will be highlighted below. If you are looking for more information on how the records are all related, check out the [Relationships and Layer Definitions](relationship_definitions).
 
