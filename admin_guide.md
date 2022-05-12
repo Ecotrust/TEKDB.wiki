@@ -27,17 +27,28 @@ Audience: A TEK DB user with privileges to log in to the Administration portion 
    * [ ] Help
 * [ ] Add any other initial users as needed ([How?](#create-a-new-user))
 * [ ] Schedule a training session for all: 
-   * administrators
-   * editors
-   * GIS professionals
-   * other core stakeholders in the tool
+   * [ ] administrators
+   * [ ] editors
+   * [ ] GIS professionals
+   * [ ] other core stakeholders in the tool
 
-## Navigating The Data in the Admin View
-The data is organized into different sections under blue bars. Administrators will have full access, Data Editors are limited to editing the 'Records' and 'Relationships' sections. The bars are as follows:
+## Accessing the Admin Dashboard
+The admin view can be accessed in a number of ways:
+* **via URL**: Typing your site's address into your browser address bar and adding '/admin'
+* **via menu**: Logging in to your application as an administrator, then selecting 'Administration' from the top-right menu
+   * ![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/admin_navbar_menu.png?raw=true)
+
+## Navigating in the Admin Dashboard
+The Admin Dashboard is organized into different sections under blue bars, and a few extra features around importing and exporting data. Administrators will have full access, Data Editors are limited to editing the 'Records' and 'Relationships' sections, and 'Read Only' users have no access to the admin. 
+   * ![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/admin_dashboard.png?raw=true)
+
+The bars are as follows:
 * **ACCOUNTS**
    * This is where you will manage users and permissions
 * AUTHENTICATION AND AUTHORIZATION
    * More fine-tuned control over permission groups - not a common task
+* CONFIGURATION
+   * Controls for the look/feel of the application, from how the homepage looks to ease-of-use updates for data-entry
 * EXPLORE
    * Where Welcome, Help, and About content for the site can be edited
 * **RECORDS**
@@ -48,8 +59,13 @@ The data is organized into different sections under blue bars. Administrators wi
    * These manage what selections are available in many drop-downs when editing 'records' and 'relationships'
 
 ## Users and Permissions
-Only users with Administrator privileges can create, edit, or delete user accounts.
-For most cases, you will only need the "Users" link.
+To access the **Users** page, click "Users" link under the 'ACCOUNTS' section of the Admin Dashboard.
+
+On the **Users** page you can create, edit, or delete user accounts. 
+
+Only users with Administrator privileges can access this page.
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/admin_user_page.png?raw=true)
+
 ### Create a new user
 * Click on the "ADD USER +" button in the top right of the page
 * Give the user a username and a password
@@ -61,6 +77,7 @@ For most cases, you will only need the "Users" link.
 * Click 'SAVE' to move on to edit the details about the user (covered in next section)
 
 ### Edit User Details
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/admin_user_form.png?raw=true)
 The following fields are all directly editable except password, which provides a form to update.
 * Username - name used for logging in. Best kept short and simple
 * Password - password user will use for logging in
