@@ -78,6 +78,7 @@ Only users with Administrator privileges can access this page.
 
 ### Edit User Details
 ![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/admin_user_form.png?raw=true)
+
 The following fields are all directly editable except password, which provides a form to update.
 * Username - name used for logging in. Best kept short and simple
 * Password - password user will use for logging in
