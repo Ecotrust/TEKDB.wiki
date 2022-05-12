@@ -2,7 +2,7 @@
 *Audience: Client IT, Developers*
 
 ## Production
-### Installation on Ubuntu 20.04 LTS (22.04 LTS and 18.04 LTS should be very similar)
+### Installation on Ubuntu 22.04 LTS or 20.04 LTS (Additional notes for 18.04)
 1. Create the directory /usr/local/apps/
    ```
    sudo mkdir /usr/local/apps
@@ -14,18 +14,8 @@
 1. Install Dependencies
    ```
    sudo apt-get update
+   sudo apt-get upgrade -y
    sudo apt-get install git python3 python3-pip python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python3-gdal python3-dev build-essential -y
-   ```
-1. Clone repository into /usr/local/apps/
-   ```
-   git clone https://github.com/Ecotrust/TEKDB.git
-   ```
-1. Create and activate a Python3 Virtual Environment
-   ```
-   cd /usr/local/apps/TEKDB/
-   python3 -m pip install --user virtualenv
-   virtualenv env --python=python3
-   source /usr/local/apps/TEKDB/env/bin/activate
    ```
 1. Install Postgres + PostGIS
 
@@ -43,12 +33,6 @@
    ```
    sudo -u postgres createuser -s -P USERNAME
    sudo -u postgres createdb -O USERNAME tekdb
-   sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology; CREATE EXTENSION pg_trgm;" tekdb
-   ```
-1. Install Python dependencies
-   ```
-   pip install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
-   pip install -r /usr/local/apps/TEKDB/TEKDB/requirements_linux.txt
    ```
 1. Enable External Access to Postgres
    Enable authentication from remote access
@@ -66,11 +50,6 @@
    sudo vim /etc/postgresql/14/main/pg_hba.conf
    ```
    Find the section of uncommented lines near the bottom.
-
-   Update direct access for your local postgres user (change 'peer' to 'trust'):
-   ```
-   local   all             postgres                                trust
-   ```
 
    Add the following line to the Authentication section at the bottom:
    ```
@@ -102,6 +81,22 @@
    You can install from source, [as GeoDjango recommends](https://docs.djangoproject.com/en/3.2/ref/contrib/gis/install/geolibs/#proj4), or just us a package manager (untested):
    ```
    sudo apt install libproj-dev proj-bin -y
+   ```
+1. Clone repository into /usr/local/apps/
+   ```
+   git clone https://github.com/Ecotrust/TEKDB.git
+   ```
+1. Create and activate a Python3 Virtual Environment
+   ```
+   cd /usr/local/apps/TEKDB/
+   python3 -m pip install --user virtualenv
+   virtualenv env --python=python3
+   source /usr/local/apps/TEKDB/env/bin/activate
+   ```
+1. Install Python dependencies
+   ```
+   pip install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
+   pip install -r /usr/local/apps/TEKDB/TEKDB/requirements_linux.txt
    ```
 1. Update Local Settings
    ```
@@ -174,19 +169,6 @@
    ```
    python /usr/local/apps/TEKDB/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/TEKDB/fixtures/default_lookups_fixture.json
    ```
-1. Update your Database iterators
-A problem on older installs is that after importing data into the database, the iterators may not be updated (or maybe are overwritten by the data import). Rather than check that every single iterator sequence in the database matches the IDs that exist in their sister tables, we've written a handy script:
-   1. If the database schema has changed since you last generated the sequence updater script, create a new one:
-      ```
-      cd /usr/local/apps/TEKDB/deployment
-      sudo -u postgres psql -Atq tekdb -f /usr/local/apps/TEKDB/deployment/generate_db_iterator_reset.sql  -o /usr/local/apps/TEKDB/deployment/reset_db_iterators_YYYYMMDD.sql
-      ```
-      Be sure to replace YYYYMMDD with today's date and remove any old versions of the script.
-
-   1. If the 'reset_db_iterators...' script is up to date, run it:
-      ```
-      sudo -u postgres psql tekdb -f /usr/local/apps/TEKDB/deployment/reset_db_iterators_YYYYMMDD.sql
-      ```
 1. Test your installation with Django’s Dev Server
    - If you need to debug and test here:
       1. Make sure network traffic is allowed on port 8000
