@@ -151,6 +151,7 @@ There are still a few different configuration options remaining:
 
 **Area of Interest**: This field is primarily to support your staff with data entry. When adding a new 'Place' record (see [below](#records)), they will want to map that they will draw the place onto to start zoomed in near where they want to work (so they don't have to zoom in from a global view every time they start a new record). Using this field, you may draw a '**Focus Area**' that will set this default zoom.
 * You can skip this - the maps will zoom to North America + the North Pacific by default.
+* Defining an area of interest doesn't prevent adding place records outside of your drawing. Place records can be nearly anywhere on the planet.
 * If the base map isn't helping you figure out where to draw, you may use the switcher on the left to find one with different features like:
    * streets and political boundaries
    * topology/bathymetry or other contour lines
@@ -167,10 +168,11 @@ There are still a few different configuration options remaining:
 ## Updating The Data
 After a brief description of the general layouts of the forms, a few of the unique forms will be highlighted below. If you are looking for more information on how the records are all related, check out the [Relationships and Layer Definitions](relationship_definitions).
 
-### Creating and Editing records in general
+### Creating, Editing, and Reverting Records in General
 Whether creating or editing a record, the forms will look the same. Forms will be filled in like any other web form. There are a few things to note on each of these forms:
 * History (Button)
-   * A button in the top right - it will reveal all changes, when, and by who made to the record you have open
+   * A button in the top right - it will reveal all changes, when, and by who made to the record you have open.
+   * As of 2022, this button now allows you to **revert** changes made to your records as well!
 * Drop Downs - Most (not all) of the drop downs pull their values from the records in the 'Supplemental Lookups' section. These are only editable by Administrator users.
    * Some drop downs represent relationships with other records.
 * Pencil and Plus icons - if these icons appear next to a drop down, it means you can change details about the options you have to select from. Click the pencil to edit the selected option. Click the plus to add an entirely new option.
