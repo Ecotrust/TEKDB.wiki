@@ -200,6 +200,45 @@ If no administrator is able to login, this can be alarming, but it is easily fix
    * You will be prompted to provide a username and a password
 * Log in with the new Super User and reset the Admin passwords to something they will remember
 
+### Lost Database Name/Username/Password
+The only likely reason a user would need credentials to connect directly to the PostgreSQL/PostGIS database is to connect GIS software such as ArcMap or QGIS. If they aren't asking about GIS, they probably mean 'Database Application' credentials, not the underlying RDBMS itself. Kindly direct them to the site administrator, or if they are the site administrator, see the 'Lost Django Admin Password' section above.
+
+There are a few good places to look for these credentials:
+1. A password manager. 
+   * Hopefully these credentials were shared with either the IT team or the project team during installation, but if not, now's your chance to right that wrong.
+1. Ask the server:
+   * The server knows how to connect to the database, so SSH in and confirm its settings. 
+   * **QUICK METHOD**:
+      * These settings **should** be found in `/usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py`
+      * Open the file for reading with `less /usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py`
+         * Once inside, find a section that starts with `DATABASES = {`
+            * Inside this block you will see:
+            '''
+            DATABASES = {
+                'default': {
+                    'ENGINE': 'django.contrib.gis.db.backends.postgis',
+                    'NAME': '__DATABASE_NAME__',
+                    'USER': '__DATABASE_OWNER__',
+                    'PASSWORD': '__PASSWORD__',
+                    'HOST': '__HOST__',
+                    'PORT': '__PORT__',
+                }
+            }
+            '''
+            * Note down the values for `__DATABASE_NAME__`, `__DATABASE_OWNER__`, `__PASSWORD__`, `__HOST__`, and `__PORT__`.
+            * If the value of `__HOST__` is 'localhost' (most likely), be sure to share the other 4 values, but replace 'localhost' with the IP address of the server when sharing the 'HOST' value.
+   * **BEST METHOD**:
+      * If 'probably' isn't good enough, let's ask more directly:
+         * Activate a python virtual environment: `source /usr/local/apps/TEKDB/env/bin/activate`
+         * Open a Django Management Shell (python): `python /usr/local/apps/TEKDB/TEKDB/manage.py shell`
+         * Import settings: `from django.conf import settings`
+         * Get the ACTUAL 'DATABASES' settings values: `from django.conf import settings`
+         * Note down the values as you would above ('NAME', 'USER', 'PASSWORD', 'HOST', and 'PORT')
+            * Just like before, if 'HOST' is 'localhost' share the IP address of the server instead 
+         * Type `quit` to exit (you can also use the keys 'ctrl' + 'd', then confirm with 'y')
+         * Deactivate your python virtual environment: `deactivate`
+         * Log off the server: `exit`
+
 ### Site is Down
 * Is the error:
    * **404 - not found:**
