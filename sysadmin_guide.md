@@ -213,7 +213,7 @@ There are a few good places to look for these credentials:
       * Open the file for reading with `less /usr/local/apps/TEKDB/TEKDB/TEKDB/local_settings.py`
          * Once inside, find a section that starts with `DATABASES = {`
             * Inside this block you will see:
-            '''
+            ```
             DATABASES = {
                 'default': {
                     'ENGINE': 'django.contrib.gis.db.backends.postgis',
@@ -224,7 +224,7 @@ There are a few good places to look for these credentials:
                     'PORT': '__PORT__',
                 }
             }
-            '''
+            ```
             * Note down the values for `__DATABASE_NAME__`, `__DATABASE_OWNER__`, `__PASSWORD__`, `__HOST__`, and `__PORT__`.
             * If the value of `__HOST__` is 'localhost' (most likely), be sure to share the other 4 values, but replace 'localhost' with the IP address of the server when sharing the 'HOST' value.
    * **BEST METHOD**:
