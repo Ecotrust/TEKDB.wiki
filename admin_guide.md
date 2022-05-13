@@ -31,6 +31,7 @@ Audience: A TEK DB user with privileges to log in to the Administration portion 
    * [ ] editors
    * [ ] GIS professionals
    * [ ] other core stakeholders in the tool
+* [ ] Update the 'Tribes' Lookup entries
 
 ## Accessing the Admin Dashboard
 The admin view can be accessed in a number of ways:
