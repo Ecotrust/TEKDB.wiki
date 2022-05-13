@@ -276,7 +276,7 @@ The data in these fields drives the selection options for many of the drop down 
 * User Info
 
 ## Maps and Spatial Data (Places)
-![](https://github.com/Ecotrust/TEKDB/blob/master/docs/Documentation_images/Drawing_Places.png?raw=true)
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/Drawing_Places.png?raw=true)
 Drawing spatial data directly in the tool is one of the greatest strengths of the TEK tool.
 
 ### Navigating the Map
@@ -284,21 +284,21 @@ Navigating the map should feel familiar for anyone who's used Google Maps, Bing 
 * Move the map ('Pan') - Click and drag with a mouse
    * If in drawing mode, this will still work, but you can also click the hand button 'Drag Map' to be sure.
 * Zoom in or out - Use the on-screen buttons, or use your mouse's scroll wheel if it has one.
-* Coordinates - as you move your mouse over the screen, the coordinates will be shown the the bottom right
-* Scale - To get an idea of how big something on the map is, use the 'scale bar' in the bottom right.
-* Attribution - The base maps have owners who deserve credit. These credits are printed here as links to the layers' metadata
+* Attribution - The base maps have owners who deserve credit for presenting them and keeping them up to date.
 
 ### Drawing Places
 You can draw three different types of shapes: Points, Lines (paths), and Polygons (areas)
 
 #### Drawing Points
 1. Click on the Pencil icon
+   * ![image](https://user-images.githubusercontent.com/526505/168333543-c0c789a1-94d4-4187-80e2-d448cd7e68f0.png)
 1. Click on the map
    1. Your point will not appear.
 1. Click somewhere else on the map to change your point
 
 #### Drawing Lines
 1. Click on the 'Draw Line' button
+   * ![image](https://user-images.githubusercontent.com/526505/168333605-e9fa7e42-81d2-49d6-8ccc-77c05993b9d1.png)
 1. Click on the map once to place first point in the line
 1. Click again to add another segment to your path
 1. Double-click to set your last point on your path
@@ -306,6 +306,7 @@ You can draw three different types of shapes: Points, Lines (paths), and Polygon
 
 #### Drawing Polygons
 1. Click on the 'Draw Area' button
+   * ![image](https://user-images.githubusercontent.com/526505/168333692-6a5315b3-91ff-4b9c-9a66-95b9b6064b29.png)
 1. Click on the map to set your first corner (or vertex)
 1. Keep clicking to add more corners (vertices)
 1. After your second click, a shaded area will appear to show you what your shape will look like with each click
