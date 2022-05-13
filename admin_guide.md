@@ -276,8 +276,9 @@ The data in these fields drives the selection options for many of the drop down 
 * User Info
 
 ## Maps and Spatial Data (Places)
-![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/Drawing_Places.png?raw=true)
 Drawing spatial data directly in the tool is one of the greatest strengths of the TEK tool.
+
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/Drawing_Places.png?raw=true)
 
 ### Navigating the Map
 Navigating the map should feel familiar for anyone who's used Google Maps, Bing Maps, Apple Maps, or any of the common web maps out there. 
@@ -340,5 +341,52 @@ If your shape is just slightly wrong, you don't have to delete it and start over
 If you are not ready to have a drawing associated with your place, click the 'Delete all Features' button beneath the map to clear everything.
 
 ## Reversion Control (History/"Oops")
+### Recovering Deleted Records
+Sometimes we all make mistakes. Accidentally deleting a record is not easy to do, but can happen, or sometimes plans can change. If you need to find or restore an old record that has been deleted, do the following:
+* From the admin dashboard, select the type of record you wish to find to see a list of all current similar record types.
+* In the top right corner of your screen, you will see a button called "RECOVER DELETED XXX" where "XXX" is your record type.
+   * Example: ![image](https://user-images.githubusercontent.com/526505/168339730-98275605-13af-406f-a53a-91929e894583.png)
+* Clicking on this button, you should be presented with a list of all records of this type that have been deleted, and when they were deleted.
+   * Example: ![image](https://user-images.githubusercontent.com/526505/168339917-91ec0a83-e442-49f9-9fce-65d59c2d390d.png)
+* By clicking on the blue time/date of the deleted record, you will be brought to a form showing the record in it's final form prior to deletion.
+* If you want to restore this record to the database, all you need to do is click the 'SAVE' button at the bottom.
+   * Any changes you make to this form while restoring will be kept as if you were editing a live record.
 
 ## Importing/Exporting Records
+As of 2022, there are two new functions available from the Administrator Dashboard: '**Export Database**' and '**Import Database**'. Depending on your screen size, these will either be in the top-right corner (most likely) or at the bottom (for very narrow screens).
+
+![image](https://user-images.githubusercontent.com/526505/168340726-bc480f15-491b-4321-a77e-89cf4e8e55f4.png)
+
+### Export database
+Clicking on the blue 'Export to .zip' button will trigger the site to create and download the current state and content of your ITK database.
+
+To use:
+* Click on the light blue 'Info' button and read it thoroughly to confirm you know what you're doing, why, and that you understand all of the risk.
+* Click the 'Export to .zip' button when ready
+* **You may need to wait quite some time** before the file is ready and returned.
+   * don't close or refresh your browser until you see a prompt or can confirm that the file has finished downloading.
+* If your browser asks you if you want to allow the download, agree.
+
+This file will be a .zip with the following contents:
+* A '.json' file named with today's date in YYYYMMDD format: YYYYMMDD_backup.json
+* a 'media' folder, containing all of your media files that have been uploaded into your database.
+
+**WARNING**: This can be very dangerous. Currently your data all lives on a secured server where it can be protected against exposure to the outside world. Once you download this zip file, you hold an unencrypted and **very vulnerable** form of **all** of your organization's **traditional knowledge** collected to date. It is **not** safe to email these files, upload them to Google Drive or trust them with anyone outside of your organization's IT department. Please work with IT professionals to design a safe and secure practice for regular backups, which may or may not involve this tool, and do not use this feature casually -- certainly not on a computer that you or your organization does not own and keep robust anti-malware services running.
+
+### Import Database
+If using the '**Export Database**' tool is part of your backup plan, or if you are migrating from one server to another, this is what to do with those .zip files created by exporting the database.
+
+To Use:
+* Click on the light blue 'Info' button and read it thoroughly to confirm you know what you're doing, why, and that you understand all of the risk.
+* Have a zipped backup file created using the above 'Export Database' process
+   * It should have a name like `YYYYMMDD_backup_RANDOM.zip` where YYYYMMDD is the date the file was downloaded, and 'RANDOM' is a random series of numbers and letters. 
+* Click the 'browse' button to locate and select the exported database .zip file on your computer.
+* Click on the 'Import' button.
+* Read the text in the prompt to be absolutely sure if you wish to continue
+* If confident, click 'OK'
+* **You may need to wait quite some time** before the file uploaded and read into the database.
+   * don't close or refresh your browser while waiting.
+   * You will be alerted if there is an error
+   * If you do get an error, review the current state of your database. It's possible the records were still imported and media files recovered.
+
+**WARNING**: While this is an easy tool for conveniently migrating into a new, updated server, this tool will **delete all data** currently in the database. It is unlikely that you will want to use this tool once the database has been started. Please consult with IT if you have any doubt about how to proceed. If your database already includes data, it is **highly recommended** you work with IT to create a backup of your server prior to attempting this.
