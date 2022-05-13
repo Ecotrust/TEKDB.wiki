@@ -154,7 +154,7 @@ There are still a few different configuration options remaining:
 * Defining an area of interest doesn't prevent adding place records outside of your drawing. Place records can be nearly anywhere on the planet.
 * If the base map isn't helping you figure out where to draw, you may use the switcher on the left to find one with different features like:
    * streets and political boundaries
-   * topology/bathymetry or other contour lines
+   * topography/bathymetry or other contour lines
    * different landmarks and points of interest
 * Drawing the polygon is easy:
    * Click to drop your first point
@@ -285,24 +285,31 @@ Navigating the map should feel familiar for anyone who's used Google Maps, Bing 
    * If in drawing mode, this will still work, but you can also click the hand button 'Drag Map' to be sure.
 * Zoom in or out - Use the on-screen buttons, or use your mouse's scroll wheel if it has one.
 * Attribution - The base maps have owners who deserve credit for presenting them and keeping them up to date.
+* Base Layers - Change the underlying map based on what information best helps you add accurate information. Different maps are better for:
+   * Natural landmarks
+   * Streets, towns, and political boundaries
+   * Aerial imagery
+   * Topography, bathymetry, or other contours
 
 ### Drawing Places
 You can draw three different types of shapes: Points, Lines (paths), and Polygons (areas)
 
+**Note**: Once a drawing is started, the buttons to switch between point/line/polygon disappear. You can always click on the 'Delete all Features' button to start over -- the point/line/polygon buttons will reappear.
+
 #### Drawing Points
 1. Click on the Pencil icon
    * ![image](https://user-images.githubusercontent.com/526505/168333543-c0c789a1-94d4-4187-80e2-d448cd7e68f0.png)
-1. Click on the map
-   1. Your point will not appear.
-1. Click somewhere else on the map to change your point
+1. Click on the map to place a point
+1. Click on and drag your point if you need to move it.
+1. Click on the 'Delete all Features' button if you want to remove your point or start over.
 
 #### Drawing Lines
 1. Click on the 'Draw Line' button
    * ![image](https://user-images.githubusercontent.com/526505/168333605-e9fa7e42-81d2-49d6-8ccc-77c05993b9d1.png)
 1. Click on the map once to place first point in the line
-1. Click again to add another segment to your path
+1. Click again to add more segments to your path
 1. Double-click to set your last point on your path
-1. If you need to start over, click again on a new place to start a new path
+1. Click on the 'Delete all Features' button if you want to remove your path/line or start over.
 
 #### Drawing Polygons
 1. Click on the 'Draw Area' button
@@ -310,19 +317,27 @@ You can draw three different types of shapes: Points, Lines (paths), and Polygon
 1. Click on the map to set your first corner (or vertex)
 1. Keep clicking to add more corners (vertices)
 1. After your second click, a shaded area will appear to show you what your shape will look like with each click
-1. Double-click to finish your shape
-1. If you need to start over, click again on a new place to start your new shape
+1. Double-click to drop your final corner and finish your shape
+1. Click on the 'Delete all Features' button if you want to remove your drawung or start over.
 
 ### Editing Existing Drawings
 If your shape is just slightly wrong, you don't have to delete it and start over. Instead you can move any point or vertex you wish, as well as add new ones to lines and polygons.
-1. With a drawing you want to edit already on the map, click the 'Edit Drawing' button
-1. Click on your drawing
-1. Clear circles will appear at all of your corners, faded circles will appear at the mid-points between each set of corners (except for on point drawings)
-1. Click and drag clear circles to move and adjust your corners
-1. Click and drag faded circles to create new corners in your drawing.
+
+**Note**: If you need to change your drawing type (i.e. from point to polyon, or to line), you will need to click on the 'Delete all Features' button at the bottom of the map to make the point/line/polygon buttons visible again.
+
+1. With your drawing on the map, hover over it.
+1. A circle will appear under your mouse pointer on your point, your line, or your polygon's outline.
+1. Click and drag to move that part of your drawing
+   * If it is a point, or a corner/vertex of a line or polygon, you will move the existing point/corner/vertex.
+   * If you are in between corners/vertices on a line or polygon's outline, you will create a new corner/vertex.
+1. Hold the 'shift' key on your keyboard when clicking on an existing point/corner/vertex to delete it.
+   * This will not allow you to:
+      * delete 'point' records
+      * have less than 2 vertices for lines
+      * have less than 3 vertices for polygons
 
 ### Deleting Drawings
-If you are not ready to have a drawing associated with your place, click the 'Delete all Features' link beneath the map to clear everything.
+If you are not ready to have a drawing associated with your place, click the 'Delete all Features' button beneath the map to clear everything.
 
 ## Reversion Control (History/"Oops")
 
