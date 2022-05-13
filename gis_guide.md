@@ -1,6 +1,8 @@
 # TEKDB GIS User Guide
 This guide is intended to assist GIS Technicians, Analysts, and other professionals connect to the spatial data in TEKDB’s PosgreSQL+PostGIS database. It is not intended to function as a guide for how to interpret and use the data - it instead assumes users are familiar with the features of the tools they are using to connect to the database, and they know why they are accessing the data.
 
+This document assumes the TEK DB tool was installed on a Linux server. If it was installed on a Windows server, GIS connectivity **MIGHT** not be possible.
+
 ## Connecting ArcGIS to TEKDB’s Spatial Data
 Based on steps from [this guide for ArcMap 10.4](http://desktop.arcgis.com/en/arcmap/10.4/manage-data/gdbs-in-postgresql/connect-postgresql.htm)
 
@@ -82,7 +84,8 @@ For More information on what data is available in the remaining layers and how t
 
 ## Other Ways To Connect
 This spatial data is made available to a wide assortment of tools for viewing, access, and analysis. Here are a few options:
-* **[QGIS](http://www.qgis.org/en/site/)** - An Open Source alternative to ArcMap. Good for when you are on a computer that doesn't have an ArcGIS license.
+* **[QGIS](http://www.qgis.org/en/site/)** - An Open Source alternative to ArcMap. Good for when you are on a computer that doesn't have an ArcGIS license. 
+   * **Added bonus**: With QGIS you can not only read the spatial data from the TEK DB, but you can **WRITE TO IT**, TOO!
 * **[PGAdminIII](https://www.pgadmin.org/)** - A database browser designed specifically for connecting to, navigating, and querying PostgreSQL databases. Does not have a way to view spatial data. 
 * **Web Browser** - The TEK application displays spatial data on maps within most web browsers. Administrators even have the ability to create, edit, and delete this data.
 
