@@ -132,7 +132,7 @@ If you don't like the default 'Weave' logo, perhaps you like the 'Droplet' bette
 ### Homepage Styles
 By default, the homepage all of your users will be greeted by will look like this:
 
-![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/homepage_default.png?raw=true)
+<img src="https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/homepage_default.png?raw=true" alt="default homepage" width="700"/>
 
 However, you can change the color of the text, the color of the backgrounds, the image, and it's attribution from this form:
 
@@ -140,7 +140,7 @@ However, you can change the color of the text, the color of the backgrounds, the
 
 The results will hopefully be more appealing than this demo:
 
-![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/homepage_ugly.png?raw=true)
+<img src="https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/homepage_ugly.png?raw=true" alt="ugly homepage" width="400"/>
 
 ### Other Site Configurations
 There are still a few different configuration options remaining: 
