@@ -386,7 +386,7 @@ To Use:
 * If confident, click 'OK'
 * **You may need to wait quite some time** before the file uploaded and read into the database.
    * don't close or refresh your browser while waiting.
-   * You will be alerted if there is an error
-   * If you do get an error, review the current state of your database. It's possible the records were still imported and media files recovered.
+   * **You will be alerted** with a pop-up once the process is complete.
+   * If you do get an error, review the current state of your database. It's possible the records were still imported, that the media files recovered, and that any old data is gone.
 
 **WARNING**: While this is an easy tool for conveniently migrating into a new, updated server, this tool will **delete all data** currently in the database. It is unlikely that you will want to use this tool once the database has been started. Please consult with IT if you have any doubt about how to proceed. If your database already includes data, it is **highly recommended** you work with IT to create a backup of your server prior to attempting this.
