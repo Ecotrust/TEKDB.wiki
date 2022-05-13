@@ -112,7 +112,58 @@ The following fields are all directly editable except password, which provides a
    * This data is tracked automatically, but can be set by hand here.
 
 ## Configuring Site Settings
-* Coming Soon!
+Part of storing your people's traditional knowledge in a digital repository requires making the space your own.
+This includes visual elements like logos and text in the header (do you like to call it 'ITK', 'TEK', or something else?), 
+to other aspects like spelling out what region to zoom maps to by default or how many records you think your server and
+users' browsers can handle at once. Because of this, there is the '**Configurations**' form.
+
+### Site Header
+Every page users see while browsing your records will have a header at the top with some handy links for easy navigation and consistency.
+By default, it looks something like this:
+
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/site_header.png?raw=true)
+
+Updating the text/copy for the pages associated with each of these header links is handled later in this document (See ["Explore - Page Contents"](#explore---page-contents)). However, in the **Configurations** form, you have two areas of control: The text for the logo in the upper left, and the logo itself:
+
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/admin_config_navbar.png?raw=true)
+
+If you don't like the default 'Weave' logo, perhaps you like the 'Droplet' better, or you can upload your own logo. If you don't like the initialism 'ITK', pick something else (but keep it to 8 characters).
+
+### Homepage Styles
+By default, the homepage all of your users will be greeted by will look like this:
+
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/homepage_default.png?raw=true)
+
+However, you can change the color of the text, the color of the backgrounds, the image, and it's attribution from this form:
+
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/admin_config_homepage.png?raw=true)
+
+The results will hopefully be more appealing than this demo:
+
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/homepage_ugly.png?raw=true)
+
+### Other Site Configurations
+There are still a few different configuration options remaining: 
+
+![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/admin_config_map.png?raw=true)
+
+**Maximum no. of search results**: This field allows you to limit the total number of results that could be returned by a user's query. While we certainly want to encourage 'browsing', returning too many results could both slow down the user's experience and possibly put unnecessary strain on your application server. For now, 500 is recommended, as it is unlikely to put undue burden on anyone's computers, and also should give a casual browser a LOT to look through.
+
+**Area of Interest**: This field is primarily to support your staff with data entry. When adding a new 'Place' record (see [below](#records)), they will want to map that they will draw the place onto to start zoomed in near where they want to work (so they don't have to zoom in from a global view every time they start a new record). Using this field, you may draw a '**Focus Area**' that will set this default zoom.
+* You can skip this - the maps will zoom to North America + the North Pacific by default.
+* If the base map isn't helping you figure out where to draw, you may use the switcher on the left to find one with different features like:
+   * streets and political boundaries
+   * topology/bathymetry or other contour lines
+   * different landmarks and points of interest
+* Drawing the polygon is easy:
+   * Click to drop your first point
+   * Click more times to place more points to enclose your area
+   * Double click to drop one last point and stop drawing
+   * See the [polygon drawing instructions below](#drawing-polygons) for more details (skip the first step)
+* You may edit your drawing by clicking and dragging on any point or lines to move them
+* You can remove your drawing or start over by clicking on the 'Delete all Features' button
+
+
 ## Updating The Data
 After a brief description of the general layouts of the forms, a few of the unique forms will be highlighted below. If you are looking for more information on how the records are all related, check out the [Relationships and Layer Definitions](relationship_definitions).
 
@@ -258,3 +309,7 @@ If your shape is just slightly wrong, you don't have to delete it and start over
 
 ### Deleting Drawings
 If you are not ready to have a drawing associated with your place, click the 'Delete all Features' link beneath the map to clear everything.
+
+## Reversion Control (History/"Oops")
+
+## Importing/Exporting Records
