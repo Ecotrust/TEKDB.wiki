@@ -185,12 +185,20 @@ Whether creating or editing a record, the forms will look the same. Forms will b
    * ![image](https://user-images.githubusercontent.com/526505/168318207-cedc651b-aa29-4bba-9086-28d07e0f3a34.png)
    * Fields immediately below this bar are read-only. The tool keeps track of who creates or edits what and when.
 * **Relationships** ("Related...")
-   * ![image](https://user-images.githubusercontent.com/526505/168318896-d23e9d87-229e-4532-83f1-f463adc921f6.png)
-   * At the bottom of each form you can create the relationships between these records directly (rather than having to create one record, then another one to reference it). All available relationships should have a gray bar reading 'Related [relationship record name] (SHOW). Click on 'SHOW' to view the form.
-   * Click '+ Add _____' to reveal the form fields.
-   * Click '+ Add another _____' to continue creating multiple relationships in a single session
-   * Fill out or edit these forms as you would any other
-   * Click 'HIDE' (where 'SHOW' was) if you want to hide the forms for this relationship.
+   * For Records:
+      * ![image](https://user-images.githubusercontent.com/526505/168318896-d23e9d87-229e-4532-83f1-f463adc921f6.png)
+      * At the bottom of each form you can create the relationships between these records directly (rather than having to create one record, then another one to reference it). All available relationships should have a blue bar reading '[relationship record name] Relationships'. You may click on the bar to 'collapse' it down if it gets too long.
+      * Click 'Add _____ Relationships' to reveal the form fields in a pop-up.
+         * If your browser blocks the pop-up, you can accept the recommendation to open in a new window/tab
+      * Fill out or edit these forms as you would any other
+      * After creating the relationship record, click the 'refresh' button on the original form to see your new record in place.
+   * For 'Places-Resources' Relationships:
+     * ![image](https://user-images.githubusercontent.com/526505/168385556-9b99c82d-c9ee-403d-8c82-a261887a9b90.png)
+      * At the bottom of this form you can create the relationships between these records directly just as you can with Records forms, but the forms live on the same screen. All available relationships should have a gray bar reading 'Related [relationship record name] (SHOW). Click on 'SHOW' to view the form.
+      * Click '+ Add _____' to reveal the form fields.
+      * Click '+ Add another _____' to continue creating multiple relationships in a single session
+      * Fill out or edit these forms as you would any other
+      * Click 'HIDE' (where 'SHOW' was) if you want to hide the forms for this relationship.
 * Bottom Buttons
    * ![image](https://user-images.githubusercontent.com/526505/168318978-38acc68c-fa35-42ff-aeab-fd05513cdd9d.png)
    * Delete - push this if you want to delete the record
