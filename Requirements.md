@@ -2,9 +2,9 @@
 The following is a list of prerequisites that should be met before attempting to install this tool for yourself:
 
 ## Server
-* OS: either
+* Operating System: either
    * An Ubuntu Linux Server
-      * version: 18.04 LTS or better
+      * version: 20.04 LTS or better (22.04 LTS recommended as of this writing)
    * Windows Server
       * May need more hardware than recommended below
       * May not offer same external GIS access as a Linux installation
@@ -25,7 +25,7 @@ The following is a list of prerequisites that should be met before attempting to
 
 ## Personnel:
 ### Administrator(s)
-This tool requires at least 1 user to be in charge of getting users registered and set up with passwords and configuring the database's appearance andavailable content.
+This tool requires at least 1 user to be in charge of getting users registered and set up with passwords and configuring the database's appearance and available content.
 
 ### Editor(s)
 To be userful, the database needs to be populated with records. This is a lot of work! You will need staff to collect and enter data relating to your traditional knowledge, including gathering and uploading digital media such as interview recordings, PDFs, and images.
