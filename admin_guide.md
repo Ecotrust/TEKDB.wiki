@@ -170,21 +170,28 @@ After a brief description of the general layouts of the forms, a few of the uniq
 
 ### Creating, Editing, and Reverting Records in General
 Whether creating or editing a record, the forms will look the same. Forms will be filled in like any other web form. There are a few things to note on each of these forms:
-* History (Button)
+* History (Button) 
+   * ![image](https://user-images.githubusercontent.com/526505/168317533-ed523654-bc54-4d70-b96a-bbf680f2b3f4.png)
    * A button in the top right - it will reveal all changes, when, and by who made to the record you have open.
    * As of 2022, this button now allows you to **revert** changes made to your records as well!
-* Drop Downs - Most (not all) of the drop downs pull their values from the records in the 'Supplemental Lookups' section. These are only editable by Administrator users.
+* Drop Downs - Most (not all) of the drop downs pull their values from the records in the '**Supplemental Lookups**' section. These are only editable by Administrator users.
    * Some drop downs represent relationships with other records.
-* Pencil and Plus icons - if these icons appear next to a drop down, it means you can change details about the options you have to select from. Click the pencil to edit the selected option. Click the plus to add an entirely new option.
+* Pencil and Plus icons - if these icons appear next to a drop down, it means you can change details about the options you have to select from. 
+   * ![image](https://user-images.githubusercontent.com/526505/168318421-27ce3faf-8a89-45e3-ba1d-cdfc2fb0600f.png)
+   * Click the pencil to **edit** the selected option. 
+   * Click the plus to **add** an entirely new option.
 * History (Blue Bar)
+   * ![image](https://user-images.githubusercontent.com/526505/168318207-cedc651b-aa29-4bba-9086-28d07e0f3a34.png)
    * Fields immediately below this bar are read-only. The tool keeps track of who creates or edits what and when.
 * **Relationships** ("Related...")
+   * ![image](https://user-images.githubusercontent.com/526505/168318896-d23e9d87-229e-4532-83f1-f463adc921f6.png)
    * At the bottom of each form you can create the relationships between these records directly (rather than having to create one record, then another one to reference it). All available relationships should have a gray bar reading 'Related [relationship record name] (SHOW). Click on 'SHOW' to view the form.
    * Click '+ Add _____' to reveal the form fields.
    * Click '+ Add another _____' to continue creating multiple relationships in a single session
    * Fill out or edit these forms as you would any other
    * Click 'HIDE' (where 'SHOW' was) if you want to hide the forms for this relationship.
 * Bottom Buttons
+   * ![image](https://user-images.githubusercontent.com/526505/168318978-38acc68c-fa35-42ff-aeab-fd05513cdd9d.png)
    * Delete - push this if you want to delete the record
       * You will first be prompted to confirm that you wish to delete it
       * You will be shown all records related to the one you have chosen to delete.
@@ -202,18 +209,22 @@ This section is unique:
       * Welcome
       * Help
       * About
+      * ![image](https://user-images.githubusercontent.com/526505/168319279-40cc246d-cd4a-44af-8320-f4e793761329.png)
 * Rather than the usual text and select fields, this record has a 'Rich Text Editor' for its main field
 * Data can be entered into two ways.
 
 Taking a look at the fields you have:
 * Page - This determines what page on the site will display the content you enter into the fields below. Currently the tool only offers 3 pages that can be controlled from here: 'Welcome', 'Help', and 'About. All three are required, so be sure to have 3 records, each with a separate value for this field. 
-* Content - The rich text editor allows any user who can use a word processor to control the content and the look/feel of the web page as displayed to the user. This includes images, color, font, justification, and even links.
-* Is html - If selected, 'Content' will be ignored and the page will render whatever html you put in the 'Html content' field. 
-*Html content - We don't expect most users to know html, but if the time comes when you want more control over the look of the landing page beyond what the rich text editor offers - and you can express that in html, then select the 'Is html' field above, then insert your html here.
+* Content - The **rich text editor** allows any user who can use a word processor to control the content and the look/feel of the web page as displayed to the user. This includes images, font-style, font-color, highlighting, lists, justification, and even links.
+   * ![image](https://user-images.githubusercontent.com/526505/168319985-85aa66d7-9e07-49c9-9691-86f8c060bb66.png)
+* Is html - If selected, 'Content' will be ignored and the page will render whatever HTML you put in the 'Html content' field. 
+*Html content - We don't expect users to know HTML, but if the time comes when you want more control over the look of the landing page beyond what the rich text editor offers - and you can express that in HTML, then select the 'Is html' field above, then insert your HTML here.
+   * ![image](https://user-images.githubusercontent.com/526505/168321424-b4e4a73c-82dc-460f-84b5-e315ec2bf09a.png)
 
 ### Records
-There are 5 types of physical things that this database will have entries for:
+There are 5 key types of records that this database will have entries for:
 * Activities
+   * Ceremonies, practices, events, phenomena, etc...
 * Bibliographic Sources (formerly 'Citations')
    * **Reference Type** must be selected before you are presented with fields to fill in for the source.
 * Media
@@ -223,6 +234,8 @@ There are 5 types of physical things that this database will have entries for:
       * Once a file has been uploaded, this field will disappear
 * Places
    * **Place Geometry** - A map field. Read the [section below](#maps-and-spatial-data-places) for tips on how to best use it.
+* Resources
+   * Items, collectables, artifacts, this is a pretty broad category.
 ### Relationships
 Entries to describe the relationship between records, or add alternative names
 * Activity - Media
@@ -246,8 +259,6 @@ Entries to describe the relationship between records, or add alternative names
 The data in these fields drives the selection options for many of the drop down lists encountered while editing Relationship or Record entries. For this reason, most of these are just a single text field.
 * Activities (types)
 * Author Types
-* Current Versions
-   * Leftover from Microsoft Access Table data. Not used
 * Customary Uses
 * Habitats
 * Media Types
