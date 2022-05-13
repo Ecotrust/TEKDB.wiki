@@ -220,7 +220,7 @@ There are 5 types of physical things that this database will have entries for:
       * Shows the location that the file had been stored so it can be found and uploaded to the new tool
       * Once a file has been uploaded, this field will disappear
 * Places
-   * **Place Geometry** - A map field. Read the [section below](#Maps_and_Spatial_Data) for tips on how to best use it.
+   * **Place Geometry** - A map field. Read the [section below](##maps-and-spatial-data-places) for tips on how to best use it.
 ### Relationships
 Entries to describe the relationship between records, or add alternative names
 * Activity - Media
