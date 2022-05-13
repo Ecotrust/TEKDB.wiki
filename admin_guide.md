@@ -53,7 +53,7 @@ The bars are as follows:
 * EXPLORE
    * Where Welcome, Help, and About content for the site can be edited
 * **RECORDS**
-   * Where to enter and edit information about physical things. More on this below.
+   * Where to enter and edit entries and information regarding the key data components of Activities, Places, Media Files, Resources, and Bibliographic Citations. More on this below.
 * **RELATIONSHIPS**
    * Where to enter and edit information about the relationship between 'records'.
 * SUPPLEMENTAL LOOKUPS
