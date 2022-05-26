@@ -7,8 +7,8 @@
       * Windows (coming soon)
    * [Development](Development-Installation)
 * Migrating From Prior TEK Tools:
-   * [Migrating from TEKDB (2017) to ITKDB (2022)](/Migration-TEK-to-ITK-2022)
-   * [Migrating MTEKDB Data into TEKDB (2017)](/Migrating-From-Access-to-Postgres)
+   * [Migrating from TEKDB (2017) to ITKDB (2022)](Migration-TEK-to-ITK-2022)
+   * [Migrating MTEKDB Data into TEKDB (2017)](Migrating-From-Access-to-Postgres)
 
 ## User Guides
 * [User Guide](user_guide)
