@@ -70,6 +70,8 @@ As of 2022, there are new scripts (one for Linux installations, one for Windows)
    * Your project folder
    * Your application servers (IIS or NGINX)
    * Git
+* If on Linux, your user has sudo permissions to run `/usr/sbin/service restart nginx` and `/usr/sbin/service restart uwsgi`
+   * If not, this can be granted by editing the configurations in `visudo` to grant this access to the user's group
 * If on Windows, the executable to restart IIS is at `C:\Windows\System32\iisreset.exe`
 
 If all is installed correctly, you should be able to just run one of the following scripts:
