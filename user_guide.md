@@ -1,20 +1,23 @@
-# User Guide
+# ITK DB User Guide
 
 ## About
-The **Traditional Ethnographic Knowledge Database** or "**TEKDB**" is a searchable repository of historic knowledge. Primarily focusing on tracing the relationships between natural resources and people, from where and how they are or have been collected to how they are used. This tools allows different groups of people to collect and store that data in an organized fashion so that it may be easily searched and shared.
+The **Indigenous Traditional Knowledge Database** or "**ITKDB**" is a searchable repository of historic knowledge. Primarily focusing on tracing the relationships between natural resources and people, from where and how they are or have been collected to how they are used. This tool allows different groups of people to collect and store that data in an organized fashion so that it may be easily searched and shared.
 
 ## Registration
-To view the data, you must first have an account to log in. If you do not have a username and password, you will need to reach out to the administrator of your instance of this tool to get set up. Who administers the tool changes from instance to instance, so you may need to ask around. Hopefully information about this is presented on the site's 'help' or 'about' page.
+To view the data, you must first have an account to log in. If you do not have a username and password, you will need to reach out to your administrator to get set up. Contact information should be available on the website's 'help' or 'about' page, or through contacting the Tribe directly.
 
 ## Browsing Data
-### Explore/Search Page
-Once logged in, clicking '**Explore**' will take you to the 'Explore' or introductory search page. The controls here are fairly simple - a search bar for you to type in a key word or phrase you would like to search on, and a series of categories you can search under specifically. You may also select 'All' if you do not have just 1 category you wish to search.
+### Search/Browse Page
 
-Categories include 'Place', 'Resource', 'Activity', '(Bibliographic) Source', 'Media', and 'All'.
+![image](https://user-images.githubusercontent.com/526505/172961295-d33cf8ae-2f42-40ec-a54a-3cd8dd4e99f2.png)
 
-At this point you can either search for one or all categories - selecting a small list of categories can be done later, and it is recommended you use 'All' for now if you wish to do this.
+Once logged in, clicking '**Explore**' will take you to the 'Explore' or introductory search page. The controls here are fairly simple - a search bar for you to type in a key word or phrase you would like to search on, and a series of categories you can search under specifically. 
 
-Once done, click on the 'search' button, or press the 'Enter' key.
+Categories include 'Place', 'Resource', 'Activity', '(Bibliographic) Source', and 'Media'. You can select any combination that suits your needs.
+
+If you'd just like to browse the entire database, you don't need to enter anything. 
+
+Once you're ready to dive in, just click on 'Go'.
 
 ### Search Results
 Once you've submitted an initial search, you will be brought to the results page. There are several elements of this page to note:
