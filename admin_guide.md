@@ -1,6 +1,6 @@
-# TEK DB Site Administration
+# ITK DB Site Administration
 
-Audience: A TEK DB user with privileges to log in to the Administration portion of the tool to make edits and add data.
+Audience: A ITK DB user with privileges to log in to the Administration portion of the tool to make edits and add data.
 
 ## New Installation Administrator Duties Checklist
 * [ ] Get the URL from IT _____________________________________________
@@ -106,7 +106,7 @@ The following fields are all directly editable except password, which provides a
       * Can browse the database
       * If a Media record is marked as 'Limited Access' they will not be able to view or download the file, only the record describing it.
 * Last login
-   * The date and time that the user last logged in to the TEK DB
+   * The date and time that the user last logged in to the ITK DB
    * This data is tracked automatically, but can be set by hand here.
 * Date joined
    * The date and time that the user's record was created.
@@ -285,7 +285,7 @@ The data in these fields drives the selection options for many of the drop down 
 * User Info
 
 ## Maps and Spatial Data (Places)
-Drawing spatial data directly in the tool is one of the greatest strengths of the TEK tool.
+Drawing spatial data directly in the tool is one of the greatest strengths of the ITK tool.
 
 ![](https://github.com/Ecotrust/TEKDB/blob/main/docs/Documentation_images/Drawing_Places.png?raw=true)
 
