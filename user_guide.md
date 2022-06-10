@@ -22,25 +22,23 @@ Once you're ready to dive in, just click on 'Go'.
 ### Search Results
 Once you've submitted an initial search, you will be brought to the results page. There are several elements of this page to note:
 
-![](https://github.com/Ecotrust/TEKDB/blob/master/docs/Documentation_images/Results_layout.png?raw=true)
+![image](https://user-images.githubusercontent.com/526505/172964876-42e36cda-0bfc-4b07-afe9-2e6275c18a09.png)
 
-**Search Phrase** (Top Left) - If you entered a search phrase for your search it will show up here. At any time you can edit this phrase and press 'Enter' to search for the new phrase.
+**Search Phrase** (Top) - If you entered a search phrase for your search it will show up here. At any time you can edit this phrase and press 'Enter' or click the arrow to the right to update your results using the new phrase.
 
-**Filters** (Left Column) - In this column you can apply additional filters to refine your search. This includes choosing a list of categories to search, without having to include all categories, as mentioned above.
+**Category Filters** (Under Search Phrase) - Click on the checkboxes to apply/remove category types from the displayed results. Unlike 'Search Phrase', these updates will be applied immediately after each click.
 
-**Pages** (Top Left just above results box) - Your search results could possibly return thousands of entries. To prevent them from all trying to show up in your browser at once, they are broken into 'pages' - sets of a certain number of entries. This number is set by the 'Results Per Page' field discussed below. Click on a page number or on the '«' or '»' to navigate one page back or forward respectively. This will not affect how much data is downloaded when downloading data (see below).
+**Results Data** (Above Results, to the left) - A brief explanation of how many results were found and what search term was used to find them.
 
-**View Switch** (Center Top) - By default, you are presented with a list view. This view presents the data in a table with sortable columns. It is the most ordered and concise view. However, there are reasons users may wish to have a larger tiled view, such as for touch screens. Clicking on the left icon ('Tile View') will put you in the tile view with the same filters and on the same page as you were in the list view. Clicking on the right icon will bring you back to 'List View'.
+**Pages & Controls** (Above Results, centered) - Your search results could possibly return hundreds of entries. To prevent them from all trying to show up in your browser at once, they are broken into 'pages' - sets of a few records at a time. Click on a page number or on the '«' or '»' to navigate one page back or forward respectively. This will not affect how much data is downloaded when downloading data (see below).
 
-**Results Per Page** (Upper left of results box) - Use this field to customize how many results are to be displayed on the page at the same time. Less results will mean you have to scroll less on the page. More results may be better for slow internet connections since you will have to load less pages to navigate through all of your records.
-
-**Results Shown** (Upper right of results box) - This helps the user keep track of which records they are looking at in relation to the total results set.
-
-**Sortable Columns** (Top of results table) - In 'List View', you can click on the column headers to reorganize your results. For instance, if you click on the 'Name' column, it will sort your results by name from A to Z (an up arrow will appear next to 'Name'). Clicking on it again will re-sort from Z to A. The same goes for 'Category' and 'Description'.
-
-**Download Options** (Upper left) - You may download the list of results to a spreadsheet file in a similar format to what is shown.
+**Download Options** (Above Results, to the right) - You may download the list of results to a spreadsheet file in a similar format to what is shown.
 * **.csv** (Comma Separated Values) - This is a versatile table file that can be opened with a great number of tools, including Microsoft Excel. While this is not as easy to use in Excel as the .xlsx option, this is likely the best option for any other tool to read.
 * **.xlsx** (Excel) - The preferred format for using Microsoft Excel.
+
+**Results** (Left and underneath other elements, majority of page) - These are your results. Each row indicates the type of result, the name of the result, and if applicable, a little more information to clarify the content of the record. Clicking on any of these will take you to a page showing all available information about the selected record.
+
+**Map of "Place" Results** (Right) - If your results include place records with geographic information, then the place will appear in orange on the map to the right. These may be represented with 'push pins' to show single points, lines for linear features like trails and rivers, or polygon shapes to represent areas.
 
 ### Search Result Record
 #### Navigation and Download
