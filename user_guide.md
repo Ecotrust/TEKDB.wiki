@@ -41,19 +41,28 @@ Once you've submitted an initial search, you will be brought to the results page
 **Map of "Place" Results** (Right) - If your results include place records with geographic information, then the place will appear in orange on the map to the right. These may be represented with 'push pins' to show single points, lines for linear features like trails and rivers, or polygon shapes to represent areas.
 
 ### Search Result Record
-#### Navigation and Download
-**Back to results** - At the top left of each record page is a gray button reading 'Back to results'. Clicking this will take you back to your search results.
 
-**Download** - like the Results page, you can also export each record's data to a spreadsheet, either as a Comma Separated Values file (.csv) or a Microsoft Excel file (.xls).
+![image](https://user-images.githubusercontent.com/526505/173463274-d0a50187-b4b9-4755-bf9d-361adaef30c6.png)
 
-#### The Record Data
-Click on any of the results to view the record. You will be presented with all of the details about the record that are available in the database. The specific data will be different depending on the type of record.
+Click on any record in the search results to see its information page.
+
+#### Navigation
+**Back to results** - At the top left of each record page is a button reading 'Back to results'. Clicking this will take you back to your search results.
+
+#### Download Record
+**(.csv/.xls)** - like the Results page, you can also export each record's data to a spreadsheet, either as a Comma Separated Values file (.csv) or a Microsoft Excel file (.xls).
+
+#### Record Data
+Depending on the type of record you have opened, and what information has been collected, you will pre presented with different but complete information about the record.
 
 #### Record Relationships
 One of the focuses of this tool is not just showing you records you searched for, but how they relate to other types of records in the database, giving more context and understanding of the data than a simple record could provide on its own. Because of this, near the bottom of each record page all related records (if any) will be presented as links to those records.
 
 #### Record History
-At the very bottom of each record page, the person who entered the data, the date they entered it, and the last person who modified it and when are presented. If there are any questions about the data, these are the people to follow up with.
+At the very bottom of each record page information about the user who entered the data, the date they entered it, the last person who modified it, and when they modified it are presented. This should give a clear idea regarding how up-to-date the information is. If there are any questions about the data, these are the people to follow up with.
+
+#### Download Media [Media Records Only]
+If a media file exists and you have been granted permission to do you, you will see a button to download the file.
 
 ## Downloading Data
 **Results** - As mentioned above, results of any query may be downloaded as a spreadsheet, either as a Comma Separated Values (.csv) file, or as a Microsoft Excel file (.xlsx).
