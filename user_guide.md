@@ -56,7 +56,7 @@ Click on any record in the search results to see its information page.
 Depending on the type of record you have opened, and what information has been collected, you will pre presented with different but complete information about the record.
 
 #### Record Relationships
-One of the focuses of this tool is not just showing you records you searched for, but how they relate to other types of records in the database, giving more context and understanding of the data than a simple record could provide on its own. Because of this, near the bottom of each record page all related records (if any) will be presented as links to those records.
+One of the focuses of this tool is not just showing you records you searched for, but how they relate to other types of records in the database, giving more context and understanding of the data than a simple record could provide on its own. Because of this, near the bottom of each record page all related records (if any) will be presented as links to those records. Simply click on a related record to navigate to its page.
 
 #### Record History
 At the very bottom of each record page information about the user who entered the data, the date they entered it, the last person who modified it, and when they modified it are presented. This should give a clear idea regarding how up-to-date the information is. If there are any questions about the data, these are the people to follow up with.
