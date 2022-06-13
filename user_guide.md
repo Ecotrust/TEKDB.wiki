@@ -69,4 +69,4 @@ If a media file exists and you have been granted permission to do you, you will 
 
 **Records** - Like Results, individual Records can be downloaded as a spreadsheet, with much greater detail about the record, either as a Comma Separated Values (.csv) file, or as a Microsoft Excel file (.xls).
 
-**Media Records** - Some media records may also allow you to download the file that is described in the media record (such as a document, and image file, an audio file, or even a video file). If this is available, a large gray 'Download' button will appear at the top left of the record data section.
+**Media Records** - Some media records may also allow you to download the file that is described in the media record (such as a document, and image file, an audio file, or even a video file). If this is available, a large 'Download' button will appear to the right of the record data section, below a preview of the media if the format is supported (such as images).
