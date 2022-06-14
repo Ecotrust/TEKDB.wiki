@@ -272,3 +272,74 @@ The settings below assume that you are not serving other applications on this se
 * Click the 'Apply' button
    * Wait a moment while permissions are updated recursively down the directory
 * Click 'OK'
+
+### Static and Media Files
+**"Collect" Static Files** (Command Prompt)
+* be sure your virtual environment is activated
+   ```
+   cd C:\Apps\TEKDB\TEKDB
+   py manage.py collectstatic
+   ```
+   * type 'yes' if/when asked to
+
+**Support Static Files** (IIS)
+* under Sites, right-click on TEKDB
+   * Select 'Add Virtual Directory'
+      * Alias: 
+         * static
+      * Physical path:
+         * C:\Apps\TEKDB\TEKDB\static
+      * Expand the TEKDB site to see the 'static' folder with the alias icon
+      * Click on the 'static' folder
+      * Double click on 'Handler Mappings'
+      * To the right, select 'View Ordered List…'
+      * Click on the 'StaticFile' record
+      * Click 'Move Up' to the right until 'StaticFile' is at the top
+
+**Support Media Files** (IIS)
+* Be sure to have already run `py manage.py collectstatic` above
+* In IIS, under Sites, right-click on TEKDB
+   * Select 'Add Virtual Directory
+      * Alias: 
+         * media
+      * Physical path: 
+         * C:\Apps\TEKDB\TEKDB\media
+   * Expand the TEKDB site to see the 'media' folder with the alias icon
+   * Click on the 'media' folder
+   * Double click on 'Handler Mappings'
+   * To the right, select 'View Ordered List…'
+   * Click on the 'StaticFile' record
+   * Click 'Move Up' to the right until 'StaticFile' is at the top
+
+If you are serving on port 80 (default) then you are done. You should see your site at either the URL you configured (if your DNS is also configured similarly) or at: [http://127.0.0.1/](http://127.0.0.1/)
+
+## Optional Additional Configuration
+### Other Ports: Windows Defender Firewall
+If serving on a port other than 80:
+* Specifics of Firewalls are beyond the scope of this document.
+* To access the website (by default) Port 80 will need to allow inbound connections
+   * This is done by default
+* To access the PostgreSQL Database (particularly for GIS data) you need to expose Port 5432
+
+### Accessing GIS data from ArcGIS
+
+**Experimental**: This is not fully supported, but should work in theory.
+Connecting on the server itself should be allowed by default.
+
+Connecting from a remote computer using ArcGIS or QGIS will require: 
+* Exposing port 5432 (or whatever port you are serving PostgreSQL on)
+   * See above section on 'Other Ports'
+* updating the configuration file pg_hba.conf.
+   * This is located at `C:\Program Files\PostgreSQL\12\data\pg_hba.conf`
+   * add a line near the bottom like:
+      ```
+      host    tekdb    postgres    YOUR_IP_ADDRESS        md5
+      ```   
+   * Once you save your edits to the config file, you need to restart PostgreSQL:
+      * Click on the Windows button ('start')
+      * Find and expand 'PostgreSQL 12
+      * Click on 'Reload Configuration'
+      * A command prompt will open. You can press 'Enter' when told to close it.
+   * Connecting ArcGIS is covered in the documentation:
+      * [https://github.com/Ecotrust/TEKDB/wiki/gis_guide ](https://github.com/Ecotrust/TEKDB/wiki/gis_guide)
+
