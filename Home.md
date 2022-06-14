@@ -4,7 +4,7 @@
 * Installation
    * Production
       * [Ubuntu Linux](installation) (recommended)
-      * Windows (coming soon)
+      * [Windows with IIS](Windows-Installation-with-IIS) (incomplete)
    * [Development](Development-Installation)
 * Migrating From Prior TEK Tools:
    * [Migrating from TEKDB (2017) to ITKDB (2022)](Migration-TEK-to-ITK-2022)
