@@ -148,4 +148,127 @@ team or open a ticket in GitHub
    * You should see the project homepage
       * If not, review the installation steps, and if you can't debug, reach out to the development team or open a ticket in GitHub
 
+## Serve the Application
+
 ### Install IIS
+This can be done 2 ways: via GUI or Command Prompt. The GUI method is harder, but better tested and therefore recommended.
+**GUI**:
+* Click on Windows Logo  ('Start')
+* Select 'Server Manager' under 'Windows Server'
+* Click on "2: Add Roles and Features"
+* Next
+* Next ('Role-based or feature-based installation' is selected)
+* Next (Your sever is already selected from the pool)
+* Under 'Roles' check the "Web Server (IIS)" box
+   * Click the 'Add Features' button in the pop-up
+* Next
+* Next (Features)
+* Next (Web Server Role (IIS))
+* Under 'Web Server' find and expand  'Application Development'
+   * Select 'CGI'
+* Next
+* Install (Confirmation)
+
+**Command Prompt/PowerShell**
+* Open PowerShell
+* Run:
+   ```
+   Install-WindowsFeature -Name Web-Server, Web-CGI -IncludeManagementTools
+   ```
+
+### Install and Configure FastCGI
+NOTE: This should be done BOTH within your Python Virtual Environment AND outside to fit the following instructions and work
+
+In your py env:
+   ```
+   pip install wfastcgi
+   ```
+Outside of your py env (deactivate)
+   ```
+   py -m pip install wfastcgi
+   ```
+
+While doing our best to capture the essential steps below, a more detailed, and fully-illustrated write-up is available from Sagar Gadewar [on medium.com](https://medium.com/nonstopio/deploy-django-application-on-windows-iis-server-93aee2864c41#2583).
+* Open IIS
+* Double-click to open 'FastCGI Settings'
+* Click on 'Add Application'
+   * Full Path: `C:\Apps\TEKDB\env\Scripts\python.exe`
+   * Arguments: `C:\Apps\TEKDB\env\Lib\site-packages\wfastcgi.py`
+   * EnvironmentVariables:
+      * 0 
+         * Name: 
+            * DJANGO_SETTINGS_MODULE
+         * Value:
+            * TEKDB.settings
+      * 1
+         * Name:
+            * PYTHONPATH
+         * Value:
+            * C:\Apps\TEKDB\TEKDB
+      * 2
+         * Name
+            * WSGI_HANDLER
+         * Value:
+            * TEKDB.wsgi.application
+
+### Create IIS Web Site Record
+The settings below assume that you are not serving other applications on this server. If you are, then you will definitely need to consider whether the values below for `IP Address` below when editing bindings will serve your needs. Hopefully you have someone savvy with IIS on staff in this case.
+
+* Open IIS
+* In left panel, under your server, right-click on 'Sites' and select 'Add Site'
+   * Site name: TEKDB
+   * Physical path: C:\Apps\TEKDB\TEKDB
+   * Binding
+      * IP address: <Your INTERNAL IP Address>
+      * Port: 80
+      * Host name: <blank>
+* Under 'Sites' right-click on 'TEKDB'
+   * Select 'Edit Bindings'
+   * Click 'Add…'
+      * Type: http
+      * IP address: 127.0.0.1.
+      * Port: 80
+   * Click 'Add…' (again)
+      * Type: http
+      * IP address: 'All Unassigned'
+      * Port: 80
+   * Click 'Add…' (again)
+      * Type: http
+      * IP address: <the offered local IP address>
+      * Port: 80
+* Under 'Sites' right-click on 'Default Web Site' and under 'Manage Web Site' click on 'Stop'
+* Click on your TEKDB site
+* Double click on 'Handler Mappings'
+* Click on 'Add Module Mapping…'
+   * Fields:
+      * Request path: *
+      * Module: FastCgiModule
+      * Executable: C:\Apps\TEKDB\env\Scripts\python.exe|C:\Apps\TEKDB\env\Lib\site-packages\wfastcgi.py
+      * Name: Django Handler
+   * Click on 'Request Restrictions…'
+      * UNCheck the "Invoke handler only if request is mapped to:" box
+      * Click OK
+   * Click OK
+
+### Enable your application pool to run Python
+* If you didn't install python to a custom location, it will go under your user's AppData directory:
+   * C:\Users\YOUR_USER\AppData\Local\Programs\Python\Python310
+* Navigate a file browser to …AppData\local\Programs\Python
+* Right-click on Python310 (or Python3X, depending on your Python Version)
+* Select 'Properties'
+* Click on the 'Security' tab at the top
+* Click on the 'Edit…' button to change permissions
+* Under the 'Group or user names:' section click on the 'Add…' button
+* Ensure
+   * 'Select this object type' includes 'Users' and 'Groups'
+   * 'From this location' has your server's name
+* For 'Enter the object names to select' insert:
+   * IIS AppPool\TEKDB
+* Click 'Check Names' button to ensure that you've selected a real record
+* Click 'OK'
+* Select TEKDB from 'Group or user names'
+* Under 'Permissions for TEKDB' check Full Control's 'Allow' box
+   * This should check all 'Allow' boxes below
+* Click the 'Apply' button
+   * Wait a moment while permissions are updated recursively down the directory
+* Click 'OK'
