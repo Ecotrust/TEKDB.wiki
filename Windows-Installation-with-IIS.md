@@ -60,6 +60,92 @@ Downloading the source can be done using two methods:
       * `env\Scripts\activate.bat`
    * Install requirements
       * `pip install -r TEKDB\requirements.txt`
+### Configuration
+Configure Local Settings (Text Editor, File Manager)
+* Copy `C:\Apps\TEKDB\TEKDB\TEKDB\local_settings.py.template` to `C:\Apps\TEKDB\TEKDB\TEKDB\local_settings.py`
+* Edit `C:\Apps\TEKDB\TEKDB\TEKDB\local_settings.py` so that it contains the following lines:
+   ```
+   ALLOWED_HOSTS = [
+       'YOUR_URL',
+       'localhost',
+   ]
+   DATABASES = {
+       'default': {
+           'ENGINE': 'django.contrib.gis.db.backends.postgis',
+           'NAME': 'tekdb',
+           'USER': 'postgres',
+           'PASSWORD': 'YOUR_POSTGRES_PASSWORD',
+           'HOST': 'localhost',
+           'PORT': '5432',
+       }
+   }
+   
+   GEOS_LIBRARY_PATH=r'C:\OSGeo4W\bin\geos_c'
+   GDAL_LIBRARY_PATH=r'C:\Program Files\PostgreSQL\12\bin\libgdal-29'
+   MEDIA_ROOT=r'C:\Apps\TEKDB\TEKDB\media'
+   STATIC_ROOT=r'C:\Apps\TEKDB\TEKDB\static'
+   DEBUG=True
+   ```
+* Be sure to update the following fields:
+   * **ALLOWED_HOSTS**: replace this list of strings with your own intended URL(s) and/or IP Address
+      * A browser navigating to any address not in this list will not see the application
+   * **DATABASES**:
+      * **NAME**: If you wish to use a different DB name you will gain very little security (through obscurity, only) but will likely have to adjust other steps in this document
+      * **USER**: Like name, you'll gain a little more security, but only if you expose your PostgreSQL port. 
+      * **PASSWORD**: This value should match the password you created when installing PostgreSQL above
+         * This will need to be wrapped in single-quotes, even if your password is numeric
 
+### Create the Database
+You will create a database owned by the default 'postgres' user.
 
+If you need additional security on your server, you can create a new PostgreSQL database user and make them the owner, updating your setting/configuration above and altering the steps below to match your username/password. You may also need to update additional PostgreSQL configuration files. This is beyond the scope of this document. It is recommended that if you need this level of security you proceed with the Linux installation.
 
+This can be done in 2 ways, with a GUI or with the Command Prompt. We recommend the Command Prompt method.
+
+* **Command Prompt**:
+   ```
+   psql -U postgres
+   CREATE DATABASE tekdb;
+   \q
+   ```
+* **GUI/pgAdmin4**:
+   * Open pgAdmin4
+   * Create a 'master password'
+   * Log in providing the 'postgres' password created when installing PostgreSQL
+   * Expand 'Servers' -> 'PostgreSQL 12'
+   * Right click on 'Databases'
+   * Click on 'Create -> Database…'
+   * ![image](https://user-images.githubusercontent.com/526505/173699688-f3f61f77-33a1-4484-a1e1-a2377d0159d4.png)
+   * Name it 'tekdb' and save
+
+### Final Database setup and Testing
+* Open a command prompt
+* Be sure you've activated your Python Virtual environment
+   * If so, you should see `(env)` before your prompt on each line
+* run:
+   ```
+   cd C:\Apps\TEKDB\TEKDB\
+   py manage.py migrate
+   ```
+   * When done, you should see "Running migrations:" followed by a list of a few dozen lines reading something like "Applying xxx… OK"
+   * If you DO NOT see this, or get an error, double check that you created your database correctly, and that your local_settings.py file has DATABASES filled out correctly (case matters!)
+* run:
+   ```
+   py manage.py test TEKDB
+   ```
+   * All tests should pass. If not, please reach out to the development team or open a ticket in GitHub
+* run:
+   ```
+   py manage.py loaddata TEKDB\fixtures\default_empty_database.json
+   ```
+* Ensure the `DEBUG=True` line is still in your `local_settings.py` file
+team or open a ticket in GitHub
+* run:
+   ```
+   py manage.py runserver
+   ```
+   * Open [http://localhost:8000/](http://localhost:8000/) in a browser
+   * You should see the project homepage
+      * If not, review the installation steps, and if you can't debug, reach out to the development team or open a ticket in GitHub
+
+### Install IIS
