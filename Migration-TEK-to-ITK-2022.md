@@ -28,6 +28,7 @@ The process (in brief): You will
    ```
 1. Run the `export_db` management command and note down the output result:
    ```
+   sudo chmod +r /usr/local/apps/TEKDB/TEKDB/media/*
    python /usr/local/apps/TEKDB/TEKDB/manage.py export_db
    ```
 1. Download the output zip file to a local computer
