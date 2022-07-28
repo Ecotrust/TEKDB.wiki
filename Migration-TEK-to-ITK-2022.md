@@ -88,7 +88,27 @@ python /usr/local/apps/TEKDB/TEKDB/manage.py migrate
    * `sudo rm -r /usr/local/apps/TEKDB/TEKDB/media/*`
 1. Move your imported (unzipped) media files into it:
    * `sudo mv /usr/local/apps/TEKDB/data/media/* /usr/local/apps/TEKDB/TEKDB/media/`
-1. If you aren't following along with the install guide, be sure to set the media folder and contents owner to `www-data`. Otherwise this will be covered near the end of the installation.
+1. If you aren't following along with the install guide, be sure to set the media folder and contents owner to `www-data` (or group to `mediausers`). Otherwise this will be covered near the end of the installation.
+
+#### Final Touch-Ups:
+*AUTH GROUPS*
+
+Once you've imported your data and have the site running, log in as an admin and pop open AUTHENTICATION AND AUTHORIZATION -> Groups
+* Administrator: Be sure Administrator has ALL permissions
+* Editor: Editor should have all permissions starting with:
+   * Relationships|
+   * TEKDB|
+   * and NOTHING else
+* Reader should have NO permissions
+
+*PAGE CONTENTS*
+* Help: review that all old links are still valid (any pointing to the GitHub repo with a 'master' branch will need updating)
+
+*OTHERS*
+* Double check that you see the amount of records in each table
+* Double check that place data appears correct on maps
+* Double check that media is accessible (images load, video/audio plays, .pdfs download, etc...)
+
 
 
 ## TROUBLESHOOTING:
