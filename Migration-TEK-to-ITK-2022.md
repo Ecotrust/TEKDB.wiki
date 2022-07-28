@@ -41,7 +41,7 @@ The process (in brief): You will
 
 ## Import your data
 ### Target: ITKDB 2022
-
+#### Via Admin Dashboard (easiest):
 1. Log in as an admin to your new ITKDB site
 1. using either the user-menu navigation, or by going to "{your.itkdb.site}/admin", access the admin dashboard
 1. At the right side of the screen, under 'Import Database' click on the 'browse' button
@@ -52,6 +52,44 @@ The process (in brief): You will
 1. You will be informed when the process finished with a pop-up box.
    * If you get an error, review troubleshooting below, or reach out to [ksdev@ecotrust.org](mailto:ksdev@ecotrust.org) for support.
 1. **Delete the ZIP FILE from your computer and never share it, email it, or otherwise expose it to the internet or anyone outside of your team**
+
+#### Via ssh terminal/command line (Ubuntu):
+*Getting a .SQL File*
+
+Unfortunately at this time, the .json fixture does not seem compatible for migrating from the old version to the new. Instead, you will also need to run the following on your old server to get a SQL dump of your database:
+```
+sudo -u postgres dump_db > /tmp/YYYYMMDD_dbdump.sql
+```
+
+*Organizing the data*
+1. Be sure to have used scp to place the exported zipfile AND your new .SQL dump somewhere you can find it.
+1. `mkdir /usr/local/apps/TEKDB/data`
+1. use the `mv` command to put your .zip and .sql files into `/usr/local/apps/TEKDB/data`
+1. `cd /usr/local/apps/TEKDB/data`
+1. `sudo apt install unzip`
+1. `unzip YYYYMMDD_backup.zip` (your backup filename)
+
+*Loading the .SQL file*
+
+If you have already created your database (we'll assume the name 'tekdb') but have not run the manage.py `migrate` commpand then your database should still be empty and schemaless. If not, delete your new (target) server's database, and recreate it (remembering to assign an owner).
+
+Now you can easily populate the data, then migrate to the modern schema:
+
+Assumptions:
+* db is named tekdb
+* Your dbdump file is named YYYYMMDD_dbdump.sql (it should be more like 20220727_dbdump.sql)
+* Your virtual environment is activated `(env)`
+```
+sudo -u postgres psql tekdb < YYYYMMDD_dbdump.sql
+python /usr/local/apps/TEKDB/TEKDB/manage.py migrate
+```
+*LOADING MEDIA*
+1. clear out the current media folder
+   * `sudo rm -r /usr/local/apps/TEKDB/TEKDB/media/*`
+1. Move your imported (unzipped) media files into it:
+   * `sudo mv /usr/local/apps/TEKDB/data/media/* /usr/local/apps/TEKDB/TEKDB/media/`
+1. If you aren't following along with the install guide, be sure to set the media folder and contents owner to `www-data`. Otherwise this will be covered near the end of the installation.
+
 
 ## TROUBLESHOOTING:
 
