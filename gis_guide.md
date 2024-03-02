@@ -83,7 +83,7 @@ To connect to the database, you will need the following info:
       * User name: the username for connecting to your database
       * Password: the password for connecting to your database with the given username
    * You can now click on 'Test Connection' to see if everything is configured correctly.
-      * If this fails, consult the 'Troubleshooting' section below - you may need to coordinate with a System Administrator to sort the connection out.
+      * If this fails, consult the '[Troubleshooting Connections](#troubleshooting-connections)' section below - you may need to coordinate with a System Administrator to sort the connection out.
    * You can safely ignore the remaining check boxes: they should be empty by default
    * Click 'OK'
 1. After creating or selecting your Database under 'Connections', click on 'Connect'
