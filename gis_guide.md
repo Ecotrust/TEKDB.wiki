@@ -141,6 +141,59 @@ For More information on what data is available in the remaining layers and how t
 ## Other Ways To Connect
 * **Web Browser** - The TEK application displays spatial data on maps within most web browsers. Administrators even have the ability to create, edit, and delete this data.
 
+## Troubleshooting Connections
+There are MANY barriers to connecting a GIS tool to the PostGIS database. Please double check each of these in order as we work our way from ensuring that the configurations on your end are correct first, and work our way back into double checking the difficult-to-access server settings that require a SysAdmin to change.
+
+### Issues on the User's computer
+1. Are you connected to the correct network?
+   * Many instances of the ITKDB are installed on an internal network, and are not accessible to the broader internet. If you cannot open the ITK DB Application in a browser, it's unlikely you will be able to connect to the database without VPN tunneling into the network or plugging in to it physically. If your instance is available on the Internet, this same question holds: Are you connected to the Internet?
+1. Have you properly entered in the correct database web address, name, user, password, and port?
+1. Did you disable SSL (for QGIS) and follow the recommended settings in the instructions above?
+1. When you try to connect, do you get some sort of error message?
+   * If so, copy it down exactly or take a screenshot. It may be very helpful to resolve more difficult problems
+1. Is your version of GIS software compatible with the version of PostgreSQL/PostGIS on the server?
+   * This is more likely for ArcGIS users rather than QGIS users. Please refer to the docs and ask your SysAdmin to share which versions of PostgreSQL and PostGIS are running. You may need to install a different version of GIS software to continue
+
+### Issues on the Network
+1. Is the network running?
+   * same as the previous section, you may have connected to your network, but it could have crashed. Test by seeing if you can open the application in a web browser.
+1. Is there a firewall blocking communication from your computer to the server?
+   * This is worth reviewing with a SysAdmin to make sure that traffic from your computer's IP address is able to get through to the server using the specified port
+
+### Issues on the Server
+From here on, there is a chance that system logs will tell your SysAdmin a bigger story. Those logs (for Linux servers) are most likely stored at `/var/log/postgresql/postgresql-??-main.log` where `??` is your PostgreSQL version number.
+1. Is traffic to PostgreSQL's port getting through, or being blocked?
+   * This could be the result of a firewall on the server, NGINX, or some other application intercepting traffic
+1. Is the `postgresql` service running?
+   * on Linux, test with `sudo service postgresql status`
+1. Is the permissions configuration file `pg_hba.conf` configured to allow:
+   * Connecting from outside of the server?
+      * The lines will start with `host` rather than `local`
+   * Connecting to the correct database name?
+      * The second word will be the database name or `all`
+      * This might be case-sensitive
+   * Connecting as the provided user name?
+      * This is the 3rd item on the line
+   * Connecting from the user's IP address?
+      * The 4th item should be the user's IP address or an open mask like `0.0.0.0/0` for IPV4 or `::/0` for IPV6
+      * The user can determine their IP address by visiting sites like [https://whatismyipaddress.com/](https://whatismyipaddress.com/).
+      * It's important to know whether a user's IP might change: are they on the network, or are they on their own consumer-grade ISP connection to the Network? Are they using a VPN service for any reason other than to connect TO the specified network? Etc...
+   * Is the 5th item on the line `md5`?
+      * `md5` is probably what you want, but see next section on configuring `postgresql.conf` regarding testing other methods like `scram-sha-256`
+      * If your database doesn't have anything sensitive yet, this value can be set to `trust` for the sakes of testing connectivity: THIS WILL ALLOW ANYONE ON THE NETWORK WHO HAS THE DATABASE NAME AND USER NAME TO HAVE FULL READ/WRITE ACCESS TO THE DATABASE REGARDLESS OF PASSWORD.
+1. Are the PostgreSQL settings `postgresql.conf` configured correctly?
+   * `listen_addresses`: should be your network's IP address or `'*'` for allowing connections from anywhere on the internet.
+   * `port`: is this the same port address that is specified by the user
+   * `password_encryption`: This should match the 'method' provided in `pg_hba.conf` in the last section
+   * `ssl`: When this is `on` some versions of ArcMap error out. This may be due to being incompatible with the version of PostgreSQL or PostGIS. Leaving this `on` (rather than `off`) does not seem to impact QGIS, which can specify disabling SSL for authentication.
+1. Double check some settings with the ITK DB Application's Django Framework
+   * Django is not required to be configured correctly for GIS tools to connect to PostgreSQL, but if the web application is working and able to read the database, then it can easily confirm what the right settings are:
+      * Open Django's Python management console, either by running `dj shell` from the command line, or by activating the Python Virtual Environment and running `python manage.py shell` in your project folder
+      * `from django.conf import settings`
+      * `settings.DATABASES`
+      * You should see values for `NAME`, `USER`, `PASSWORD`, and `PORT`
+
+
 ## Differences between TEKDB and MTKEDB (pre-2016)
 The MTKEDB was an AccessDB where a separate spatially-enabled Access database was made available so both the MTKEDB Application users and the GIS crew on ArcGIS could enter info and sync data about the places in the database. Also, it is intended to be installed on Windows servers within a network and run via Microsoft Access.
 
