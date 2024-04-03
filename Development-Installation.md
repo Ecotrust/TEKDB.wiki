@@ -103,6 +103,18 @@
    ctrl+D
    vagrant ssh
    ```
+1. Uncomment `DATABASE` in `local_settings.py`
+   ```
+   DATABASES = {
+    'default': {
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
+        'NAME': 'tekdb',
+        'USER': '<USERNAME>',
+        'PASSWORD': '<PASSWORD>',
+        'HOST': 'localhost',
+        'PORT': 5432,
+    }
+    ```
 1. Run migration
     ```
     python /usr/local/apps/TEKDB/manage.py migrate
