@@ -79,6 +79,30 @@
     ```
     pip3 install -r /usr/local/app/TEKDB/TEKDB/requirements.txt
     ```
+1. Install dependencies
+    ```
+    sudo apt-get install git python3 python3-pip python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python3-gdal python3-dev build-essential -y
+    sudo apt install postgresql-14 postgresql-contrib postgresql-server-dev-14 postgis postgresql-14-postgis-3 -y
+    ```
+1. Create Database and User. You will be prompted to enter a password of your choice.
+    ```
+    sudo -u postgres createuser -s -P USERNAME
+    sudo -u postgres createdb -O USERNAME tekdb
+    ```
+1. Enable External Access to Postgres Enable authentication from remote access
+   ```
+   sudo vim /etc/postgresql/14/main/pg_hba.conf
+   ```
+   Find the section of uncommented lines near the bottom.
+   Change for the user postgres to:
+   ```
+   local    all           postgres                 trust
+   ```
+   Log out and log back into your VM
+   ```
+   ctrl+D
+   vagrant ssh
+   ```
 1. Run migration
     ```
     python /usr/local/apps/TEKDB/manage.py migrate
