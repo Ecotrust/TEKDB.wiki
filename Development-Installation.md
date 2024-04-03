@@ -117,18 +117,18 @@
     ```
 1. Run migration
     ```
-    python /usr/local/apps/TEKDB/manage.py migrate
+    python /usr/local/apps/TEKDB/TEKDB/manage.py migrate
     ```
 1. Run static file collection
     ```
-    python /usr/local/apps/TEKDB/manage.py collectstatic
+    python /usr/local/apps/TEKDB/TEKDB/manage.py collectstatic
     ```
 1. Load in the dummy data
     ```
-    python /usr/local/apps/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/fixtures/all_dummy_data.json
+    python /usr/local/apps/TEKDB/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/fixtures/all_dummy_data.json
     ```
 1. Test your installation with Django’s Dev Server
     ```
-    python /usr/local/apps/TEKDB/manage.py runserver 0.0.0.0:8000
+    python /usr/local/apps/TEKDB/TEKDB/manage.py runserver 0.0.0.0:8000
     ```
     1. Open [http://localhost:8111](http://localhost:8111)
