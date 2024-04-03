@@ -125,7 +125,7 @@
     ```
 1. Load in the dummy data
     ```
-    python /usr/local/apps/TEKDB/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/TEKDB/fixtures/all_dummy_data.json
+    python /usr/local/apps/TEKDB/TEKDB/manage.py loaddata /usr/local/apps/TEKDB/TEKDB/TEKDB/fixtures/default_users_fixture.json
     ```
 1. Test your installation with Django’s Dev Server
     ```
