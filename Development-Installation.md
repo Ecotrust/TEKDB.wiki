@@ -44,7 +44,11 @@
     vagrant ssh
     sudo apt-get update
     sudo apt-get upgrade
-    ````
+    ```
+1. Grant Write Access to Apps Directory
+    ```
+    sudo chown vagrant:vagrant /usr/local/apps
+    ```
 1. Update Local Settings
     1. Copy local_settings.py.template to local_settings.py in one of the two locations below
         1. On Host server: `/YOUR/DEVELOPMENT/DIRECTORY/TEKDB/TEKDB/TEKDB/local_settings.py`
