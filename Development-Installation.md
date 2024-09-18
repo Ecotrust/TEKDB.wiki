@@ -121,6 +121,10 @@
    ```
    local    all           postgres                 trust
    ```
+   Restart Postgresql service
+   ```
+   sudo service postgresql restart
+   ```
 1. Uncomment `DATABASE` in `local_settings.py`
    ```
    DATABASES = {
