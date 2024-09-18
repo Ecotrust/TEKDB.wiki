@@ -92,8 +92,8 @@
 1. Virtual Environment Setup
     ```
     cd /usr/local/apps/TEKDB/
-    sudo apt install python3-venv
-    python3 -m venv env
+    sudo apt install python3-virtualenv virtualenv
+    virtualenv env --python=python3
     ```
 1. Activate your python virtual environment
     ```
