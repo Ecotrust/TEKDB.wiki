@@ -121,11 +121,6 @@
    ```
    local    all           postgres                 trust
    ```
-   Log out and log back into your VM
-   ```
-   ctrl+D
-   vagrant ssh
-   ```
 1. Uncomment `DATABASE` in `local_settings.py`
    ```
    DATABASES = {
