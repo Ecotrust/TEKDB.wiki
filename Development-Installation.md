@@ -54,7 +54,7 @@
     'localhost',
     u'tekdb.domain.com',
 ]
-
+```
 # SECRET_KEY='fixthisdjango'
 
 # DATABASES = {
@@ -70,10 +70,12 @@
 
 # TIME_ZONE = 'America/Los_Angeles' # To see all Timezone options, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
 
-# DEBUG = FalseG=True` - this is only to be used for development environments, not live servers.
-        1. SECRET_KEY: change to a long string of gibberish - you never need to type this in, so the longer and more complex the better
-        1. DATABASE_GEOGRAPHY: basic geo settings so the maps know where to focus by default in the admin
-            1. For example:
+# DEBUG = FalseG=True` - this is only to be used for development environments, not live servers. 
+```
+
+1. SECRET_KEY: change to a long string of gibberish - you never need to type this in, so the longer and more complex the better
+1. DATABASE_GEOGRAPHY: basic geo settings so the maps know where to focus by default in the admin
+    1. For example:
             ```
             DATABASE_GEOGRAPHY = {
                 'default_lon': -124.2,
@@ -82,10 +84,10 @@
                 'map_template': 'gis/admin/ol2osm.html',
             }
             ```
-           1. NOTES: 
-              1. LAT/LON: the lon and lat presented here are Coordinates (EPSG:4326) for the Northern CA coast. At the time of this writing, the tool only supports coordinates in Web Mercator (EPSG:3857), so the longitude would actually be `-13825880.7546` and the latitude is `5146011.678566459`.
-              1. ZOOM: The higher the number, the more closely zoomed in the map will be by default.
-              1. TEMPLATE: The location of the html template for displaying the map in the admin tool for geometry fields.
+   1. NOTES: 
+      1. LAT/LON: the lon and lat presented here are Coordinates (EPSG:4326) for the Northern CA coast. At the time of this writing, the tool only supports coordinates in Web Mercator (EPSG:3857), so the longitude would actually be `-13825880.7546` and the latitude is `5146011.678566459`.
+      1. ZOOM: The higher the number, the more closely zoomed in the map will be by default.
+      1. TEMPLATE: The location of the html template for displaying the map in the admin tool for geometry fields.
 1. Virtual Environment Setup
     ```
     sudo apt install python3-venv
