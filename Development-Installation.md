@@ -127,10 +127,10 @@
     'default': {
         'ENGINE': 'django.contrib.gis.db.backends.postgis',
         'NAME': 'tekdb',
-        'USER': '<USERNAME>',
-        'PASSWORD': '<PASSWORD>',
-        'HOST': 'localhost',
-        'PORT': 5432,
+        'USER': 'postgres',
+        #'PASSWORD': '<PASSWORD>',
+        #'HOST': 'localhost',
+        #'PORT': 5432,
     }
     ```
 1. Run migration
