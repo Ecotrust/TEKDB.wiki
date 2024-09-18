@@ -105,7 +105,7 @@
     ```
 1. Install requirements
     ```
-    pip3 install -r /usr/local/app/TEKDB/TEKDB/requirements.txt
+    pip3 install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
     ```
 1. Install dependencies
     ```
