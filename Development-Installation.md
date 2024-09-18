@@ -158,4 +158,4 @@
     ```
     python /usr/local/apps/TEKDB/TEKDB/manage.py runserver 0.0.0.0:8000
     ```
-    1. Open [http://localhost:8111](http://localhost:8111)
+    1. Open [http://localhost:8000](http://localhost:8000)
