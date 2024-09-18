@@ -98,6 +98,10 @@
     sudo apt-get install git python3 python3-pip python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python3-gdal python3-dev build-essential -y
     sudo apt install postgresql-14 postgresql-contrib postgresql-server-dev-14 postgis postgresql-14-postgis-3 -y
     ```
+1. Create Postgres Database
+    ```
+    sudo -u postgres createdb tekdb
+    ```
 1. Virtual Environment Setup
     ```
     cd /usr/local/apps
