@@ -93,6 +93,11 @@
       1. LAT/LON: the lon and lat presented here are Coordinates (EPSG:4326) for the Northern CA coast. At the time of this writing, the tool only supports coordinates in Web Mercator (EPSG:3857), so the longitude would actually be `-13825880.7546` and the latitude is `5146011.678566459`.
       1. ZOOM: The higher the number, the more closely zoomed in the map will be by default.
       1. TEMPLATE: The location of the html template for displaying the map in the admin tool for geometry fields.
+1. Install dependencies
+    ```
+    sudo apt-get install git python3 python3-pip python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python3-gdal python3-dev build-essential -y
+    sudo apt install postgresql-14 postgresql-contrib postgresql-server-dev-14 postgis postgresql-14-postgis-3 -y
+    ```
 1. Virtual Environment Setup
     ```
     cd /usr/local/apps
@@ -107,11 +112,7 @@
     ```
     pip3 install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
     ```
-1. Install dependencies
-    ```
-    sudo apt-get install git python3 python3-pip python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python3-gdal python3-dev build-essential -y
-    sudo apt install postgresql-14 postgresql-contrib postgresql-server-dev-14 postgis postgresql-14-postgis-3 -y
-    ```
+
 1. Create Database and User. You will be prompted to enter a password of your choice.
     ```
     sudo -u postgres createuser -s -P USERNAME
