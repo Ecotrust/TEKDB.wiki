@@ -112,12 +112,6 @@
     ```
     pip3 install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
     ```
-
-1. Create Database and User. You will be prompted to enter a password of your choice.
-    ```
-    sudo -u postgres createuser -s -P USERNAME
-    sudo -u postgres createdb -O USERNAME tekdb
-    ```
 1. Enable External Access to Postgres Enable authentication from remote access
    ```
    sudo vim /etc/postgresql/14/main/pg_hba.conf
