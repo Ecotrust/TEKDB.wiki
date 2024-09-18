@@ -91,13 +91,13 @@
       1. TEMPLATE: The location of the html template for displaying the map in the admin tool for geometry fields.
 1. Virtual Environment Setup
     ```
-    cd /usr/local/apps/TEKDB/
+    cd /usr/local/apps
     sudo apt install python3-virtualenv virtualenv
     virtualenv env --python=python3
     ```
 1. Activate your python virtual environment
     ```
-    source /usr/local/apps/TEKDB/env/bin/activate
+    source /usr/local/apps/env/bin/activate
     ```
 1. Install requirements
     ```
