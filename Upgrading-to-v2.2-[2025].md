@@ -7,6 +7,7 @@ If running Ubuntu 20.04 or older
 * Let partner know the OS is no longer supported ("EOL")
 * Propose plan and explore budget to migrate
    * Migration will be easier starting with v2.3
+
 If running Ubuntu 22.04:
 * Note for our records.
 * Inform partners that they should plan to migrate by or before April 2027.
@@ -33,7 +34,7 @@ If running Ubuntu 22.04:
       * Data dump
          * `dj dumpdata --indent=2 > /tmp/ITK_data_dump.json`
       * Media Dump
-         * <get settings.MEDIA_ROOT>
+         * determine settings.MEDIA_ROOT
          * `zip -r /tmp/TEKDB_media.zip <MEDIA_ROOT>`
    * Copy the resulting files off from the server if acceptable
       * These files are created in /tmp, which is deleted on each reboot.
@@ -66,7 +67,7 @@ sudo service nginx restart
 Carefully compare
 * /usr/local/apps/deployment/tekdb_nginx.conf
    * with
-* /etc/nginx/sites_enabled/<THIS FILE>
+* /etc/nginx/sites_enabled/__THIS__FILE__
 
 In Particular:
 * `add_header X-Frame-Options "SAMEORIGIN";`
@@ -83,6 +84,7 @@ If you can access the site
 * Run some searches
 * Check for A/V media
 * How does the header icon (and other styles) look?
+
 If you can access the admin
 * When you try to add a relationship to a Record, does the pop-up iFrame load?
 * When you attempt to delete a record with relationships, does it allow you to?
