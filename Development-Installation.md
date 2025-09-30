@@ -13,6 +13,11 @@
     git clone https://github.com/Ecotrust/TEKDB.git
     ```
 1. [Install Vagrant](https://www.vagrantup.com/docs/installation/)
+   
+1. If using MacOS:
+    * install [qemu](https://www.qemu.org/download/#macos): `brew install qemu`
+    * install [qemu vagrant plugin](https://github.com/ppggff/vagrant-qemu): `vagrant plugin install vagrant-qemu` 
+
 1. Deploy base box with Vagrant
     ```
     cd /YOUR/DEVELOPMENT/DIRECTORY/TEKDB/
