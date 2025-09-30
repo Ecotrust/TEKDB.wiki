@@ -15,8 +15,10 @@
 1. [Install Vagrant](https://www.vagrantup.com/docs/installation/)
    
 1. If using MacOS:
-    * install [qemu](https://www.qemu.org/download/#macos): `brew install qemu`
-    * install [qemu vagrant plugin](https://github.com/ppggff/vagrant-qemu): `vagrant plugin install vagrant-qemu` 
+    * Install [qemu](https://www.qemu.org/download/#macos): `brew install qemu`
+    * Install [qemu vagrant plugin](https://github.com/ppggff/vagrant-qemu): `vagrant plugin install vagrant-qemu` 
+    * It is also important to grant vagrant access to local files. Enable file sharing by navigating to System Settings -> Sharing and toggling on "File Sharing". Once you have located the File Sharing toggle, click on the (i) icon to the right of the toggle, and ensure File Sharing is also toggled on. From this window, click the "Options..." button in the bottom left, and ensure that "Share files and folders using SMB" is toggled on. 
+
 
 1. Deploy base box with Vagrant
     ```
