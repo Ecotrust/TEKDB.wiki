@@ -94,12 +94,16 @@
                 'default_lat': 41.9,
                 'default_zoom': 10,
                 'map_template': 'gis/admin/ol2osm.html',
+                'min_zoom': 2, 
+                'max_zoom': 19, 
+                'map_extent': [-24000000,1450000,-6200000,13000000],
             }
             ```
    1. NOTES: 
-      1. LAT/LON: the lon and lat presented here are Coordinates (EPSG:4326) for the Northern CA coast. At the time of this writing, the tool only supports coordinates in Web Mercator (EPSG:3857), so the longitude would actually be `-13825880.7546` and the latitude is `5146011.678566459`.
+      1. LAT/LON: The lon and lat presented here are Coordinates (EPSG:4326) for the Northern CA coast. At the time of this writing, the tool only supports coordinates in Web Mercator (EPSG:3857), so the longitude would actually be `-13825880.7546` and the latitude is `5146011.678566459`.
       1. ZOOM: The higher the number, the more closely zoomed in the map will be by default.
-      1. TEMPLATE: The location of the html template for displaying the map in the admin tool for geometry fields.
+      1. MAP TEMPLATE: The location of the html template for displaying the map in the admin tool for geometry fields.
+      1. MAP EXTENT: A bounding box of what can be displayed on the map. 
 1. Install dependencies
     ```
     sudo apt-get install git python3 python3-pip python3-virtualenv virtualenv gcc make uwsgi uwsgi-plugin-python3 gdal-bin python3-gdal python3-dev build-essential -y
