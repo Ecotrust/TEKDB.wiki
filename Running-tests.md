@@ -1,3 +1,5 @@
+![badge](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/paigewilliams/9ac2331c0af09d1f4fc3921a2c2cd142/raw/coverage-badge.json)
+
 ### Prerequisite: [Development Installation](https://github.com/Ecotrust/TEKDB/wiki/Development-Installation) 
 
 ## Running tests 
