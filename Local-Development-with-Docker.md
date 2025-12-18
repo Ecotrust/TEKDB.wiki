@@ -1,7 +1,10 @@
 # Set up
 ### Prerequisites 
-* Install Docker Desktop ([mac](https://docs.docker.com/desktop/setup/install/mac-install/), [linux](https://docs.docker.com/desktop/setup/install/linux/))
+* Install Docker Desktop ([mac](https://docs.docker.com/desktop/setup/install/mac-install/), [linux]
+(https://docs.docker.com/desktop/setup/install/linux/))
+* Create a `local_settings.py` from `local_settings.py.template` in `/TEKDB`
 * **Optional**: Set up and activate your preferred python virtual environment (ex: venv, pyenv, uv). This is helpful to run `ruff` commands. 
+
 
 ### Running the dev server
 
