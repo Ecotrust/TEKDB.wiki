@@ -2,7 +2,7 @@
 
 ## Dependency Stack
 * Operating System (pick 1): 
-   * **Ubuntu 22.04 LTS** (recommended/supported, 20.04 and newer LTS)
+   * **Ubuntu 24.04 LTS** (recommended/supported, 22.04 and newer LTS)
    * Other Linux Server distributions
    * Windows Server
 * Web Server (pick 1):
