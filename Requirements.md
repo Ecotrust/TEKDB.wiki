@@ -3,9 +3,9 @@ The following is a list of prerequisites that should be met before attempting to
 
 ## Server
 * Operating System: either
-   * An Ubuntu Linux Server
-      * version: 20.04 LTS or better (22.04 LTS recommended as of this writing)
-   * Windows Server
+   * An Ubuntu Linux Server (recommended)
+      * version: 22.04 LTS or better (24.04 LTS recommended as of this writing)
+   * Windows Server (experimental only, not recommended or supported)
       * May need more hardware than recommended below
       * May not offer same external GIS access as a Linux installation
 * RAM: 4GB recommended, 1GB minimum
@@ -28,7 +28,7 @@ The following is a list of prerequisites that should be met before attempting to
 This tool requires at least 1 user to be in charge of getting users registered and set up with passwords and configuring the database's appearance and available content.
 
 ### Editor(s)
-To be userful, the database needs to be populated with records. This is a lot of work! You will need staff to collect and enter data relating to your traditional knowledge, including gathering and uploading digital media such as interview recordings, PDFs, and images.
+To be useful, the database needs to be populated with records. This is a lot of work! You will need staff to collect and enter data relating to your traditional knowledge, including gathering and uploading digital media such as interview recordings, PDFs, and images.
 
 ## IT
 ### If running on your own internal network:
@@ -37,7 +37,7 @@ To be userful, the database needs to be populated with records. This is a lot of
    * **:22** (for ssh - you may use another if you'd prefer)
    * **:5432** (for PostgreSQL - you cannot open data in with GIS tools like ArcGIS or QGIS without this)
    * :443 (OPTIONAL - SSL port. If you want https, you will have to sort that out yourself - it is not covered in these documents)
-   * :8000 (OPTIONAL - an easy port for running a test server for debugging, not recommended after installaiton is complete)
+   * :8000 (OPTIONAL - an easy port for running a test server for debugging, not recommended after installation is complete)
 ### Backups
 * Backups are **NOT** provided out of the box. You will need to have your own strategy for ensuring the resilience of your data. 
 ### Patching
