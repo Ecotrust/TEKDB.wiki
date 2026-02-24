@@ -32,7 +32,7 @@ To connect to the database, a connection record will need to be added to the cat
       * **NOTE:** ArcMap/ArcPro and other Esri products only support connecting to certain versions on PostGIS. If you are on an older version of ArcMap, you may not be able to connect to newer versions of PostGIS. Likewise newer versions of Esri may not be able to connect to older versions of PostGIS. In some cases, you can connect, though there will be certain error messages, such as an alert that ArcMap could not connect to the database, but still resulting in being able to load data in.
 * Click 'OK'
 
-### Adding The Layers To Your Map
+### Adding The Layers To Your ArcMap Viewer
 Spatial data is stored in PostgreSQL/PostGIS differently than most spatial sources: features of all types may be stored in the same layer or table. TEK allows Points, Lines, and Polygons to all exist in it's primary spatial table 'places'. ArcMap requires that all features on a layer be of the same type, so to see all features, the layer will need to be added three times.
 
 * Under your connection to the TEK DB in your catalog you will see a great number of tables, all prefixed with the database name, followed by '.public.'.
