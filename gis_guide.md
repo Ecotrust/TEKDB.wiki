@@ -68,7 +68,7 @@ To connect to the database, you will need the following info:
 
 1. Open QGIS
 1. Open a new or existing project
-1. From the top menu, select Layer > Add Layer > Add PostGIS Layer
+1. From the top menu, select Layer > Add Layer > Add PostgreSQL Layer
 1. If you have never connected to the database before:
    * click the 'New' button
    * Name: Provide a meaningful name for your database connection, like "ITK DB"
