@@ -5,7 +5,7 @@ This document assumes the TEK DB tool was installed on a Linux server. If it was
 
 Connecting to the PostgreSQL/PostGIS database with ArcMap is possible, but you will only have 'read only' access: You can pull data out, and do whatever you want with it, but you can't write to or edit records inside of the database. If you need this level of access, it is recommended you look into using another tool such as QGIS. Detailed instructions for connecting to both are included in this document.
 
-## Connecting ArcGIS to TEKDB’s Spatial Data
+## Connecting ArcGIS to TEKDB’s Spatial Data [Read Only]
 Based on steps from [this guide for ArcMap 10.4](http://desktop.arcgis.com/en/arcmap/10.4/manage-data/gdbs-in-postgresql/connect-postgresql.htm)
 
 ### Adding the connection to your catalog
@@ -55,7 +55,7 @@ Spatial data is stored in PostgreSQL/PostGIS differently than most spatial sourc
       * Click ‘Finish’
       * Click ‘Apply’
 
-## Connecting QGIS to TEKDB’s Spatial Data
+## Connecting QGIS to TEKDB’s Spatial Data [Read & Write Access]
 [QGIS](https://qgis.org/en/site/) is an Open Source GIS desktop tool that is available for free. While it is not as well documented, supported, popular, or user-friendly as Esri's tools, it is rich with features, easier to connect to the ITK Database, and most importantly, supports both reading and writing to the database.
 
 ### Connecting to your PostgreSQL/PostGIS
