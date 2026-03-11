@@ -5,6 +5,33 @@ This document assumes the TEK DB tool was installed on a Linux server. If it was
 
 Connecting to the PostgreSQL/PostGIS database with ArcMap is possible, but you will only have 'read only' access: You can pull data out, and do whatever you want with it, but you can't write to or edit records inside of the database. If you need this level of access, it is recommended you look into using another tool such as QGIS. Detailed instructions for connecting to both are included in this document.
 
+## Creating a GIS-specific PostgreSQL user
+
+It is recommended to create a database user with limited permissions to use when connecting to the database in a GIS, such as QGIS. Below are the steps to create the user with limited permissions:
+
+### Part 1: Create PostgreSQL user with the correct permissions
+
+ 1. In a SQL editor (ex: pgAdmin) or `psql`, create your user with a username and password.
+   * `CREATE USER <username> WITH PASSWORD '<password>';`
+ 2. Allow the new user to connect to the database.
+   * `GRANT CONNECT ON DATABASE <database> TO <username>;`
+ 3. Revoke access to edit the public schema. Allow user to view the schema. 
+   * `REVOKE CREATE ON SCHEMA public FROM PUBLIC;`
+   * `GRANT USAGE ON SCHEMA public TO <username>;`
+ 4. Grant table-level write access to the tables you'd like the new user to have access to.
+   * `GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE <tables> TO <username>;`
+
+### Part 2: Modify networking permissions to allow for the new user to connect to the database over your network
+
+ 1. Locate and move to the location your `pg_hba.conf` file. It is likely found at `etc/postgresql/<your PostgreSQL verison>/main/pg_hba.conf`
+ 2. To err on the side of caution, create a backup of your `pg_hba.conf`: `sudo cp pg_hba.conf pg_hba_backup.conf`
+ 3. Open your `pg_hba.conf` in your text editor of choice
+ 4. Add a row to the conf file to allow for the new user to connect to the database on your network:
+   * Under: `TYPE    DATABASE       USER                         ADDRESS                            METHOD`
+   * Add: `host    <database>     <username>                   <IP_ADDR>                            <auth_type>`
+ 5. To have the edits populate in the database, restart the database: `sudo service postgresql restart`
+ 6. Follow instructions below to connect the database to the GIS application of your choice. Use the username and password of the newly created PostgreSQL user. 
+
 ## Connecting ArcGIS to TEKDB’s Spatial Data \[Read Only\]
 Based on steps from [this guide for ArcMap 10.4](http://desktop.arcgis.com/en/arcmap/10.4/manage-data/gdbs-in-postgresql/connect-postgresql.htm)
 
