@@ -18,7 +18,7 @@ It is recommended to create a database user with limited permissions to use when
  3. Revoke access to edit the public schema. Allow user to view the schema. 
    * `REVOKE CREATE ON SCHEMA public FROM PUBLIC;`
    * `GRANT USAGE ON SCHEMA public TO <username>;`
- 4. Grant table-level write access to the tables you'd like the new user to have access to.
+ 4. Grant table-level write access to the tables you'd like the new user to have access to. The table with spatial data in it is `public.places`, and related lookup tables are in `public.lookuphabitat`, `public.lookupplanningunit`, and `public.lookuptribe`. It is recommended to start with these tables. 
    * `GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE <tables> TO <username>;`
 
 ### Part 2: Modify networking permissions to allow for the new user to connect to the database over your network
