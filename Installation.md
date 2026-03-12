@@ -34,6 +34,8 @@
    sudo -u postgres createuser -s -P USERNAME
    sudo -u postgres createdb -O USERNAME tekdb
    ```
+   ****Optional:**** Follow this [documentation](https://github.com/Ecotrust/TEKDB/wiki/gis_guide#creating-a-gis-specific-postgresql-user) to create a user with limited permissions to use when connecting external applications (ex: GIS applications) to the PostgreSQL database.
+
 1. Enable External Access to Postgres
    Enable authentication from remote access
    
