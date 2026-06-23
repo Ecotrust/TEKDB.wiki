@@ -37,7 +37,14 @@
 
 ## Update application
 
+
+
 Provision celery
 ```
 sudo bash /usr/local/apps/TEKDB/TEKDB/scripts/provision_celery.sh
+```
+
+Verify that Celery and Celery Beat services are running
+```
+systemctl status celery-worker celery-beat
 ```
