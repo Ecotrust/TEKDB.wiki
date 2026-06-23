@@ -33,3 +33,70 @@ In 2022, a new feature was added to simplify the process below – it allows use
 ```bash
 docker exec tekdb_web python manage.py dumpdata --indent=2 auth.Group Lookup.LookupPlanningUnit Lookup.LookupTribe Lookup.LookupHabitat TEKDB.Places Lookup.LookupResourceGroup TEKDB.Resources Lookup.LookupPartUsed Lookup.LookupCustomaryUse Lookup.LookupSeason Lookup.LookupTiming Relationships.PlacesResourceEvents Lookup.LookupParticipants Lookup.LookupTechniques Lookup.LookupActivity TEKDB.ResourcesActivityEvents Lookup.People Lookup.LookupReferenceType Lookup.LookupAuthorType TEKDB.Citations Relationships.PlacesCitationEvents Lookup.CurrentVersion Lookup.LookupLocalityType TEKDB.Locality Relationships.LocalityGISSelections Relationships.LocalityPlaceResourceEvent Lookup.LookupMediaType Lookup.LookupUserInfo TEKDB.Media Relationships.MediaCitationEvents Relationships.PlaceAltIndigenousName Relationships.PlaceGISSelections Relationships.PlacesMediaEvents Relationships.PlacesResourceCitationEvents Relationships.PlacesResourceMediaEvents Relationships.ResourceActivityCitationEvents Relationships.ResourceActivityMediaEvents Relationships.ResourceAltIndigenousName Relationships.ResourceResourceEvents Relationships.ResourcesCitationEvents Relationships.ResourcesMediaEvents Accounts.UserAccess Accounts.Users explore.PageContent > /path/to/your/file.json
 ```
+# Installing Docker and the project
+## Scripted install
+
+We have developed a bash script to run to install Docker, checkout this Git repository, use your environment variables and start the Docker containers using `docker-compose`. 
+
+### How to:
+
+1. Create a `.env.prod` file with your environment variables in an accessible location on your Linux instance.
+
+`.env.prod` should contain the following environment variables:
+
+```bash   
+SECRET_KEY= # a random 50+ character string used for Django.You can generate this yourself or use a tool like [this](https://builtwithdjango.com/tools/django-secret/) to generate one for you.
+ALLOWED_HOSTS= # IP address you want the app to run on 
+SQL_ENGINE=django.contrib.gis.db.backends.postgis
+SQL_DATABASE= # database name, ex: tekdb
+SQL_USER= #database user, ex: postgres
+SQL_PASSWORD= # database password
+SQL_HOST=db
+SQL_PORT=5432
+WEB_IMAGE=ghcr.io/ecotrust/tekdb/web 
+CELERY_BROKER_URL=redis://redis:6379/0
+GIS_USER_PASSWORD= # password for user named ‘gis’ which has permissions for accessing tables with spatial data
+```
+2. Download the script onto your instance with curl:
+```
+curl -L -o install-docker-env.sh https://github.com/Ecotrust/TEKDB/raw/refs/heads/docker-install-script/scripts/Linux/install-docker-env.sh
+```
+
+3. Ensure the script is executable:
+```
+chmod +x install-docker-env.sh
+```
+
+4. Run the script:
+```
+./install-docker-env.sh <file path to env.prod file>
+```
+
+5. View the TEKDB project at the IP address you specified in `ALLOWED_HOSTS`! 
+
+## Tear down the Docker containers
+
+### Scripted 
+
+If you would like to take down the TEKDB project, we have a script to help with this. 
+
+1. From the instance that the TEKDB project is running on, copy the tear down script with curl:
+```
+curl -L -o teardown-docker-env.sh https://raw.githubusercontent.com/Ecotrust/TEKDB/refs/heads/docker-install-script/scripts/Linux/teardown-docker-env.sh
+```
+2. Ensure the script is executable:
+```
+chmod +x teardown-docker-env.sh
+```
+3. Locate your docker compose file. If you installed with the `install-docker-env.sh` script, the file is likely at `<where you ran the script>/tekdb/docker`. The Docker compose file is called `docker-compose.prod.local.yaml`. 
+
+4. Run the script:
+```
+./teardown-docker-env.sh <file path to .env.prod file> <file path to docker compose>
+```
+> - If you would like to remove all of the data in the database with you tear down, add the flag `--volumes`. **Ensure you have a back up before doing this if you would like to persist your data.** 
+> - If you would like to remove any Docker images that are build during the `docker-compose up` in the install script, add `--rmi-local`
+
+### Manual
+
+
