@@ -16,7 +16,8 @@
 * [User Guide](user_guide)
 * [Tool Administrator Guide](admin_guide)
 * [GIS Guide](gis_guide)
-* [Systems Administrator and Maintenance Guide](sysadmin_guide)
+* [Systems Administrator and Maintenance Guide - Bare Metal Install](sysadmin_guide)
+* [Systems Administrator and Maintenance Guide - Docker Install](https://github.com/Ecotrust/TEKDB/wiki/Sys-Admin-Guide-%E2%80%90-Docker-Install) 
 
 ## Database Information
 * [Relationships and Layer Definitions](relationship_definitions)
