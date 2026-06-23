@@ -46,10 +46,10 @@ Copy the code below into an `.env.prod` file, and replace the # comment with you
 
 ```bash   
 SECRET_KEY= # a random 50+ character string used for Django.You can generate this yourself or use a tool like [this](https://builtwithdjango.com/tools/django-secret/) to generate one for you.
-ALLOWED_HOSTS= # IP address you want the app to run on 
+ALLOWED_HOSTS= # comma-separated list of IP address you want the app to run on 
 SQL_ENGINE=django.contrib.gis.db.backends.postgis
 SQL_DATABASE= # database name, ex: tekdb
-SQL_USER= #database user, ex: postgres
+SQL_USER= # database user, ex: postgres
 SQL_PASSWORD= # database password
 SQL_HOST=db
 SQL_PORT=5432
@@ -101,8 +101,14 @@ chmod +x teardown-docker-env.sh
 
 1. Locate your the directory where the `docker-compose.prod.local.yaml` files lives. This is likely at the location of where you ran the `install-docker-env.sh` script `tekdb/docker`. 
 2. Navigate to this location. 
-3. From that location, run `docker compose down`. 
-4. Verify that no containers are running with `docker ps`. 
+3. From that location, stop the docker containers:
+```
+docker compose down
+``` 
+4. Verify that no containers are running:
+```
+docker ps
+``` 
 
 ## Docker Architecture 
 
@@ -135,6 +141,8 @@ docker compose --env-file .env.prod -f docker-compose.prod.yaml up -d
 
 ## Debugging
 
+### Container status
+
 To view all running containers:
 ```
 docker ps
@@ -145,9 +153,12 @@ To view all running or stopped containers:
 docker ps -a 
 ```
 
+### Viewing Logs
+
 It can be very helpful to view the logs for the different containers when debugging. Logs can be viewed with the following commands:
 
 From the location of the `docker-compose.prod.local.yaml` file:
+
 - To view all container logs:
 ```
 docker compose logs
