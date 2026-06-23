@@ -36,13 +36,13 @@ docker exec tekdb_web python manage.py dumpdata --indent=2 auth.Group Lookup.Loo
 # Installing Docker and the project
 ## Scripted install
 
-We have developed a bash script to run to install Docker, checkout this Git repository, use your environment variables and start the Docker containers using `docker-compose`. 
+We have developed a bash script to run to install Docker, checkout this Git repository, use your environment variables and start the Docker containers using `docker compose`. 
 
 ### How to:
 
 1. Create a `.env.prod` file with your environment variables in an accessible location on your Linux instance.
 
-`.env.prod` should contain the following environment variables:
+Copy the code below into an `.env.prod` file, and replace the # comment with your values. 
 
 ```bash   
 SECRET_KEY= # a random 50+ character string used for Django.You can generate this yourself or use a tool like [this](https://builtwithdjango.com/tools/django-secret/) to generate one for you.
@@ -72,15 +72,15 @@ chmod +x install-docker-env.sh
 ./install-docker-env.sh <file path to env.prod file>
 ```
 
-5. View the TEKDB project at the IP address you specified in `ALLOWED_HOSTS`! 
+5. View the TEK DB project at the IP address you specified in `ALLOWED_HOSTS`! The application is live!
 
 ## Tear down the Docker containers
 
 ### Scripted 
 
-If you would like to take down the TEKDB project, we have a script to help with this. 
+If you would like to take down the TEK DB project, we have a script to help with this. 
 
-1. From the instance that the TEKDB project is running on, copy the tear down script with curl:
+1. From the instance that the TEK DB project is running on, copy the tear down script with curl:
 ```
 curl -L -o teardown-docker-env.sh https://raw.githubusercontent.com/Ecotrust/TEKDB/refs/heads/main/scripts/Linux/teardown-docker-env.sh
 ```
@@ -112,8 +112,67 @@ We are using [Docker Compose](https://docs.docker.com/compose/) for multiple con
 
 In `docker-compose.prod.local.yaml`, the following containers are defined:
 - `db`: [PostGIS](https://postgis.net/) database 
-- `web`: [Django](https://www.djangoproject.com/) web application
+- `tekdb_web`: [Django](https://www.djangoproject.com/) web application
 - `proxy`: [Nginx](https://nginx.org/) proxy for serving the web application
 - `redis`: [Redis](https://redis.io/) cache for tracking interruptible upload deletions
-- `celery`: [Celery](https://docs.celeryq.dev/en/stable/index.html) task queue container used for the `delete_expired_chunks` task, which deletes expired upload chunks
-- `celery-beat`: [Celery Beat](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html) scheduler container that keeps the cadence for the `delete_expired_chunks` task. 
+- `tekdb_celery`: [Celery](https://docs.celeryq.dev/en/stable/index.html) task queue container used for the `delete_expired_chunks` task, which deletes expired upload chunks
+- `tekdb_celery_beat`: [Celery Beat](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html) scheduler container that keeps the cadence for the `delete_expired_chunks` task. 
+
+## Installing updates 
+
+With the Docker architecture, we can utilize image tags to get updated images when new versions of the TEK DB are released. This project has an automated process that publishes a new Docker images to [Github Package Registry](https://github.com/orgs/Ecotrust/packages?repo_name=TEKDB) whenever a [Release](https://github.com/Ecotrust/TEKDB/releases) is created. The Docker images are tagged with their semver version, and if it is the `latest` release, it receives the tag `latest`. 
+
+The `docker-compose.prod.local.yaml` file is written to always use the Docker image with the tag `latest`. If you would like to update your instance with the latest image, From the location of your `docker-compose.prod.local.yaml` do the following:
+
+1. Pull the latest `tekdb_web` image:
+```
+docker pull ghcr.io/ecotrust/tekdb/web:latest
+```
+2. Restart the containers:
+```
+docker compose --env-file .env.prod -f docker-compose.prod.yaml up -d
+```
+
+## Debugging
+
+To view all running containers:
+```
+docker ps
+```
+
+To view all running or stopped containers:
+```
+docker ps -a 
+```
+
+It can be very helpful to view the logs for the different containers when debugging. Logs can be viewed with the following commands:
+
+From the location of the `docker-compose.prod.local.yaml` file:
+- To view all container logs:
+```
+docker compose logs
+```
+
+- To view a specific containers logs:
+```
+docker logs <container name> 
+```
+
+- To attach your terminal to a running containers shell, to view logs as they happen:
+```
+docker attach <container name>
+```
+
+- To exec into your running docker container:
+```
+docker exec -it <container name> /bin/bash
+```
+
+If you do not see helpful logs in your `tekdb_web` container, it is possible that `DEBUG=0`, suppressing logs from being written. To update the DEBUG level, do the following:
+1. Navigate to your `.env.prod` file.
+2. Open and edit your `.env.prod` file with your editor of choice (vim, nano, etc). 
+3. Add `DEBUG=1` to your `.env.prod` 
+4. Restart the containers:
+```
+docker compose --env-file .env.prod -f docker-compose.prod.yaml up -d
+```
