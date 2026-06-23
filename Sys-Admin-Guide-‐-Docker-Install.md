@@ -94,7 +94,7 @@ chmod +x teardown-docker-env.sh
 ```
 ./teardown-docker-env.sh <file path to .env.prod file> <file path to docker compose>
 ```
-> - If you would like to remove all of the data in the database with you tear down, add the flag `--volumes`. **Ensure you have a back up before doing this if you would like to persist your data.** 
+> - If you would like to remove all of the data in the database with your tear down, add the flag `--volumes`. **Ensure you have a back up before doing this if you would like to persist your data.** 
 > - If you would like to remove any Docker images that are build during the `docker-compose up` in the install script, add `--rmi-local`
 
 ### Manual
