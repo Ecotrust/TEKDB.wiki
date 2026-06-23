@@ -37,9 +37,42 @@
 
 ## Update application
 
+Ensure you are on the `main` branch
+```
+git checkout main
+```
 
+Pull the latest code
+```
+git pull
+```
 
-Provision celery
+Activate the Python virtual environment
+```
+source /usr/local/apps/TEKDB/env/bin/activate
+```
+
+Install Python packages
+```
+pip3 install -r /usr/local/apps/TEKDB/TEKDB/requirements.txt
+```
+
+Restart the uwsgi server
+```
+sudo service uwsgi restart
+```
+
+Run migrations
+```
+dj migrate
+```
+
+Collect static files
+```
+dj collectstatic
+```
+
+Provision Celery, Celery Beat and Redis Services
 ```
 sudo bash /usr/local/apps/TEKDB/TEKDB/scripts/provision_celery.sh
 ```
