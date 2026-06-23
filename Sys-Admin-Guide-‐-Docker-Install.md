@@ -15,6 +15,20 @@ In 2026, the Ecotrust Software team added support for installing the TEK DB proj
 All code and documentation is available for free (under the [MIT license](https://raw.githubusercontent.com/Ecotrust/TEKDB/main/LICENSE)) on Github:
 [https://github.com/Ecotrust/TEKDB](https://github.com/Ecotrust/TEKDB)
 
+## Docker Architecture 
+
+We are using [Docker Compose](https://docs.docker.com/compose/) for multiple container orchestration. For installations that are intended to not be on the internet, but utilize a Nginx web server, we use the `[docker-compose.prod.local.yaml](https://github.com/Ecotrust/TEKDB/blob/main/docker/docker-compose.prod.local.yaml)` file.
+
+### Containers
+
+In `docker-compose.prod.local.yaml`, the following containers are defined:
+- `db`: [PostGIS](https://postgis.net/) database 
+- `tekdb_web`: [Django](https://www.djangoproject.com/) web application
+- `proxy`: [Nginx](https://nginx.org/) proxy for serving the web application
+- `redis`: [Redis](https://redis.io/) cache for tracking interruptible upload deletions
+- `tekdb_celery`: [Celery](https://docs.celeryq.dev/en/stable/index.html) task queue container used for the `delete_expired_chunks` task, which deletes expired upload chunks
+- `tekdb_celery_beat`: [Celery Beat](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html) scheduler container that keeps the cadence for the `delete_expired_chunks` task. 
+
 ## Exporting the data
 If you are reinstalling the tool and need to preserve or migrate your data you can create a 'fixture' (a backup file) that can be imported into new instances of the TEK DB.
 
@@ -109,20 +123,6 @@ docker compose down
 ```
 docker ps
 ``` 
-
-## Docker Architecture 
-
-We are using [Docker Compose](https://docs.docker.com/compose/) for multiple container orchestration. For installations that are intended to not be on the internet, but utilize a Nginx web server, we use the `[docker-compose.prod.local.yaml](https://github.com/Ecotrust/TEKDB/blob/main/docker/docker-compose.prod.local.yaml)` file.
-
-### Containers
-
-In `docker-compose.prod.local.yaml`, the following containers are defined:
-- `db`: [PostGIS](https://postgis.net/) database 
-- `tekdb_web`: [Django](https://www.djangoproject.com/) web application
-- `proxy`: [Nginx](https://nginx.org/) proxy for serving the web application
-- `redis`: [Redis](https://redis.io/) cache for tracking interruptible upload deletions
-- `tekdb_celery`: [Celery](https://docs.celeryq.dev/en/stable/index.html) task queue container used for the `delete_expired_chunks` task, which deletes expired upload chunks
-- `tekdb_celery_beat`: [Celery Beat](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html) scheduler container that keeps the cadence for the `delete_expired_chunks` task. 
 
 ## Installing updates 
 
