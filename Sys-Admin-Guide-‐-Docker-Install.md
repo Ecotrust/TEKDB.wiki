@@ -100,3 +100,17 @@ chmod +x teardown-docker-env.sh
 ### Manual
 
 Locate your the directory where the docker-compose.prod.local.yaml files lives. This is likely at the location of where you ran the `install-docker-env.sh` script `tekdb/docker`. Navigate to this location. From there run `docker compose down`. Verify that no containers are running with `docker ps`. 
+
+## Docker Architecture 
+
+We are using Docker-compose for multiple container orchestration. For installations to not be on the internet but utilize a Nginx web server, we use the `[docker-compose.prod.local.yaml](https://github.com/Ecotrust/TEKDB/blob/main/docker/docker-compose.prod.local.yaml)` file.
+
+### Containers
+
+In docker-compose.prod.local.yaml, the following containers are defined:
+- `db`: A PostGIS 15 database 
+- `web`: Django web application
+- `proxy`: A Nginx proxy for serving the web application
+- `redis`: A redis cache for tracking interruptible upload deletions
+- `celery`: A Celery container used for the `delete_expired_chunks` task, which deletes expired upload chunks
+- `celery-beat`: A Celery Beat container that keeps the cadence for the `delete_expired_chunks` task. 
