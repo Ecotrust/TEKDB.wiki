@@ -59,7 +59,7 @@ GIS_USER_PASSWORD= # password for user named ‘gis’ which has permissions for
 ```
 2. Download the script onto your instance with curl:
 ```
-curl -L -o install-docker-env.sh https://github.com/Ecotrust/TEKDB/raw/refs/heads/docker-install-script/scripts/Linux/install-docker-env.sh
+curl -L -o install-docker-env.sh https://github.com/Ecotrust/TEKDB/raw/refs/heads/main/scripts/Linux/install-docker-env.sh
 ```
 
 3. Ensure the script is executable:
@@ -82,7 +82,7 @@ If you would like to take down the TEKDB project, we have a script to help with 
 
 1. From the instance that the TEKDB project is running on, copy the tear down script with curl:
 ```
-curl -L -o teardown-docker-env.sh https://raw.githubusercontent.com/Ecotrust/TEKDB/refs/heads/docker-install-script/scripts/Linux/teardown-docker-env.sh
+curl -L -o teardown-docker-env.sh https://raw.githubusercontent.com/Ecotrust/TEKDB/refs/heads/main/scripts/Linux/teardown-docker-env.sh
 ```
 2. Ensure the script is executable:
 ```
@@ -99,4 +99,4 @@ chmod +x teardown-docker-env.sh
 
 ### Manual
 
-
+Locate your the directory where the docker-compose.prod.local.yaml files lives. This is likely at the location of where you ran the `install-docker-env.sh` script `tekdb/docker`. Navigate to this location. From there run `docker compose down`. Verify that no containers are running with `docker ps`. 
