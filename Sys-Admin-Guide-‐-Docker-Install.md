@@ -1,6 +1,6 @@
 # TEK DB Technical Information and Maintenance Guide for Docker Installed Applications 
 
-In 2026, the Ecotrust Software team added support for installing the TEK DB project with Docker. Below is a guide for System Admins on how to maintain their Docker deployed instance. 
+In 2026, the Ecotrust Software team added support for installing the TEK DB project with Docker. Below is a guide for System Admins on how to install and maintain their Docker deployed instance. 
 
 ## Dependency Stack
 * Operating System (pick 1): 
@@ -22,7 +22,7 @@ We have developed a bash script to run to install Docker, checkout this Git repo
 
 ### Pre-requisites:
 
-- An available port at `80`. This application requires that your server is not currently running a service on port `80`. 
+- An available port at `80`. This application uses port `80` and requires that your server is not currently running a service on that port. 
 
 
 ### How to:
@@ -32,17 +32,17 @@ We have developed a bash script to run to install Docker, checkout this Git repo
 Copy the code below into an `.env.prod` file, and replace the # comment with your values. 
 
 ```bash   
-SECRET_KEY= # a random 50+ character string used for Django.You can generate this yourself or use a tool like [this](https://builtwithdjango.com/tools/django-secret/) to generate one for you.
-ALLOWED_HOSTS= # comma-separated list of IP address you want the app to run on 
+SECRET_KEY= # A random 50+ character string used for Django. You can generate this yourself or use a tool like [this](https://builtwithdjango.com/tools/django-secret/) to generate one for you.
+ALLOWED_HOSTS= # Comma-separated list of IP address you want the app to run on. Add '*' to allow for all traffic.  
 SQL_ENGINE=django.contrib.gis.db.backends.postgis
-SQL_DATABASE= # database name, ex: tekdb
-SQL_USER= # database user, ex: postgres
-SQL_PASSWORD= # database password
+SQL_DATABASE= # Database name, ex: tekdb
+SQL_USER= # Database user, ex: postgres
+SQL_PASSWORD= # Database password
 SQL_HOST=db
 SQL_PORT=5432
 WEB_IMAGE=ghcr.io/ecotrust/tekdb/web 
 CELERY_BROKER_URL=redis://redis:6379/0
-GIS_USER_PASSWORD= # password for user named ‘gis’ which has permissions for accessing tables with spatial data
+GIS_USER_PASSWORD= # Password for user named ‘gis’ which has permissions for accessing tables with spatial data
 ```
 2. Download the script onto your instance with curl:
 ```
