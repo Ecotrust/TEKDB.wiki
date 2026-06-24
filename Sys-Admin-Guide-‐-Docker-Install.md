@@ -8,49 +8,22 @@ In 2026, the Ecotrust Software team added support for installing the TEK DB proj
    * Other Linux Server distributions
    * Windows Server
 * Docker Engine (pick 1):
-   * Docker Engine for Linux (Docker CE)
-   * Docker Desktop
+   * [Docker Engine for Linux](https://docs.docker.com/engine/install/ubuntu/) (Docker CE)
+   * Docker Desktop ([Linux](https://docs.docker.com/desktop/setup/install/linux/), [Windows](https://docs.docker.com/desktop/setup/install/windows-install/))
 
 ## Code Source
 All code and documentation is available for free (under the [MIT license](https://raw.githubusercontent.com/Ecotrust/TEKDB/main/LICENSE)) on Github:
 [https://github.com/Ecotrust/TEKDB](https://github.com/Ecotrust/TEKDB)
 
-## Docker Architecture 
-
-We are using [Docker Compose](https://docs.docker.com/compose/) for multiple container orchestration. For installations that are intended to not be on the internet, but utilize a Nginx web server, we use the `[docker-compose.prod.local.yaml](https://github.com/Ecotrust/TEKDB/blob/main/docker/docker-compose.prod.local.yaml)` file.
-
-### Containers
-
-In `docker-compose.prod.local.yaml`, the following containers are defined:
-- `db`: [PostGIS](https://postgis.net/) database 
-- `tekdb_web`: [Django](https://www.djangoproject.com/) web application
-- `proxy`: [Nginx](https://nginx.org/) proxy for serving the web application
-- `redis`: [Redis](https://redis.io/) cache for tracking interruptible upload deletions
-- `tekdb_celery`: [Celery](https://docs.celeryq.dev/en/stable/index.html) task queue container used for the `delete_expired_chunks` task, which deletes expired upload chunks
-- `tekdb_celery_beat`: [Celery Beat](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html) scheduler container that keeps the cadence for the `delete_expired_chunks` task. 
-
-## Exporting the data
-If you are reinstalling the tool and need to preserve or migrate your data you can create a 'fixture' (a backup file) that can be imported into new instances of the TEK DB.
-
-### Automated Export for Backup
-In 2022, a new feature was added to simplify the process below – it allows users with administrative privileges to export a zipped archive file containing a 'fixture' file to restore database records, as well as a folder containing all relevant media files (videos, photos, audio, pdfs, etc…) supported by the database.
-
-1. Log in to with admin credentials.
-2. In the top right corner, select the dropdown and click 'administration' to navigate to the Django Administration dashboard.
-> **Warning:** the following step downloads all of the traditional knowledge that has been accumulated into the database thus far, captured in a single, unencrypted file.
-3. Click the 'Export to .zip' button
-
-## Manual Export for Backup
-1. Determine a safe place to write the file
-2. Determine a meaningful name for the file, such as `tek_db_fixture_YYYYMMDD.json`, with YYYYMMDD being today's date
-3. Navigate to your project where you have Docker running and run the following command:
-```bash
-docker exec tekdb_web python manage.py dumpdata --indent=2 auth.Group Lookup.LookupPlanningUnit Lookup.LookupTribe Lookup.LookupHabitat TEKDB.Places Lookup.LookupResourceGroup TEKDB.Resources Lookup.LookupPartUsed Lookup.LookupCustomaryUse Lookup.LookupSeason Lookup.LookupTiming Relationships.PlacesResourceEvents Lookup.LookupParticipants Lookup.LookupTechniques Lookup.LookupActivity TEKDB.ResourcesActivityEvents Lookup.People Lookup.LookupReferenceType Lookup.LookupAuthorType TEKDB.Citations Relationships.PlacesCitationEvents Lookup.CurrentVersion Lookup.LookupLocalityType TEKDB.Locality Relationships.LocalityGISSelections Relationships.LocalityPlaceResourceEvent Lookup.LookupMediaType Lookup.LookupUserInfo TEKDB.Media Relationships.MediaCitationEvents Relationships.PlaceAltIndigenousName Relationships.PlaceGISSelections Relationships.PlacesMediaEvents Relationships.PlacesResourceCitationEvents Relationships.PlacesResourceMediaEvents Relationships.ResourceActivityCitationEvents Relationships.ResourceActivityMediaEvents Relationships.ResourceAltIndigenousName Relationships.ResourceResourceEvents Relationships.ResourcesCitationEvents Relationships.ResourcesMediaEvents Accounts.UserAccess Accounts.Users explore.PageContent > /path/to/your/file.json
-```
 # Installing Docker and the project
 ## Scripted install
 
 We have developed a bash script to run to install Docker, checkout this Git repository, use your environment variables and start the Docker containers using `docker compose`. 
+
+### Pre-requisites:
+
+- An available port at `80`. This application requires that your server is not currently running a service on port `80`. 
+
 
 ### How to:
 
@@ -186,4 +159,37 @@ If you do not see helpful logs in your `tekdb_web` container, it is possible tha
 4. Restart the containers:
 ```
 docker compose --env-file .env.prod -f docker-compose.prod.yaml up -d
+```
+
+## Docker Architecture 
+
+We are using [Docker Compose](https://docs.docker.com/compose/) for multiple container orchestration. For installations that are intended to not be on the internet, but utilize a Nginx web server, we use the `[docker-compose.prod.local.yaml](https://github.com/Ecotrust/TEKDB/blob/main/docker/docker-compose.prod.local.yaml)` file.
+
+### Containers
+
+In `docker-compose.prod.local.yaml`, the following containers are defined:
+- `db`: [PostGIS](https://postgis.net/) database 
+- `tekdb_web`: [Django](https://www.djangoproject.com/) web application
+- `proxy`: [Nginx](https://nginx.org/) proxy for serving the web application
+- `redis`: [Redis](https://redis.io/) cache for tracking interruptible upload deletions
+- `tekdb_celery`: [Celery](https://docs.celeryq.dev/en/stable/index.html) task queue container used for the `delete_expired_chunks` task, which deletes expired upload chunks
+- `tekdb_celery_beat`: [Celery Beat](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html) scheduler container that keeps the cadence for the `delete_expired_chunks` task. 
+
+## Exporting the data
+If you are reinstalling the tool and need to preserve or migrate your data you can create a 'fixture' (a backup file) that can be imported into new instances of the TEK DB.
+
+### Automated Export for Backup
+In 2022, a new feature was added to simplify the process below – it allows users with administrative privileges to export a zipped archive file containing a 'fixture' file to restore database records, as well as a folder containing all relevant media files (videos, photos, audio, pdfs, etc…) supported by the database.
+
+1. Log in to with admin credentials.
+2. In the top right corner, select the dropdown and click 'administration' to navigate to the Django Administration dashboard.
+> **Warning:** the following step downloads all of the traditional knowledge that has been accumulated into the database thus far, captured in a single, unencrypted file.
+3. Click the 'Export to .zip' button
+
+## Manual Export for Backup
+1. Determine a safe place to write the file
+2. Determine a meaningful name for the file, such as `tek_db_fixture_YYYYMMDD.json`, with YYYYMMDD being today's date
+3. Navigate to your project where you have Docker running and run the following command:
+```bash
+docker exec tekdb_web python manage.py dumpdata --indent=2 auth.Group Lookup.LookupPlanningUnit Lookup.LookupTribe Lookup.LookupHabitat TEKDB.Places Lookup.LookupResourceGroup TEKDB.Resources Lookup.LookupPartUsed Lookup.LookupCustomaryUse Lookup.LookupSeason Lookup.LookupTiming Relationships.PlacesResourceEvents Lookup.LookupParticipants Lookup.LookupTechniques Lookup.LookupActivity TEKDB.ResourcesActivityEvents Lookup.People Lookup.LookupReferenceType Lookup.LookupAuthorType TEKDB.Citations Relationships.PlacesCitationEvents Lookup.CurrentVersion Lookup.LookupLocalityType TEKDB.Locality Relationships.LocalityGISSelections Relationships.LocalityPlaceResourceEvent Lookup.LookupMediaType Lookup.LookupUserInfo TEKDB.Media Relationships.MediaCitationEvents Relationships.PlaceAltIndigenousName Relationships.PlaceGISSelections Relationships.PlacesMediaEvents Relationships.PlacesResourceCitationEvents Relationships.PlacesResourceMediaEvents Relationships.ResourceActivityCitationEvents Relationships.ResourceActivityMediaEvents Relationships.ResourceAltIndigenousName Relationships.ResourceResourceEvents Relationships.ResourcesCitationEvents Relationships.ResourcesMediaEvents Accounts.UserAccess Accounts.Users explore.PageContent > /path/to/your/file.json
 ```
