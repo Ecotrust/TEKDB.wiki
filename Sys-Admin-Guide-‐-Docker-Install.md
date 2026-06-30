@@ -61,6 +61,8 @@ sudo ./install-docker-env.sh <file path to env.prod file>
 
 5. View the TEK DB project at the IP address you specified in `ALLOWED_HOSTS`! The application is live!
 
+6. The `install-docker-env.sh` script will output instructions on how to write a database dump to your host system via a cron job to use for backups. Follow those instructions if you would like regular database dumps. 
+
 ## Tear down the Docker containers
 
 ### Scripted 
