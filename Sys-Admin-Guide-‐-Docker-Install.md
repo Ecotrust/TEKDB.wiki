@@ -56,7 +56,7 @@ chmod +x install-docker-env.sh
 
 4. Run the script:
 ```
-./install-docker-env.sh <file path to env.prod file>
+sudo ./install-docker-env.sh <file path to env.prod file>
 ```
 
 5. View the TEK DB project at the IP address you specified in `ALLOWED_HOSTS`! The application is live!
