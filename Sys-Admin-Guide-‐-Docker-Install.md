@@ -165,7 +165,7 @@ docker compose --env-file .env.prod -f docker-compose.prod.yaml up -d
 
 ## Docker Architecture 
 
-We are using [Docker Compose](https://docs.docker.com/compose/) for multiple container orchestration. For installations that are intended to not be on the internet, but utilize a Nginx web server, we use the `[docker-compose.prod.local.yaml](https://github.com/Ecotrust/TEKDB/blob/main/docker/docker-compose.prod.local.yaml)` file.
+We are using [Docker Compose](https://docs.docker.com/compose/) for multiple container orchestration. For installations that are intended to not be on the internet, but utilize a Nginx web server, we use the [docker-compose.prod.local.yaml](https://github.com/Ecotrust/TEKDB/blob/main/docker/docker-compose.prod.local.yaml) file.
 
 ### Containers
 
