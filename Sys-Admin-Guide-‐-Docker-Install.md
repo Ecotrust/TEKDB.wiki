@@ -208,3 +208,15 @@ docker exec -t db pg_dump -b -c -n public -O --quote-all-identifiers --no-acl -w
 ```bash
 docker exec tekdb_web python manage.py dumpdata --indent=2 auth.Group Lookup.LookupPlanningUnit Lookup.LookupTribe Lookup.LookupHabitat TEKDB.Places Lookup.LookupResourceGroup TEKDB.Resources Lookup.LookupPartUsed Lookup.LookupCustomaryUse Lookup.LookupSeason Lookup.LookupTiming Relationships.PlacesResourceEvents Lookup.LookupParticipants Lookup.LookupTechniques Lookup.LookupActivity TEKDB.ResourcesActivityEvents Lookup.People Lookup.LookupReferenceType Lookup.LookupAuthorType TEKDB.Citations Relationships.PlacesCitationEvents Lookup.CurrentVersion Lookup.LookupLocalityType TEKDB.Locality Relationships.LocalityGISSelections Relationships.LocalityPlaceResourceEvent Lookup.LookupMediaType Lookup.LookupUserInfo TEKDB.Media Relationships.MediaCitationEvents Relationships.PlaceAltIndigenousName Relationships.PlaceGISSelections Relationships.PlacesMediaEvents Relationships.PlacesResourceCitationEvents Relationships.PlacesResourceMediaEvents Relationships.ResourceActivityCitationEvents Relationships.ResourceActivityMediaEvents Relationships.ResourceAltIndigenousName Relationships.ResourceResourceEvents Relationships.ResourcesCitationEvents Relationships.ResourcesMediaEvents Accounts.UserAccess Accounts.Users explore.PageContent > /path/to/your/file.json
 ```
+
+## Importing Data
+If you are reinstalling the tool and need to migrate your data, once you export your data from your prior installation, you can import your data into your new install. 
+
+### Automated Import
+
+If you used the automated export function noted in "Automated Export for Backup" section above, you can import the .zip outputted from that export in the admin interface. 
+
+1. Log in to with admin credentials.
+2. In the top right corner, select the dropdown and click 'administration' to navigate to the Django Administration dashboard.
+3. In the right column of the admin page, under 'Import Database', click 'Choose File' and select the .zip file from the export process. 
+4. Select the 'Import' button, and the 'Continue' button in the pop-up modal.
