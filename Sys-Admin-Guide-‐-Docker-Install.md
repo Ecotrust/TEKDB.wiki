@@ -220,3 +220,17 @@ If you used the automated export function noted in "Automated Export for Backup"
 2. In the top right corner, select the dropdown and click 'administration' to navigate to the Django Administration dashboard.
 3. In the right column of the admin page, under 'Import Database', click 'Choose File' and select the .zip file from the export process. 
 4. Select the 'Import' button, and the 'Continue' button in the pop-up modal.
+
+### Manual Database Import
+
+If you have a .sql dump that you created in the SQL Dump -> Manual section of this documentation, you can import it through the command line.
+
+1. Locate the .sql file
+2. Copy the .sql file into the postgres container (named `db`)
+```bash
+docker cp <path/to/sql_file> db:/path/to/sql_file/in/container
+```
+3. Import the .sql file into the database
+```bash
+docker exec -i db psql -U <SQL_USER> -d <SQL_DATABASE> -f /path/to/sql_file/in/container
+```
