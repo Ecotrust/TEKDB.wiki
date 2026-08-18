@@ -27,11 +27,23 @@ We have developed a bash script to run to install Docker, checkout this Git repo
 
 ### How to:
 
+**Pre-requisite:**
+> If you are coming from a previous installation of the database, it is recommended that you use the variables set in your `local_settings.py` for the new installations environment variables. You can locate the `local_settings.py` by opening the following path in your text editor of your choice: `your/application/location/TEKDB/TEKDB/TEKDB/local_settings.py`. 
+
+> Below is a mapping of the new environment variable to the value in `local_settings.py`:
+> ```
+> SECRET_KEY = SECRET_KEY
+> ALLOWED_HOSTS = ALLOWED_HOSTS
+> SQL_DATABASE =  DATABASES.default.NAME
+> SQL_USER = DATABASES.default.USER
+> SQL_PASSWORD = DATABASES.default.PASSWORD
+> ```
+
 1. Create a `.env.prod` file with your environment variables in an accessible location on your Linux instance.
 
-Copy the code below into an `.env.prod` file, and replace the # comment with your values. 
+Copy the code below into an `.env.prod` file, and replace the # comment with your values.
 
-```bash   
+```bash
 SECRET_KEY= # A random 50+ character string used for Django. You can generate this yourself or use a tool like [this](https://builtwithdjango.com/tools/django-secret/) to generate one for you.
 ALLOWED_HOSTS= # Comma-separated list of IP address you want the app to run on. Add '*' to allow for all traffic.  
 SQL_ENGINE=django.contrib.gis.db.backends.postgis
