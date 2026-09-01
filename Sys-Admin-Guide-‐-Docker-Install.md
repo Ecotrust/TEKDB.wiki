@@ -205,11 +205,11 @@ If you did not set up a cron job for regular database dumps, you can follow the 
 
 ### Manual
 
-#### SQL Dump
+#### SQL Dump (recommended) 
 
 1. Determine a safe place to write the file
 2. Determine a meaningful name for the file, such as `tekdb_db_dump_YYYYMMDD.sql`, with YYYYMMDD being today's date
-3. Navigate toe your project where you have Docker running and run the following command:
+3. Navigate to your project where you have Docker running and run the following command:
 ```bash
 docker exec -t db pg_dump -b -c -n public -O --quote-all-identifiers --no-acl -w -U <SQL username> <SQL database name> > /path/to/your/file.sql
 ```
@@ -240,7 +240,7 @@ If you used the automated export function noted in "Automated Export for Backup"
 
 ### Manual Database Import
 
-#### SQL Dump
+#### SQL Dump (recommended)
 
 If you have a .sql dump that you created in the Automated Export for Backup -> Manual -> SQL Dump section of this documentation, you can import it through the command line.
 
