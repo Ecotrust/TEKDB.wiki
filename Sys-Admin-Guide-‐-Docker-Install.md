@@ -203,9 +203,10 @@ In 2022, a new feature was added to simplify the process below – it allows use
 ## Manual Export for Backup
 If you did not set up a cron job for regular database dumps, you can follow the below instructions on how to manually export a SQL dump or a Django database fixture.
 
-### SQL Dump
+### Manual
 
-#### Manual
+#### SQL Dump
+
 1. Determine a safe place to write the file
 2. Determine a meaningful name for the file, such as `tekdb_db_dump_YYYYMMDD.sql`, with YYYYMMDD being today's date
 3. Navigate toe your project where you have Docker running and run the following command:
@@ -213,9 +214,13 @@ If you did not set up a cron job for regular database dumps, you can follow the 
 docker exec -t db pg_dump -b -c -n public -O --quote-all-identifiers --no-acl -w -U <SQL username> <SQL database name> > /path/to/your/file.sql
 ```
 
-### Django fixture
+#### Django fixture
+
 1. Determine a safe place to write the file
-2. Determine a meaningful name for the file, such as `tek_db_fixture_YYYYMMDD.json`, with YYYYMMDD being today's date
+2. Determine a meaningful name for the file, such as `tek_db_fixture_YYYYMMDD.json`, with YYYYMMDD being today's date. Create it at the location and with the name you determined
+```
+touch `/path/to/your/file.json`
+```
 3. Navigate to your project where you have Docker running and run the following command:
 ```bash
 docker exec tekdb_web python manage.py dumpdata --indent=2 auth.Group Lookup.LookupPlanningUnit Lookup.LookupTribe Lookup.LookupHabitat TEKDB.Places Lookup.LookupResourceGroup TEKDB.Resources Lookup.LookupPartUsed Lookup.LookupCustomaryUse Lookup.LookupSeason Lookup.LookupTiming Relationships.PlacesResourceEvents Lookup.LookupParticipants Lookup.LookupTechniques Lookup.LookupActivity TEKDB.ResourcesActivityEvents Lookup.People Lookup.LookupReferenceType Lookup.LookupAuthorType TEKDB.Citations Relationships.PlacesCitationEvents Lookup.CurrentVersion Lookup.LookupLocalityType TEKDB.Locality Relationships.LocalityGISSelections Relationships.LocalityPlaceResourceEvent Lookup.LookupMediaType Lookup.LookupUserInfo TEKDB.Media Relationships.MediaCitationEvents Relationships.PlaceAltIndigenousName Relationships.PlaceGISSelections Relationships.PlacesMediaEvents Relationships.PlacesResourceCitationEvents Relationships.PlacesResourceMediaEvents Relationships.ResourceActivityCitationEvents Relationships.ResourceActivityMediaEvents Relationships.ResourceAltIndigenousName Relationships.ResourceResourceEvents Relationships.ResourcesCitationEvents Relationships.ResourcesMediaEvents Accounts.UserAccess Accounts.Users explore.PageContent > /path/to/your/file.json
@@ -235,7 +240,9 @@ If you used the automated export function noted in "Automated Export for Backup"
 
 ### Manual Database Import
 
-If you have a .sql dump that you created in the SQL Dump -> Manual section of this documentation, you can import it through the command line.
+#### SQL Dump
+
+If you have a .sql dump that you created in the Automated Export for Backup -> Manual -> SQL Dump section of this documentation, you can import it through the command line.
 
 1. Locate the .sql file
 2. Copy the .sql file into the postgres container (named `db`)
@@ -246,3 +253,17 @@ docker cp <path/to/sql_file> db:/path/to/sql_file/in/container
 ```bash
 docker exec -i db psql -U <SQL_USER> -d <SQL_DATABASE> -f /path/to/sql_file/in/container
 ```
+
+#### Django Fixture
+
+If you have a JSON Django fixture that you created in the Automated Export for Backup -> Manual -> Django fixture section of this documentation, you can import it through the command line.
+
+1. Locate the .json fixture
+2. Copy the .json fixture into the Django container (named `tekdb_web`)
+```bash
+docker cp <path/to/json_fixture> tekdb_web:/path/to/json_fixture/in/container
+```
+3. Import the json fixture using the Django `loaddata` command
+```bash
+docker exec -i tekdb_web python manage.py loaddata /path/to/json_fixture/in/container
+``` 
