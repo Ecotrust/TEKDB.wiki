@@ -205,7 +205,7 @@ If you did not set up a cron job for regular database dumps, you can follow the 
 
 ### Manual
 
-#### SQL Dump (recommended) 
+#### SQL Dump  
 
 1. Determine a safe place to write the file
 2. Determine a meaningful name for the file, such as `tekdb_db_dump_YYYYMMDD.sql`, with YYYYMMDD being today's date
@@ -214,7 +214,7 @@ If you did not set up a cron job for regular database dumps, you can follow the 
 docker exec -t db pg_dump -b -c -n public -O --quote-all-identifiers --no-acl -w -U <SQL username> <SQL database name> > /path/to/your/file.sql
 ```
 
-#### Django fixture
+#### Django fixture (recommended)
 
 1. Determine a safe place to write the file
 2. Determine a meaningful name for the file, such as `tek_db_fixture_YYYYMMDD.json`, with YYYYMMDD being today's date. Create it at the location and with the name you determined
@@ -240,7 +240,7 @@ If you used the automated export function noted in "Automated Export for Backup"
 
 ### Manual Database Import
 
-#### SQL Dump (recommended)
+#### SQL Dump 
 
 If you have a .sql dump that you created in the Automated Export for Backup -> Manual -> SQL Dump section of this documentation, you can import it through the command line.
 
@@ -254,7 +254,7 @@ docker cp <path/to/sql_file> db:/path/to/sql_file/in/container
 docker exec -i db psql -U <SQL_USER> -d <SQL_DATABASE> -f /path/to/sql_file/in/container
 ```
 
-#### Django Fixture
+#### Django Fixture (recommended)
 
 If you have a JSON Django fixture that you created in the Automated Export for Backup -> Manual -> Django fixture section of this documentation, you can import it through the command line.
 
@@ -267,3 +267,20 @@ docker cp <path/to/json_fixture> tekdb_web:/path/to/json_fixture/in/container
 ```bash
 docker exec -i tekdb_web python manage.py loaddata /path/to/json_fixture/in/container
 ``` 
+4. Often when loading in the Django fixture, the `contenttypes` are mismatched with what the database is looking for. The cache might need to be reset to use the newly imported `contenttypes`. To do so:
+ - Exec into the `tekdb_web` container
+ ```bash
+ docker exec -it tekdb_web bash
+ ``` 
+ - from the `tekdb_web` container, open a python shell
+ ```bash
+ python manage.py shell
+ ```
+ - Import the `ContentType` model
+ ```bash
+ from django.contrib.contenttypes.models import ContentType
+ ```
+ - Clear the `ContentType` cache
+ ```bash
+ ContentType.objects.clear_cache()
+ ```
